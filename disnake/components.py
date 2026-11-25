@@ -2067,6 +2067,8 @@ class MenuActionItem(Component):
         The URL this item sends you to, if any.
     emoji: :class:`PartialEmoji` | :data:`None`
         The emoji of the item, if available.
+    disabled: :class:`bool`
+        Whether the item is disabled or not.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
         This is always present in components received from the API.
@@ -2081,6 +2083,7 @@ class MenuActionItem(Component):
         "description",
         "url",
         "emoji",
+        "disabled",
     )
 
     __repr_attributes__: ClassVar[tuple[str, ...]] = (*Component.__repr_attributes__, *__slots__)
@@ -2099,6 +2102,7 @@ class MenuActionItem(Component):
         self.emoji: PartialEmoji | None = None
         if emoji_data := data.get("emoji"):
             self.emoji = PartialEmoji.from_dict(emoji_data)
+        self.disabled: bool = data.get("disabled", False)
 
     def to_dict(self) -> MenuActionItemComponentPayload:
         payload: MenuActionItemComponentPayload = {
@@ -2106,6 +2110,7 @@ class MenuActionItem(Component):
             "id": self.id,
             "label": self.label,
             "style": self.style.value,
+            "disabled": self.disabled,
         }
 
         if self.custom_id:
