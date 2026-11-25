@@ -10,10 +10,13 @@ from .channel import ChannelType
 from .emoji import PartialEmoji
 from .snowflake import Snowflake
 
-ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23]
+ComponentType = Literal[
+    1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23, 25, 26
+]
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextInputStyle = Literal[1, 2]
 SeparatorSpacing = Literal[1, 2]
+MenuActionItemStyle = Literal[1, 2, 3]
 
 SelectDefaultValueType = Literal["user", "role", "channel"]
 
@@ -38,12 +41,15 @@ Component = Union[
     "RadioGroupComponent",
     "CheckboxGroupComponent",
     "CheckboxComponent",
+    "OverflowMenuComponent",
+    "MenuActionItemComponent",
 ]
 
 ActionRowChildComponent = Union[
     "ButtonComponent",
     "AnySelectMenu",
     "TextInput",  # deprecated
+    "OverflowMenuComponent",
 ]
 
 LabelChildComponent = Union[
@@ -307,3 +313,24 @@ class ContainerComponent(_BaseComponent):
         | FileComponent
         | SeparatorComponent
     ]
+
+
+class OverflowMenuGroup(TypedDict):
+    label: NotRequired[str]
+    components: MenuActionItemComponent
+
+
+class OverflowMenuComponent(_BaseComponent):
+    type: Literal[25]
+    groups: OverflowMenuGroup
+
+
+# note, also can't be used at top level
+class MenuActionItemComponent(_BaseComponent):
+    type: Literal[26]
+    custom_id: NotRequired[str]
+    label: str  # might not be required?
+    style: MenuActionItemStyle
+    description: NotRequired[str]
+    url: NotRequired[str]
+    emoji: NotRequired[PartialEmoji]
