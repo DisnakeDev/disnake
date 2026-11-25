@@ -77,6 +77,7 @@ __all__ = (
     "SeparatorSpacing",
     "NameplatePalette",
     "SharedClientThemeBase",
+    "MenuActionItemStyle",
 )
 
 EnumMetaT = TypeVar("EnumMetaT", bound="EnumMeta")
@@ -1284,6 +1285,16 @@ class ComponentType(Enum):
     """Represents a checkbox component.
 
     .. versionadded:: 2.12
+    """
+    overflow_menu = 25
+    """Represents a Components V2 overflow menu component.
+
+    .. versionadded:: |vnext|
+    """
+    menu_action_item = 26
+    """Represents a Components V2 overflow menu action component.
+
+    .. versionadded:: |vnext|
     """
 
     def __int__(self) -> int:
@@ -2537,6 +2548,24 @@ class SharedClientThemeBase(Enum):
     """Darker base theme."""
     midnight = 4
     """Midnight base theme."""
+
+
+# TODO: name doesn't immediately relate to overflow menus, maybe change it?
+class MenuActionItemStyle(Enum):
+    """Specifies the style of a :class:`MenuActionItem` component.
+
+    .. versionadded:: |vnext|
+    """
+
+    default = 1
+    """Represents the default style."""
+    danger = 2
+    """Represents a red item for a dangerous action."""
+    link = 3
+    """Represents a link item."""
+
+    def __int__(self) -> int:
+        return self.value
 
 
 T = TypeVar("T", bound="Enum")
