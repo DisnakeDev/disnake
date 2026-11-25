@@ -132,9 +132,11 @@ SelectMenuType = Literal[
 ]
 
 # valid `ActionRow.components` item types in a message/modal
-# FIXME: decouple this now that it no longer matches up with either "interactable components" nor "view components"
 ActionRowMessageComponent: TypeAlias = Union["Button", "AnySelectMenu", "OverflowMenu"]
 ActionRowModalComponent: TypeAlias = "TextInput"
+
+InteractableMessageComponent: TypeAlias = Union["Button", "AnySelectMenu", "MenuActionItem"]
+ViewMessageComponent: TypeAlias = Union["Button", "AnySelectMenu"]
 
 # any child component type of action rows
 ActionRowChildComponent: TypeAlias = Union[ActionRowMessageComponent, ActionRowModalComponent]  # noqa: UP007
@@ -147,7 +149,7 @@ SectionChildComponent: TypeAlias = "TextDisplay"
 
 # valid `Container.components` item types
 ContainerChildComponent: TypeAlias = Union[
-    "ActionRow[ActionRowMessageComponent]",
+    "ActionRow[ActionRowMessageComponent]",  # TODO: does this really support overflow menus?
     "Section",
     "TextDisplay",
     "MediaGallery",
@@ -2128,10 +2130,8 @@ class MenuActionItem(Component):
         return payload
 
 
-# types of components that are allowed in a message's action rows;
-# see also `ActionRowMessageComponent` type alias
-# FIXME: currently does not include OverflowMenu, but adding it would make View.from_message and MessageInteraction.component misbehave (in different ways)
-VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES: Final = (
+# see also `ActionRowMessageComponent` type alias and related ones
+_BASE_MESSAGE_COMPONENT_TYPES: Final = (
     Button,
     StringSelectMenu,
     UserSelectMenu,
@@ -2139,6 +2139,16 @@ VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES: Final = (
     MentionableSelectMenu,
     ChannelSelectMenu,
 )
+
+ACTION_ROW_MESSAGE_COMPONENT_TYPES: Final = (
+    *_BASE_MESSAGE_COMPONENT_TYPES,
+    OverflowMenu,
+)
+INTERACTABLE_MESSAGE_COMPONENT_TYPES: Final = (
+    *_BASE_MESSAGE_COMPONENT_TYPES,
+    MenuActionItem,
+)
+VIEW_COMPONENT_TYPES: Final = _BASE_MESSAGE_COMPONENT_TYPES
 
 
 def handle_media_item_input(value: MediaItemInput) -> UnfurledMediaItem:

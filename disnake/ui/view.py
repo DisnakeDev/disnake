@@ -14,10 +14,10 @@ from itertools import groupby
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..components import (
-    VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES,
+    VIEW_COMPONENT_TYPES,
     ActionRow as ActionRowComponent,
-    ActionRowMessageComponent,
     Button as ButtonComponent,
+    ViewMessageComponent,
     _component_factory,
 )
 from ..enums import try_enum_to_int
@@ -41,7 +41,7 @@ if TYPE_CHECKING:
 _log = logging.getLogger(__name__)
 
 
-def _component_to_item(component: ActionRowMessageComponent) -> Item[Any]:
+def _component_to_item(component: ViewMessageComponent) -> Item[Any]:
     if item := _message_component_to_item(component):
         return item
     else:
@@ -228,7 +228,7 @@ class View:
         for component in walk_components(message.components):
             if isinstance(component, ActionRowComponent):
                 continue
-            if not isinstance(component, VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES):
+            if not isinstance(component, VIEW_COMPONENT_TYPES):
                 # can happen if message uses components v2
                 msg = f"Cannot construct view from message - unexpected {component.__class__.__name__}"
                 raise TypeError(msg)
@@ -398,7 +398,7 @@ class View:
             self._scheduled_task(item, interaction), name=f"disnake-ui-view-dispatch-{self.id}"
         )
 
-    def refresh(self, components: list[ActionRowComponent[ActionRowMessageComponent]]) -> None:
+    def refresh(self, components: list[ActionRowComponent[ViewMessageComponent]]) -> None:
         # TODO: this is pretty hacky at the moment, see https://github.com/DisnakeDev/disnake/commit/9384a72acb8c515b13a600592121357e165368da
         old_state: dict[tuple[int, str], Item[Self]] = {
             (item.type.value, item.custom_id): item  # pyright: ignore[reportAttributeAccessIssue]
@@ -564,8 +564,7 @@ class ViewStore:
         view = self._synced_message_views[message_id]
 
         rows = [
-            _component_factory(d, type=ActionRowComponent[ActionRowMessageComponent])
-            for d in components
+            _component_factory(d, type=ActionRowComponent[ViewMessageComponent]) for d in components
         ]
         for row in rows:
             if not isinstance(row, ActionRowComponent):
@@ -575,5 +574,13 @@ class ViewStore:
                     row.__class__.__name__,
                 )
                 return
+            for item in row.children:
+                if not isinstance(item, VIEW_COMPONENT_TYPES):
+                    _log.warning(
+                        "cannot update view for message %d, unexpected %s item",
+                        message_id,
+                        item.__class__.__name__,
+                    )
+                    return
 
         view.refresh(rows)

@@ -18,6 +18,7 @@ from typing_extensions import TypeVar
 
 from .. import utils
 from ..components import (
+    ACTION_ROW_MESSAGE_COMPONENT_TYPES,
     ActionRow as ActionRowComponent,
     ActionRowChildComponent,
     ActionRowMessageComponent as ActionRowMessageComponentRaw,
@@ -899,7 +900,7 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
         they can be easily modified and re-sent as action rows.
 
         .. note::
-            This only supports :class:`ActionRow`\s and associated components, i.e. no v2 components.
+            This only supports :class:`ActionRow`\s and associated components, i.e. no top-level v2 components.
             See :func:`.ui.components_from_message` for a function that supports all component types.
 
         .. versionadded:: 2.6
@@ -909,13 +910,13 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
         message: :class:`~disnake.Message` | :class:`~disnake.ForwardedMessage`
             The message from which to extract the components.
         strict: :class:`bool`
-            Whether or not to raise an exception if an unknown component type is encountered.
+            Whether or not to raise an exception if an unexpected component type is encountered.
 
         Raises
         ------
         TypeError
             Strict-mode is enabled, and an unknown component type is encountered
-            or message uses v2 components (see also :attr:`.MessageFlags.is_components_v2`).
+            or message includes top-level v2 components.
 
         Returns
         -------
@@ -1173,17 +1174,7 @@ def _to_ui_component(component: Component) -> UIComponent:
 def _message_component_to_item(
     component: ActionRowMessageComponentRaw,
 ) -> ActionRowMessageComponent | None:
-    if isinstance(
-        component,
-        (
-            ButtonComponent,
-            StringSelectComponent,
-            UserSelectComponent,
-            RoleSelectComponent,
-            MentionableSelectComponent,
-            ChannelSelectComponent,
-        ),
-    ):
+    if isinstance(component, ACTION_ROW_MESSAGE_COMPONENT_TYPES):
         return _to_ui_component(component)  # pyright: ignore[reportReturnType]
 
     assert_never(component)

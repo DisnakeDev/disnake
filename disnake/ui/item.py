@@ -27,7 +27,7 @@ I = TypeVar("I", bound="Item[Any]")  # noqa: E741
 
 if TYPE_CHECKING:
     from ..client import Client
-    from ..components import ActionRowChildComponent, Component
+    from ..components import ActionRowChildComponent, Component, ViewMessageComponent
     from ..enums import ComponentType
     from ..interactions import MessageInteraction
     from ..types.components import ActionRowChildComponent as ActionRowChildComponentPayload
@@ -172,7 +172,7 @@ class Item(WrappedComponent, Generic[V_co]):
         # only called upon edit and we're mainly interested during initial creation time.
         self._provided_custom_id: bool = False
 
-    def refresh_component(self, component: ActionRowChildComponent) -> None:
+    def refresh_component(self, component: ViewMessageComponent) -> None:
         return None
 
     def refresh_state(self, interaction: MessageInteraction) -> None:

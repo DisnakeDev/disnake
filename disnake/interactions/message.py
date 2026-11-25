@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
-from ..components import VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES, ActionRowMessageComponent
+from ..components import INTERACTABLE_MESSAGE_COMPONENT_TYPES, InteractableMessageComponent
 from ..enums import ComponentType, try_enum
 from ..message import Message
 from ..ui.action_row import walk_components
@@ -177,12 +177,14 @@ class MessageInteraction(Interaction[ClientT]):
         return values
 
     @cached_slot_property("_cs_component")
-    def component(self) -> ActionRowMessageComponent:
-        """:class:`Button` | :class:`BaseSelectMenu`: The component the user interacted with."""
+    def component(self) -> InteractableMessageComponent:
+        """:class:`Button` | :class:`BaseSelectMenu` | :class:`MenuActionItem`: The component
+        the user interacted with.
+        """
         # FIXME(3.0?): introduce common base type for components with `custom_id`
         for component in walk_components(self.message.components):
             if (
-                isinstance(component, VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES)
+                isinstance(component, INTERACTABLE_MESSAGE_COMPONENT_TYPES)
                 and component.custom_id == self.data.custom_id
             ):
                 return component
