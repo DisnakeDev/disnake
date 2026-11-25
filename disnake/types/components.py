@@ -317,19 +317,19 @@ class ContainerComponent(_BaseComponent):
 
 class OverflowMenuGroup(TypedDict):
     label: NotRequired[str]
-    components: MenuActionItemComponent
+    components: list[MenuActionItemComponent]
 
 
 class OverflowMenuComponent(_BaseComponent):
     type: Literal[25]
-    groups: OverflowMenuGroup
+    groups: list[OverflowMenuGroup]
 
 
 # note, also can't be used at top level
 class MenuActionItemComponent(_BaseComponent):
     type: Literal[26]
     custom_id: NotRequired[str]
-    label: str  # might not be required?
+    label: str
     style: MenuActionItemStyle
     description: NotRequired[str]
     url: NotRequired[str]
