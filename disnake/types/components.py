@@ -61,6 +61,12 @@ LabelChildComponent = Union[
     "CheckboxComponent",
 ]
 
+SectionAccessoryComponent = Union[
+    "ThumbnailComponent",
+    "ButtonComponent",
+    "OverflowMenuComponent",
+]
+
 # valid message component types (v1/v2)
 MessageTopLevelComponentV1: TypeAlias = "ActionRow"
 # currently, all v2 components except Thumbnail
@@ -257,10 +263,9 @@ class UnfurledMediaItem(TypedDict, total=False):
 
 class SectionComponent(_BaseComponent):
     type: Literal[9]
-    # note: this may be expanded to more component types in the future
+    # note: these may be expanded to more component types in the future
     components: list[TextDisplayComponent]
-    # note: same as above
-    accessory: ThumbnailComponent | ButtonComponent
+    accessory: SectionAccessoryComponent
 
 
 class TextDisplayComponent(_BaseComponent):

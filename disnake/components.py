@@ -141,7 +141,7 @@ ActionRowChildComponent: TypeAlias = Union[ActionRowMessageComponent, ActionRowM
 ActionRowChildComponentT = TypeVar("ActionRowChildComponentT", bound=ActionRowChildComponent)
 
 # valid `Section.accessory` types
-SectionAccessoryComponent: TypeAlias = Union["Thumbnail", "Button"]
+SectionAccessoryComponent: TypeAlias = Union["Thumbnail", "Button", "OverflowMenu"]
 # valid `Section.components` item types
 SectionChildComponent: TypeAlias = "TextDisplay"
 
@@ -1039,7 +1039,7 @@ class TextInput(Component):
 class Section(Component):
     r"""Represents a section from the Discord Bot UI Kit (v2).
 
-    This allows displaying an accessory (thumbnail or button) next to a block of text.
+    This allows displaying an accessory (thumbnail, button, or overflow menu) next to a block of text.
 
     .. note::
         The user constructible and usable type to create a
@@ -1051,7 +1051,7 @@ class Section(Component):
     ----------
     children: :class:`list`\[:class:`TextDisplay`]
         The text items in this section.
-    accessory: :class:`Thumbnail` | :class:`Button`
+    accessory: :class:`Thumbnail` | :class:`Button` | :class:`OverflowMenu`
         The accessory component displayed next to the section text.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
