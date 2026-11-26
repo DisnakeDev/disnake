@@ -67,6 +67,8 @@ class UIComponent(ABC):
     - :class:`disnake.ui.RadioGroup`
     - :class:`disnake.ui.CheckboxGroup`
     - :class:`disnake.ui.Checkbox`
+    - :class:`disnake.ui.OverflowMenu`
+    - :class:`disnake.ui.MenuActionItem`
 
     .. versionadded:: 2.11
     """
@@ -126,6 +128,7 @@ class WrappedComponent(UIComponent):
     - :class:`disnake.ui.Button`
     - subtypes of :class:`disnake.ui.BaseSelect` (:class:`disnake.ui.ChannelSelect`, :class:`disnake.ui.MentionableSelect`, :class:`disnake.ui.RoleSelect`, :class:`disnake.ui.StringSelect`, :class:`disnake.ui.UserSelect`)
     - :class:`disnake.ui.TextInput`
+    - :class:`disnake.ui.OverflowMenu`
 
     .. versionadded:: 2.4
     """

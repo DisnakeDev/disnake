@@ -7,7 +7,7 @@ import pytest
 from typing_extensions import assert_type
 
 import disnake
-from disnake.ui import ActionRow, Button, Label, Separator, StringSelect, TextInput
+from disnake.ui import ActionRow, Button, Label, OverflowMenu, Separator, StringSelect, TextInput
 from disnake.ui._types import ActionRowMessageComponent, ActionRowModalComponent
 from disnake.ui.action_row import (
     ActionRowChildDefaultT,
@@ -20,6 +20,8 @@ button2 = Button()
 button3 = Button()
 select = StringSelect()
 text_input = TextInput(label="a", custom_id="b")  # pyright: ignore[reportDeprecated]
+overflow = OverflowMenu()
+
 separator = Separator()
 label__text = Label("a", text_input)
 label__select = Label("a", select)
@@ -148,17 +150,17 @@ class TestActionRow:
             ActionRow(select),
             ActionRow(button2),
             ActionRow(button3),
+            ActionRow(overflow),
         ]
 
         message = mock.Mock(disnake.Message)
         message.components = [r._underlying for r in rows]
         result = ActionRow.rows_from_message(message)
 
-        assert len(result) == len(rows)
         # compare component types and IDs
         for actual, expected in zip(result, rows, strict=True):
-            assert [(type(c), c.custom_id) for c in actual] == [
-                (type(c), c.custom_id) for c in expected
+            assert [c.to_component_dict() for c in actual] == [
+                c.to_component_dict() for c in expected
             ]
 
     def test_rows_from_message__invalid(self) -> None:

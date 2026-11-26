@@ -14,9 +14,10 @@ if TYPE_CHECKING:
     from typing_extensions import Self
 
     from .button import Button
+    from .overflow_menu import OverflowMenu
     from .thumbnail import Thumbnail
 
-    SectionAccessoryUIComponent: TypeAlias = Thumbnail | Button[Any]
+    SectionAccessoryUIComponent: TypeAlias = Thumbnail | Button[Any] | OverflowMenu
 
 __all__ = ("Section",)
 
@@ -24,7 +25,7 @@ __all__ = ("Section",)
 class Section(UIComponent):
     r"""Represents a UI section.
 
-    This allows displaying an accessory (thumbnail or button) next to a block of text.
+    This allows displaying an accessory (thumbnail, button, or overflow menu) next to a block of text.
 
     .. versionadded:: 2.11
 
@@ -32,7 +33,7 @@ class Section(UIComponent):
     ----------
     *components: :class:`str` | :class:`~.ui.TextDisplay`
         The text items in this section (up to 3).
-    accessory: :class:`~.ui.Thumbnail` | :class:`~.ui.Button`
+    accessory: :class:`~.ui.Thumbnail` | :class:`~.ui.Button` | :class:`~.ui.OverflowMenu`
         The accessory component displayed next to the section text.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
@@ -44,7 +45,7 @@ class Section(UIComponent):
     ----------
     children: :class:`list`\[:class:`~.ui.TextDisplay`]
         The list of text items in this section.
-    accessory: :class:`~.ui.Thumbnail` | :class:`~.ui.Button`
+    accessory: :class:`~.ui.Thumbnail` | :class:`~.ui.Button` | :class:`~.ui.OverflowMenu`
         The accessory component displayed next to the section text.
     """
 

@@ -33,6 +33,8 @@ from ..components import (
     Label as LabelComponent,
     MediaGallery as MediaGalleryComponent,
     MentionableSelectMenu as MentionableSelectComponent,
+    MenuActionItem as MenuActionItemComponent,
+    OverflowMenu as OverflowMenuComponent,
     RadioGroup as RadioGroupComponent,
     RoleSelectMenu as RoleSelectComponent,
     Section as SectionComponent,
@@ -63,6 +65,8 @@ from .file_upload import FileUpload
 from .item import UIComponent, WrappedComponent
 from .label import Label
 from .media_gallery import MediaGallery
+from .menu_action_item import MenuActionItem
+from .overflow_menu import OverflowMenu
 from .radio_group import RadioGroup
 from .section import Section
 from .select import ChannelSelect, MentionableSelect, RoleSelect, StringSelect, UserSelect
@@ -163,7 +167,7 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
 
     Parameters
     ----------
-    *components: :class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect`
+    *components: :class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect` | :class:`~.ui.OverflowMenu`
         The components of this action row.
 
         .. versionchanged:: 2.6
@@ -179,7 +183,7 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
 
     Attributes
     ----------
-    children: :class:`list`\[:class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect`]
+    children: :class:`list`\[:class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect` | :class:`~.ui.OverflowMenu`]
         A list of UI components stored in this action row.
 
         .. versionchanged:: 2.6
@@ -1157,6 +1161,8 @@ UI_COMPONENT_LOOKUP: Mapping[type[Component], type[UIComponent]] = {
     RadioGroupComponent: RadioGroup,
     CheckboxGroupComponent: CheckboxGroup,
     CheckboxComponent: Checkbox,
+    OverflowMenuComponent: OverflowMenu,
+    MenuActionItemComponent: MenuActionItem,
 }
 
 
