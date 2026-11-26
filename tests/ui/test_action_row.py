@@ -207,6 +207,7 @@ class TestActionRow:
 
         assert_type(ActionRow(button1), ActionRow[ActionRowMessageComponent])
         assert_type(ActionRow(select), ActionRow[ActionRowMessageComponent])
+        assert_type(ActionRow(overflow), ActionRow[ActionRowMessageComponent])
         assert_type(ActionRow(text_input), ActionRow[ActionRowModalComponent])
 
         assert_type(ActionRow(button1, select), ActionRow[ActionRowMessageComponent])
@@ -244,6 +245,8 @@ class TestActionRow:
         ([text_input, select], [[text_input], [select]]),
         (([button1],), [[button1]]),
         ([(button1,), button2], [[button1], [button2]]),
+        (overflow, [[overflow]]),
+        ([button1, overflow], [[button1, overflow]]),
         # actionrows
         (ActionRow(button1), [[button1]]),
         ([ActionRow(button1)], [[button1]]),
