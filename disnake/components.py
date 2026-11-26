@@ -106,7 +106,7 @@ __all__ = (
     "CheckboxGroup",
     "Checkbox",
     "OverflowMenu",
-    "OverflowMenuGroup",
+    "OverflowMenuComponentGroup",
     "MenuActionItem",
 )
 
@@ -1966,7 +1966,7 @@ class OverflowMenu(Component):
 
     Attributes
     ----------
-    groups: :class:`list`\[:class:`OverflowMenuGroup`]
+    groups: :class:`list`\[:class:`OverflowMenuComponentGroup`]
         The action item groups in this menu.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
@@ -1985,8 +1985,8 @@ class OverflowMenu(Component):
         self.type: Literal[ComponentType.overflow_menu] = ComponentType.overflow_menu
         self.id = data.get("id", 0)
 
-        self.groups: list[OverflowMenuGroup] = [
-            OverflowMenuGroup.from_dict(i) for i in data["groups"]
+        self.groups: list[OverflowMenuComponentGroup] = [
+            OverflowMenuComponentGroup(g) for g in data["groups"]
         ]
 
     def to_dict(self) -> OverflowMenuComponentPayload:
@@ -1997,15 +1997,15 @@ class OverflowMenu(Component):
         }
 
 
-class OverflowMenuGroup:
+class OverflowMenuComponentGroup:
     r"""Represents a group of menu action items inside an :class:`OverflowMenu`.
 
     .. versionadded:: |vnext|
 
-    Parameters
+    Attributes
     ----------
     label: :class:`str` | :data:`None`
-        The group label, if any. Defaults to :data:`None`.
+        The group label, if any.
     components: :class:`~collections.abc.Sequence`\[:class:`MenuActionItem`]
         The items in this group.
     """
@@ -2015,20 +2015,11 @@ class OverflowMenuGroup:
         "components",
     )
 
-    def __init__(
-        self,
-        *components: MenuActionItem,
-        label: str | None = None,
-    ) -> None:
-        self.label: str | None = label
-        self.components: list[MenuActionItem] = list(components)
-
-    @classmethod
-    def from_dict(cls, data: OverflowMenuGroupPayload) -> Self:
-        return cls(
-            *(MenuActionItem(child) for child in data.get("components", [])),
-            label=data.get("label"),
-        )
+    def __init__(self, data: OverflowMenuGroupPayload) -> None:
+        self.label: str | None = data.get("label")
+        self.components: list[MenuActionItem] = [
+            MenuActionItem(child) for child in data.get("components", [])
+        ]
 
     def to_dict(self) -> OverflowMenuGroupPayload:
         payload: OverflowMenuGroupPayload = {
@@ -2041,7 +2032,7 @@ class OverflowMenuGroup:
         return payload
 
     def __repr__(self) -> str:
-        return f"<OverflowMenuGroup components={self.components!r} label={self.label!r}>"
+        return f"<OverflowMenuComponentGroup components={self.components!r} label={self.label!r}>"
 
 
 # XXX: see note regarding naming
