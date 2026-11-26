@@ -157,10 +157,10 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
     or access the :attr:`.children` list and use its methods directly.
 
     To handle interactions created by components sent in action rows or entirely independently,
-    event listeners must be used. For buttons and selects, the related events are
-    :func:`disnake.on_button_click` and :func:`disnake.on_dropdown`, respectively. Alternatively,
-    :func:`disnake.on_message_interaction` can be used for either. For modals, the related event is
-    :func:`disnake.on_modal_submit`.
+    event listeners must be used. For buttons, selects, and overflow menus, the relevant events are
+    :func:`disnake.on_button_click`, :func:`disnake.on_dropdown`, and :func:`disnake.on_overflow_menu_click`
+    respectively. Alternatively, :func:`disnake.on_message_interaction` can be used for either.
+    For modals, the relevant event is :func:`disnake.on_modal_submit`.
 
     .. versionadded:: 2.4
 

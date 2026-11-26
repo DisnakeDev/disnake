@@ -2164,6 +2164,10 @@ class Event(Enum):
     """Called when a select menu is clicked.
     Represents the :func:`on_dropdown` event.
     """
+    overflow_menu_click = "overflow_menu_click"
+    """Called when an action item in a :class:`ui.OverflowMenu` is clicked.
+    Represents the :func:`on_overflow_menu_click` event.
+    """
     interaction = "interaction"
     """Called when an interaction happened.
     Represents the :func:`on_interaction` event.

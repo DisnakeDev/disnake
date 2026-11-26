@@ -1024,6 +1024,9 @@ class ConnectionState:
                 self.dispatch("button_click", interaction)
             elif interaction.data.component_type in _SELECT_COMPONENT_TYPES:
                 self.dispatch("dropdown", interaction)
+            elif interaction.data.component_type is ComponentType.menu_action_item:
+                # TODO: naming tbd i suppose
+                self.dispatch("overflow_menu_click", interaction)
 
         elif data["type"] == 4:
             interaction = ApplicationCommandInteraction(data=data, state=self)
