@@ -227,6 +227,12 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
             return self.children
 
     @property
+    def is_v2(self) -> bool:
+        # special case, since action rows themselves are v1 but can now contain
+        # v2 components (namely, OverflowMenus)
+        return any(c.is_v2 for c in self.children)
+
+    @property
     def width(self) -> int:
         return sum(child.width for child in self.children)
 
