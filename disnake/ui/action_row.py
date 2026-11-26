@@ -1094,6 +1094,10 @@ def _walk_internal(component: ComponentT, seen: set[ComponentT]) -> Iterator[Com
             yield from _walk_internal(item, seen)  # pyright: ignore[reportArgumentType]
     elif isinstance(component, (LabelComponent, Label)):
         yield from _walk_internal(component.component, seen)
+    elif isinstance(component, (OverflowMenuComponent, OverflowMenu)):
+        for group in component.groups:
+            for item in group.components:
+                yield from _walk_internal(item, seen)  # pyright: ignore[reportArgumentType]
 
 
 def walk_components(components: Sequence[ComponentT]) -> Iterator[ComponentT]:
