@@ -44,6 +44,7 @@ from ..components import (
     TextInput as TextInputComponent,
     Thumbnail as ThumbnailComponent,
     UserSelectMenu as UserSelectComponent,
+    ViewMessageComponent as ViewMessageComponentRaw,
 )
 from ..enums import ButtonStyle, ChannelType, ComponentType, TextInputStyle
 from ..utils import MISSING, assert_never, copy_doc
@@ -55,6 +56,7 @@ from ._types import (
     MessageTopLevelComponent,
     MessageWithComponents,
     NonActionRowChildT,
+    ViewMessageComponent,
 )
 from .button import Button
 from .checkbox import Checkbox
@@ -1187,6 +1189,14 @@ def _to_ui_component(component: Component) -> UIComponent:
         return ui_cls.from_component(component)
 
 
+@overload
+def _message_component_to_item(
+    component: ViewMessageComponentRaw,
+) -> ViewMessageComponent | None: ...
+@overload
+def _message_component_to_item(
+    component: ActionRowMessageComponentRaw,
+) -> ActionRowMessageComponent | None: ...
 def _message_component_to_item(
     component: ActionRowMessageComponentRaw,
 ) -> ActionRowMessageComponent | None:
