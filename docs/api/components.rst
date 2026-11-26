@@ -257,6 +257,24 @@ Checkbox
     :members:
     :inherited-members:
 
+OverflowMenu
+~~~~~~~~~~~~
+
+.. attributetable:: OverflowMenu
+
+.. autoclass:: OverflowMenu()
+    :members:
+    :inherited-members:
+
+MenuActionItem
+~~~~~~~~~~~~~~
+
+.. attributetable:: MenuActionItem
+
+.. autoclass:: MenuActionItem()
+    :members:
+    :inherited-members:
+
 
 Enumerations
 ------------
@@ -289,6 +307,12 @@ SeparatorSpacing
 ~~~~~~~~~~~~~~~~
 
 .. autoclass:: SeparatorSpacing()
+    :members:
+
+MenuActionItemStyle
+~~~~~~~~~~~~~~~~~~~
+
+.. autoclass:: MenuActionItemStyle()
     :members:
 
 

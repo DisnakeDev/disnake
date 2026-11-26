@@ -20,7 +20,7 @@ __all__ = ("OverflowMenu", "OverflowMenuGroup")
 class OverflowMenu(WrappedComponent):
     r"""Represents a UI overflow menu.
 
-    This acts similar to a :class:`Button`, but opens a menu with multiple action items.
+    This acts similar to a :class:`~.ui.Button`, but opens a menu with multiple action items.
     It can be used within a message either in an :class:`~.ui.ActionRow`, or
     as a :attr:`Section.accessory`.
 
