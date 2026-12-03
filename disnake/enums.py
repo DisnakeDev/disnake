@@ -740,7 +740,7 @@ class AuditLogAction(Enum):
     # fmt: on
 
     @property
-    def category(self):
+    def category(self) -> AuditLogActionCategory | None:
         _, _, suffix = self.name.rpartition("_")
         return AuditLogActionCategory.__members__.get(suffix)
 
