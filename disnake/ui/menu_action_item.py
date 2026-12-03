@@ -20,7 +20,7 @@ __all__ = ("MenuActionItem",)
 
 
 class MenuActionItem(UIComponent):
-    r"""Represents a UI menu action item inside an :class:`~ui.OverflowMenu`.
+    r"""Represents a UI menu action item inside an :class:`~.ui.OverflowMenu`.
 
     .. versionadded:: |vnext|
 
