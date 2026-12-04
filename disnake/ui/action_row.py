@@ -33,8 +33,8 @@ from ..components import (
     Label as LabelComponent,
     MediaGallery as MediaGalleryComponent,
     MentionableSelectMenu as MentionableSelectComponent,
-    MenuActionItem as MenuActionItemComponent,
     OverflowMenu as OverflowMenuComponent,
+    OverflowMenuItem as OverflowMenuItemComponent,
     RadioGroup as RadioGroupComponent,
     RoleSelectMenu as RoleSelectComponent,
     Section as SectionComponent,
@@ -67,8 +67,8 @@ from .file_upload import FileUpload
 from .item import UIComponent, WrappedComponent
 from .label import Label
 from .media_gallery import MediaGallery
-from .menu_action_item import MenuActionItem
 from .overflow_menu import OverflowMenu
+from .overflow_menu_item import OverflowMenuItem
 from .radio_group import RadioGroup
 from .section import Section
 from .select import ChannelSelect, MentionableSelect, RoleSelect, StringSelect, UserSelect
@@ -1174,7 +1174,7 @@ UI_COMPONENT_LOOKUP: Mapping[type[Component], type[UIComponent]] = {
     CheckboxGroupComponent: CheckboxGroup,
     CheckboxComponent: Checkbox,
     OverflowMenuComponent: OverflowMenu,
-    MenuActionItemComponent: MenuActionItem,
+    OverflowMenuItemComponent: OverflowMenuItem,
 }
 
 

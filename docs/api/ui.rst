@@ -260,12 +260,12 @@ OverflowMenuGroup
     :members:
     :inherited-members:
 
-MenuActionItem
-~~~~~~~~~~~~~~
+OverflowMenuItem
+~~~~~~~~~~~~~~~~
 
-.. attributetable:: MenuActionItem
+.. attributetable:: OverflowMenuItem
 
-.. autoclass:: MenuActionItem()
+.. autoclass:: OverflowMenuItem()
     :members:
     :inherited-members:
 

@@ -1188,7 +1188,7 @@ This section documents events related to application commands and other interact
 
 .. function:: on_overflow_menu_click(interaction)
 
-    Called when an :class:`ui.OverflowMenu`\'s :class:`~ui.MenuActionItem` is clicked.
+    Called when an :class:`~ui.OverflowMenuItem` inside an overflow menu is clicked.
 
     .. versionadded:: |vnext|
 

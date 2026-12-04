@@ -12,7 +12,7 @@ from .item import WrappedComponent
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-    from .menu_action_item import MenuActionItem
+    from .overflow_menu_item import OverflowMenuItem
 
 __all__ = ("OverflowMenu", "OverflowMenuGroup")
 
@@ -20,7 +20,7 @@ __all__ = ("OverflowMenu", "OverflowMenuGroup")
 class OverflowMenu(WrappedComponent):
     r"""Represents a UI overflow menu.
 
-    This acts similar to a :class:`~.ui.Button`, but opens a menu with multiple action items.
+    This acts similar to a :class:`~.ui.Button`, but opens a menu with multiple items.
     It can be used within a message either in an :class:`~.ui.ActionRow`, or
     as a :attr:`Section.accessory`.
 
@@ -29,8 +29,8 @@ class OverflowMenu(WrappedComponent):
     Parameters
     ----------
     *groups: :class:`OverflowMenuGroup`
-        The action item groups in this menu.
-        The total number of :class:`MenuActionItem`\s across all groups in this
+        The item groups in this menu.
+        The total number of :class:`OverflowMenuItem`\s across all groups in this
         component cannot exceed 8 items.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
@@ -41,7 +41,7 @@ class OverflowMenu(WrappedComponent):
     Attributes
     ----------
     groups: :class:`list`\[:class:`OverflowMenuGroup`]
-        The action item groups in this menu.
+        The item groups in this menu.
     """
 
     __repr_attributes__: ClassVar[tuple[str, ...]] = (
@@ -51,7 +51,7 @@ class OverflowMenu(WrappedComponent):
 
     def __init__(
         self,
-        # TODO: consider accepting lists and/or single MenuActionItems as well?
+        # TODO: consider accepting lists and/or single OverflowMenuItems as well?
         *groups: OverflowMenuGroup,
         id: int = 0,
     ) -> None:
@@ -93,13 +93,13 @@ class OverflowMenu(WrappedComponent):
 
 
 class OverflowMenuGroup:
-    r"""Represents a group of menu action items inside an :class:`~.ui.OverflowMenu`.
+    r"""Represents a group of menu items inside an :class:`~.ui.OverflowMenu`.
 
     .. versionadded:: |vnext|
 
     Parameters
     ----------
-    *components: :class:`MenuActionItem`
+    *components: :class:`OverflowMenuItem`
         The items in this group.
     label: :class:`str` | :data:`None`
         The group label, if any. Defaults to :data:`None`.
@@ -112,11 +112,11 @@ class OverflowMenuGroup:
 
     def __init__(
         self,
-        *components: MenuActionItem,
+        *components: OverflowMenuItem,
         label: str | None = None,
     ) -> None:
         self.label: str | None = label
-        self.components: list[MenuActionItem] = list(components)
+        self.components: list[OverflowMenuItem] = list(components)
 
     @property
     def _underlying(self) -> OverflowMenuComponentGroup:
@@ -131,7 +131,7 @@ class OverflowMenuGroup:
 
         return cls(
             *cast(
-                "list[MenuActionItem]",
+                "list[OverflowMenuItem]",
                 [_to_ui_component(c) for c in group.components],
             ),
             label=group.label,

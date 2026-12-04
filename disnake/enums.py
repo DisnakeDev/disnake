@@ -77,7 +77,7 @@ __all__ = (
     "SeparatorSpacing",
     "NameplatePalette",
     "SharedClientThemeBase",
-    "MenuActionItemStyle",
+    "OverflowMenuItemStyle",
 )
 
 EnumMetaT = TypeVar("EnumMetaT", bound="EnumMeta")
@@ -1291,8 +1291,8 @@ class ComponentType(Enum):
 
     .. versionadded:: |vnext|
     """
-    menu_action_item = 26
-    """Represents a Components V2 overflow menu action component.
+    overflow_menu_item = 26
+    """Represents a Components V2 overflow menu item component.
 
     .. versionadded:: |vnext|
     """
@@ -2165,7 +2165,7 @@ class Event(Enum):
     Represents the :func:`on_dropdown` event.
     """
     overflow_menu_click = "overflow_menu_click"
-    """Called when an action item in a :class:`ui.OverflowMenu` is clicked.
+    """Called when an item in a :class:`ui.OverflowMenu` is clicked.
     Represents the :func:`on_overflow_menu_click` event.
     """
     interaction = "interaction"
@@ -2554,9 +2554,8 @@ class SharedClientThemeBase(Enum):
     """Midnight base theme."""
 
 
-# TODO: name doesn't immediately relate to overflow menus, maybe change it?
-class MenuActionItemStyle(Enum):
-    """Specifies the style of a :class:`MenuActionItem` component.
+class OverflowMenuItemStyle(Enum):
+    """Specifies the style of an :class:`OverflowMenuItem` component.
 
     .. versionadded:: |vnext|
     """

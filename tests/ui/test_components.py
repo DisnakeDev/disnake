@@ -43,7 +43,7 @@ all_ui_component_objects: list[ui.UIComponent] = [
     ui.CheckboxGroup([]),
     ui.Checkbox(),
     ui.OverflowMenu(),
-    ui.MenuActionItem(""),
+    ui.OverflowMenuItem(""),
 ]
 
 _missing = set(all_ui_component_types) ^ set(map(type, all_ui_component_objects))

@@ -178,7 +178,7 @@ class MessageInteraction(Interaction[ClientT]):
 
     @cached_slot_property("_cs_component")
     def component(self) -> InteractableMessageComponent:
-        """:class:`Button` | :class:`BaseSelectMenu` | :class:`MenuActionItem`: The component
+        """:class:`Button` | :class:`BaseSelectMenu` | :class:`OverflowMenuItem`: The component
         the user interacted with.
         """
         # FIXME(3.0?): introduce common base type for components with `custom_id`

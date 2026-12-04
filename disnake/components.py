@@ -22,7 +22,7 @@ from .enums import (
     ButtonStyle,
     ChannelType,
     ComponentType,
-    MenuActionItemStyle,
+    OverflowMenuItemStyle,
     SelectDefaultValueType,
     SeparatorSpacing,
     TextInputStyle,
@@ -57,10 +57,10 @@ if TYPE_CHECKING:
         MediaGalleryComponent as MediaGalleryComponentPayload,
         MediaGalleryItem as MediaGalleryItemPayload,
         MentionableSelectMenu as MentionableSelectMenuPayload,
-        MenuActionItemComponent as MenuActionItemComponentPayload,
         MessageTopLevelComponent as MessageTopLevelComponentPayload,
         OverflowMenuComponent as OverflowMenuComponentPayload,
         OverflowMenuGroup as OverflowMenuGroupPayload,
+        OverflowMenuItemComponent as OverflowMenuItemComponentPayload,
         RadioGroupComponent as RadioGroupComponentPayload,
         RadioGroupOption as RadioGroupOptionPayload,
         RoleSelectMenu as RoleSelectMenuPayload,
@@ -107,7 +107,7 @@ __all__ = (
     "Checkbox",
     "OverflowMenu",
     "OverflowMenuComponentGroup",
-    "MenuActionItem",
+    "OverflowMenuItem",
 )
 
 # miscellaneous components-related type aliases
@@ -135,7 +135,7 @@ SelectMenuType = Literal[
 ActionRowMessageComponent: TypeAlias = Union["Button", "AnySelectMenu", "OverflowMenu"]
 ActionRowModalComponent: TypeAlias = "TextInput"
 
-InteractableMessageComponent: TypeAlias = Union["Button", "AnySelectMenu", "MenuActionItem"]
+InteractableMessageComponent: TypeAlias = Union["Button", "AnySelectMenu", "OverflowMenuItem"]
 ViewComponent: TypeAlias = Union["Button", "AnySelectMenu"]
 
 # any child component type of action rows
@@ -224,7 +224,7 @@ class Component:
     - :class:`CheckboxGroup`
     - :class:`Checkbox`
     - :class:`OverflowMenu`
-    - :class:`MenuActionItem`
+    - :class:`OverflowMenuItem`
 
     This class is abstract and cannot be instantiated.
 
@@ -1956,7 +1956,7 @@ class Checkbox(Component):
 class OverflowMenu(Component):
     r"""Represents an overflow menu from the Discord Bot UI Kit (v2).
 
-    This acts similar to a :class:`Button`, but opens a menu with multiple action items.
+    This acts similar to a :class:`Button`, but opens a menu with multiple items.
 
     .. note::
         The user constructible and usable type to create a
@@ -1967,7 +1967,7 @@ class OverflowMenu(Component):
     Attributes
     ----------
     groups: :class:`list`\[:class:`OverflowMenuComponentGroup`]
-        The action item groups in this menu.
+        The item groups in this menu.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
         This is always present in components received from the API.
@@ -1998,7 +1998,7 @@ class OverflowMenu(Component):
 
 
 class OverflowMenuComponentGroup:
-    r"""Represents a group of menu action items inside an :class:`OverflowMenu`.
+    r"""Represents a group of menu items inside an :class:`OverflowMenu`.
 
     .. versionadded:: |vnext|
 
@@ -2006,7 +2006,7 @@ class OverflowMenuComponentGroup:
     ----------
     label: :class:`str` | :data:`None`
         The group label, if any.
-    components: :class:`~collections.abc.Sequence`\[:class:`MenuActionItem`]
+    components: :class:`~collections.abc.Sequence`\[:class:`OverflowMenuItem`]
         The items in this group.
     """
 
@@ -2017,8 +2017,8 @@ class OverflowMenuComponentGroup:
 
     def __init__(self, data: OverflowMenuGroupPayload) -> None:
         self.label: str | None = data.get("label")
-        self.components: list[MenuActionItem] = [
-            MenuActionItem(child) for child in data.get("components", [])
+        self.components: list[OverflowMenuItem] = [
+            OverflowMenuItem(child) for child in data.get("components", [])
         ]
 
     def to_dict(self) -> OverflowMenuGroupPayload:
@@ -2035,13 +2035,12 @@ class OverflowMenuComponentGroup:
         return f"<OverflowMenuComponentGroup components={self.components!r} label={self.label!r}>"
 
 
-# XXX: see note regarding naming
-class MenuActionItem(Component):
-    r"""Represents a menu action item inside an :class:`OverflowMenu` from the Discord Bot UI Kit (v2).
+class OverflowMenuItem(Component):
+    r"""Represents a menu item inside an :class:`OverflowMenu` from the Discord Bot UI Kit (v2).
 
     .. note::
         The user constructible and usable type to create a
-        menu action item is :class:`disnake.ui.MenuActionItem`.
+        menu item is :class:`disnake.ui.OverflowMenuItem`.
 
     .. versionadded:: |vnext|
 
@@ -2052,7 +2051,7 @@ class MenuActionItem(Component):
     custom_id: :class:`str` | :data:`None`
         The ID of the item that gets received during an interaction.
         If this item is for a URL, it does not have a custom ID.
-    style: :class:`.MenuActionItemStyle`
+    style: :class:`.OverflowMenuItemStyle`
         The style of the item.
     description: :class:`str` | :data:`None`
         The description of the item.
@@ -2083,13 +2082,13 @@ class MenuActionItem(Component):
 
     is_v2 = True
 
-    def __init__(self, data: MenuActionItemComponentPayload) -> None:
-        self.type: Literal[ComponentType.menu_action_item] = ComponentType.menu_action_item
+    def __init__(self, data: OverflowMenuItemComponentPayload) -> None:
+        self.type: Literal[ComponentType.overflow_menu_item] = ComponentType.overflow_menu_item
         self.id = data.get("id", 0)
 
         self.label: str = data["label"]
         self.custom_id: str | None = data.get("custom_id")
-        self.style: MenuActionItemStyle = try_enum(MenuActionItemStyle, data["style"])
+        self.style: OverflowMenuItemStyle = try_enum(OverflowMenuItemStyle, data["style"])
         self.description: str | None = data.get("description")
         self.url: str | None = data.get("url")
         self.emoji: PartialEmoji | None = None
@@ -2097,8 +2096,8 @@ class MenuActionItem(Component):
             self.emoji = PartialEmoji.from_dict(emoji_data)
         self.disabled: bool = data.get("disabled", False)
 
-    def to_dict(self) -> MenuActionItemComponentPayload:
-        payload: MenuActionItemComponentPayload = {
+    def to_dict(self) -> OverflowMenuItemComponentPayload:
+        payload: OverflowMenuItemComponentPayload = {
             "type": self.type.value,
             "id": self.id,
             "label": self.label,
@@ -2137,7 +2136,7 @@ ACTION_ROW_MESSAGE_COMPONENT_TYPES: Final = (
 )
 INTERACTABLE_MESSAGE_COMPONENT_TYPES: Final = (
     *_BASE_MESSAGE_COMPONENT_TYPES,
-    MenuActionItem,
+    OverflowMenuItem,
 )
 VIEW_COMPONENT_TYPES: Final = _BASE_MESSAGE_COMPONENT_TYPES
 
@@ -2184,7 +2183,7 @@ COMPONENT_LOOKUP: Mapping[ComponentTypeLiteral, type[Component]] = {
     ComponentType.checkbox_group.value: CheckboxGroup,
     ComponentType.checkbox.value: Checkbox,
     ComponentType.overflow_menu.value: OverflowMenu,
-    ComponentType.menu_action_item.value: MenuActionItem,
+    ComponentType.overflow_menu_item.value: OverflowMenuItem,
 }
 
 

@@ -27,7 +27,7 @@ ComponentType = Literal[
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextInputStyle = Literal[1, 2]
 SeparatorSpacing = Literal[1, 2]
-MenuActionItemStyle = Literal[1, 2, 3]
+OverflowMenuItemStyle = Literal[1, 2, 3]
 
 SelectDefaultValueType = Literal["user", "role", "channel"]
 
@@ -53,7 +53,7 @@ Component = Union[
     "CheckboxGroupComponent",
     "CheckboxComponent",
     "OverflowMenuComponent",
-    "MenuActionItemComponent",
+    "OverflowMenuItemComponent",
 ]
 
 ActionRowChildComponent = Union[
@@ -333,7 +333,7 @@ class ContainerComponent(_BaseComponent):
 
 class OverflowMenuGroup(TypedDict):
     label: NotRequired[str]
-    components: list[MenuActionItemComponent]
+    components: list[OverflowMenuItemComponent]
 
 
 class OverflowMenuComponent(_BaseComponent):
@@ -342,11 +342,11 @@ class OverflowMenuComponent(_BaseComponent):
 
 
 # note, also can't be used at top level
-class MenuActionItemComponent(_BaseComponent):
+class OverflowMenuItemComponent(_BaseComponent):
     type: Literal[26]
     custom_id: NotRequired[str]
     label: str
-    style: MenuActionItemStyle
+    style: OverflowMenuItemStyle
     description: NotRequired[str]
     url: NotRequired[str]
     emoji: NotRequired[PartialEmoji]

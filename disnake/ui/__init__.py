@@ -20,9 +20,9 @@ from .file_upload import *
 from .item import *
 from .label import *
 from .media_gallery import *
-from .menu_action_item import *
 from .modal import *
 from .overflow_menu import *
+from .overflow_menu_item import *
 from .radio_group import *
 from .section import *
 from .select import *

@@ -276,12 +276,12 @@ OverflowMenuComponentGroup
     :members:
     :inherited-members:
 
-MenuActionItem
-~~~~~~~~~~~~~~
+OverflowMenuItem
+~~~~~~~~~~~~~~~~
 
-.. attributetable:: MenuActionItem
+.. attributetable:: OverflowMenuItem
 
-.. autoclass:: MenuActionItem()
+.. autoclass:: OverflowMenuItem()
     :members:
     :inherited-members:
 
@@ -319,10 +319,10 @@ SeparatorSpacing
 .. autoclass:: SeparatorSpacing()
     :members:
 
-MenuActionItemStyle
-~~~~~~~~~~~~~~~~~~~
+OverflowMenuItemStyle
+~~~~~~~~~~~~~~~~~~~~~
 
-.. autoclass:: MenuActionItemStyle()
+.. autoclass:: OverflowMenuItemStyle()
     :members:
 
 

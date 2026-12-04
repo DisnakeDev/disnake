@@ -5,8 +5,8 @@ from __future__ import annotations
 import os
 from typing import TYPE_CHECKING, ClassVar
 
-from ..components import MenuActionItem as MenuActionItemComponent
-from ..enums import ComponentType, MenuActionItemStyle
+from ..components import OverflowMenuItem as OverflowMenuItemComponent
+from ..enums import ComponentType, OverflowMenuItemStyle
 from ..partial_emoji import PartialEmoji, _EmojiTag
 from ..utils import MISSING
 from .item import UIComponent
@@ -16,11 +16,11 @@ if TYPE_CHECKING:
 
     from ..emoji import Emoji
 
-__all__ = ("MenuActionItem",)
+__all__ = ("OverflowMenuItem",)
 
 
-class MenuActionItem(UIComponent):
-    r"""Represents a UI menu action item inside an :class:`~.ui.OverflowMenu`.
+class OverflowMenuItem(UIComponent):
+    r"""Represents a UI menu item inside an :class:`~.ui.OverflowMenu`.
 
     .. versionadded:: |vnext|
 
@@ -31,7 +31,7 @@ class MenuActionItem(UIComponent):
     custom_id: :class:`str` | :data:`None`
         The ID of the item that gets received during an interaction.
         If this item is for a URL, it does not have a custom ID.
-    style: :class:`.MenuActionItemStyle`
+    style: :class:`.OverflowMenuItemStyle`
         The style of the item.
     description: :class:`str` | :data:`None`
         The description of the item.
@@ -58,14 +58,14 @@ class MenuActionItem(UIComponent):
         "disabled",
     )
     # We have to set this to MISSING in order to overwrite the abstract property from UIComponent
-    _underlying: MenuActionItemComponent = MISSING
+    _underlying: OverflowMenuItemComponent = MISSING
 
     def __init__(
         self,
         label: str,
         *,
         custom_id: str | None = None,
-        style: MenuActionItemStyle = MenuActionItemStyle.default,
+        style: OverflowMenuItemStyle = OverflowMenuItemStyle.default,
         description: str | None = None,
         url: str | None = None,
         disabled: bool = False,
@@ -75,11 +75,11 @@ class MenuActionItem(UIComponent):
         if not url:
             custom_id = os.urandom(16).hex()
         elif custom_id:
-            msg = "cannot mix url and custom_id with MenuActionItem"
+            msg = "cannot mix url and custom_id with OverflowMenuItem"
             raise TypeError(msg)
 
         if url is not None:
-            style = MenuActionItemStyle.link
+            style = OverflowMenuItemStyle.link
 
         if emoji is not None:
             if isinstance(emoji, str):
@@ -90,8 +90,8 @@ class MenuActionItem(UIComponent):
                 msg = f"expected emoji to be str, Emoji, or PartialEmoji not {emoji.__class__}"
                 raise TypeError(msg)
 
-        self._underlying = MenuActionItemComponent._raw_construct(
-            type=ComponentType.menu_action_item,
+        self._underlying = OverflowMenuItemComponent._raw_construct(
+            type=ComponentType.overflow_menu_item,
             id=id,
             label=label,
             custom_id=custom_id,
@@ -131,12 +131,12 @@ class MenuActionItem(UIComponent):
         self._underlying.custom_id = value
 
     @property
-    def style(self) -> MenuActionItemStyle:
-        """:class:`disnake.MenuActionItemStyle`: The style of the item."""
+    def style(self) -> OverflowMenuItemStyle:
+        """:class:`disnake.OverflowMenuItemStyle`: The style of the item."""
         return self._underlying.style
 
     @style.setter
-    def style(self, value: MenuActionItemStyle) -> None:
+    def style(self, value: OverflowMenuItemStyle) -> None:
         self._underlying.style = value
 
     @property
@@ -190,7 +190,7 @@ class MenuActionItem(UIComponent):
         self._underlying.disabled = bool(value)
 
     @classmethod
-    def from_component(cls, item: MenuActionItemComponent) -> Self:
+    def from_component(cls, item: OverflowMenuItemComponent) -> Self:
         return cls(
             label=item.label,
             custom_id=item.custom_id,

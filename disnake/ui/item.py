@@ -68,7 +68,7 @@ class UIComponent(ABC):
     - :class:`disnake.ui.CheckboxGroup`
     - :class:`disnake.ui.Checkbox`
     - :class:`disnake.ui.OverflowMenu`
-    - :class:`disnake.ui.MenuActionItem`
+    - :class:`disnake.ui.OverflowMenuItem`
 
     .. versionadded:: 2.11
     """
