@@ -27,7 +27,7 @@ I = TypeVar("I", bound="Item[Any]")  # noqa: E741
 
 if TYPE_CHECKING:
     from ..client import Client
-    from ..components import ActionRowChildComponent, Component
+    from ..components import ActionRowChildComponent, Component, ViewComponent
     from ..enums import ComponentType
     from ..interactions import MessageInteraction
     from ..types.components import ActionRowChildComponent as ActionRowChildComponentPayload
@@ -67,6 +67,8 @@ class UIComponent(ABC):
     - :class:`disnake.ui.RadioGroup`
     - :class:`disnake.ui.CheckboxGroup`
     - :class:`disnake.ui.Checkbox`
+    - :class:`disnake.ui.OverflowMenu`
+    - :class:`disnake.ui.OverflowMenuItem`
 
     .. versionadded:: 2.11
     """
@@ -126,6 +128,7 @@ class WrappedComponent(UIComponent):
     - :class:`disnake.ui.Button`
     - subtypes of :class:`disnake.ui.BaseSelect` (:class:`disnake.ui.ChannelSelect`, :class:`disnake.ui.MentionableSelect`, :class:`disnake.ui.RoleSelect`, :class:`disnake.ui.StringSelect`, :class:`disnake.ui.UserSelect`)
     - :class:`disnake.ui.TextInput`
+    - :class:`disnake.ui.OverflowMenu`
 
     .. versionadded:: 2.4
     """
@@ -172,7 +175,7 @@ class Item(WrappedComponent, Generic[V_co]):
         # only called upon edit and we're mainly interested during initial creation time.
         self._provided_custom_id: bool = False
 
-    def refresh_component(self, component: ActionRowChildComponent) -> None:
+    def refresh_component(self, component: ViewComponent) -> None:
         return None
 
     def refresh_state(self, interaction: MessageInteraction) -> None:

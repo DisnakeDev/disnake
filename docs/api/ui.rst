@@ -241,6 +241,34 @@ Checkbox
     :members:
     :inherited-members:
 
+OverflowMenu
+~~~~~~~~~~~~
+
+.. attributetable:: OverflowMenu
+
+.. autoclass:: OverflowMenu()
+    :members:
+    :inherited-members:
+
+
+OverflowMenuGroup
+~~~~~~~~~~~~~~~~~
+
+.. attributetable:: OverflowMenuGroup
+
+.. autoclass:: OverflowMenuGroup()
+    :members:
+    :inherited-members:
+
+OverflowMenuItem
+~~~~~~~~~~~~~~~~
+
+.. attributetable:: OverflowMenuItem
+
+.. autoclass:: OverflowMenuItem()
+    :members:
+    :inherited-members:
+
 
 Functions
 ---------

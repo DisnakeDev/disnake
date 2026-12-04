@@ -10,10 +10,24 @@ from .channel import ChannelType
 from .emoji import PartialEmoji
 from .snowflake import Snowflake
 
-ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23]
+# refer to ../enums.py or https://docs.discord.com/developers/components/reference#component-object
+# for each value's associated component
+# fmt: off
+ComponentType = Literal[
+    # v1 components
+    1, 2, 3, 4, 5, 6, 7, 8,
+    # v2 components
+    9, 10, 11, 12, 13, 14, 17,
+    # additional modal components
+    18, 19, 21, 22, 23,
+    # (v2) overflow menu components
+    25, 26
+]
+# fmt: on
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextInputStyle = Literal[1, 2]
 SeparatorSpacing = Literal[1, 2]
+OverflowMenuItemStyle = Literal[1, 2, 3]
 
 SelectDefaultValueType = Literal["user", "role", "channel"]
 
@@ -38,12 +52,15 @@ Component = Union[
     "RadioGroupComponent",
     "CheckboxGroupComponent",
     "CheckboxComponent",
+    "OverflowMenuComponent",
+    "OverflowMenuItemComponent",
 ]
 
 ActionRowChildComponent = Union[
     "ButtonComponent",
     "AnySelectMenu",
     "TextInput",  # deprecated
+    "OverflowMenuComponent",
 ]
 
 LabelChildComponent = Union[
@@ -53,6 +70,12 @@ LabelChildComponent = Union[
     "RadioGroupComponent",
     "CheckboxGroupComponent",
     "CheckboxComponent",
+]
+
+SectionAccessoryComponent = Union[
+    "ThumbnailComponent",
+    "ButtonComponent",
+    "OverflowMenuComponent",
 ]
 
 # valid message component types (v1/v2)
@@ -251,10 +274,9 @@ class UnfurledMediaItem(TypedDict, total=False):
 
 class SectionComponent(_BaseComponent):
     type: Literal[9]
-    # note: this may be expanded to more component types in the future
+    # note: these may be expanded to more component types in the future
     components: list[TextDisplayComponent]
-    # note: same as above
-    accessory: ThumbnailComponent | ButtonComponent
+    accessory: SectionAccessoryComponent
 
 
 class TextDisplayComponent(_BaseComponent):
@@ -307,3 +329,25 @@ class ContainerComponent(_BaseComponent):
         | FileComponent
         | SeparatorComponent
     ]
+
+
+class OverflowMenuGroup(TypedDict):
+    label: NotRequired[str]
+    components: list[OverflowMenuItemComponent]
+
+
+class OverflowMenuComponent(_BaseComponent):
+    type: Literal[25]
+    groups: list[OverflowMenuGroup]
+
+
+# note, also can't be used at top level
+class OverflowMenuItemComponent(_BaseComponent):
+    type: Literal[26]
+    custom_id: NotRequired[str]
+    label: str
+    style: OverflowMenuItemStyle
+    description: NotRequired[str]
+    url: NotRequired[str]
+    emoji: NotRequired[PartialEmoji]
+    disabled: NotRequired[bool]
