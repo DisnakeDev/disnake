@@ -170,16 +170,15 @@ class MenuActionItem(UIComponent):
 
     @emoji.setter
     def emoji(self, value: str | Emoji | PartialEmoji | None) -> None:
-        if value is not None:
-            if isinstance(value, str):
-                self._underlying.emoji = PartialEmoji.from_str(value)
-            elif isinstance(value, _EmojiTag):
-                self._underlying.emoji = value._to_partial()
-            else:
-                msg = f"expected str, Emoji, or PartialEmoji, received {value.__class__} instead"
-                raise TypeError(msg)
-        else:
+        if value is None:
             self._underlying.emoji = None
+        elif isinstance(value, str):
+            self._underlying.emoji = PartialEmoji.from_str(value)
+        elif isinstance(value, _EmojiTag):
+            self._underlying.emoji = value._to_partial()
+        else:
+            msg = f"expected str, Emoji, PartialEmoji, or None, received {value.__class__} instead"
+            raise TypeError(msg)
 
     @property
     def disabled(self) -> bool:
