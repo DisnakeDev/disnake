@@ -46,7 +46,7 @@ ActionRowMessageComponent: TypeAlias = Union["Button[Any]", "AnySelect[Any]", "O
 ActionRowModalComponent: TypeAlias = "TextInput"  # deprecated
 
 InteractableMessageComponent: TypeAlias = Union["Button", "AnySelect[Any]", "MenuActionItem"]
-ViewMessageComponent: TypeAlias = Union["Button", "AnySelect[Any]"]
+ViewComponent: TypeAlias = Union["Button", "AnySelect[Any]"]
 
 # valid message component types (v1/v2)
 MessageTopLevelComponentV1: TypeAlias = "ActionRow[ActionRowMessageComponent]"

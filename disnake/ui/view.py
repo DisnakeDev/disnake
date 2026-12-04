@@ -17,7 +17,7 @@ from ..components import (
     VIEW_COMPONENT_TYPES,
     ActionRow as ActionRowComponent,
     Button as ButtonComponent,
-    ViewMessageComponent,
+    ViewComponent,
     _component_factory,
 )
 from ..enums import try_enum_to_int
@@ -41,7 +41,7 @@ if TYPE_CHECKING:
 _log = logging.getLogger(__name__)
 
 
-def _component_to_item(component: ViewMessageComponent) -> Item[Any]:
+def _component_to_item(component: ViewComponent) -> Item[Any]:
     if item := _message_component_to_item(component):
         return item
     else:
@@ -399,7 +399,7 @@ class View:
             self._scheduled_task(item, interaction), name=f"disnake-ui-view-dispatch-{self.id}"
         )
 
-    def refresh(self, components: list[ActionRowComponent[ViewMessageComponent]]) -> None:
+    def refresh(self, components: list[ActionRowComponent[ViewComponent]]) -> None:
         # TODO: this is pretty hacky at the moment, see https://github.com/DisnakeDev/disnake/commit/9384a72acb8c515b13a600592121357e165368da
         old_state: dict[tuple[int, str], Item[Self]] = {
             (item.type.value, item.custom_id): item  # pyright: ignore[reportAttributeAccessIssue]
@@ -564,9 +564,7 @@ class ViewStore:
         # pre-req: is_message_tracked == true
         view = self._synced_message_views[message_id]
 
-        rows = [
-            _component_factory(d, type=ActionRowComponent[ViewMessageComponent]) for d in components
-        ]
+        rows = [_component_factory(d, type=ActionRowComponent[ViewComponent]) for d in components]
         for row in rows:
             if not isinstance(row, ActionRowComponent):
                 _log.warning(

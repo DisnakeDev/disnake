@@ -136,7 +136,7 @@ ActionRowMessageComponent: TypeAlias = Union["Button", "AnySelectMenu", "Overflo
 ActionRowModalComponent: TypeAlias = "TextInput"
 
 InteractableMessageComponent: TypeAlias = Union["Button", "AnySelectMenu", "MenuActionItem"]
-ViewMessageComponent: TypeAlias = Union["Button", "AnySelectMenu"]
+ViewComponent: TypeAlias = Union["Button", "AnySelectMenu"]
 
 # any child component type of action rows
 ActionRowChildComponent: TypeAlias = Union[ActionRowMessageComponent, ActionRowModalComponent]  # noqa: UP007
