@@ -307,13 +307,17 @@ jobs:
         # so until things recover a bit, we'll have to test on just 3.10 + 3.15 for now
         exclude:
           - os: macos-latest
-            python: 3.11
+            session:
+              python: 3.11
           - os: macos-latest
-            python: 3.12
+            session:
+              python: 3.12
           - os: macos-latest
-            python: 3.13
+            session:
+              python: 3.13
           - os: macos-latest
-            python: 3.14
+            session:
+              python: 3.14
       fail-fast: true
     continue-on-error: ${{ matrix.session.experimental }}
     env:
