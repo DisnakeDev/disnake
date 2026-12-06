@@ -1985,6 +1985,7 @@ class OverflowMenu(Component):
         self.type: Literal[ComponentType.overflow_menu] = ComponentType.overflow_menu
         self.id = data.get("id", 0)
 
+        # FIXME: consider `items` or `children`, rather than `groups`?
         self.groups: list[OverflowMenuComponentGroup] = [
             OverflowMenuComponentGroup(g) for g in data["groups"]
         ]
