@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from . import (
         ActionRow,
         Button,
+        Collapsible,
         Container,
         File,
         Label,
