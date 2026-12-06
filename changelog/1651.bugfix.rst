@@ -1,0 +1,1 @@
+Improve error message for invalid child component types in :class:`ui.Container` and :class:`ui.Section`.
