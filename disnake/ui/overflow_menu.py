@@ -103,6 +103,13 @@ class OverflowMenuGroup:
         The items in this group.
     label: :class:`str` | :data:`None`
         The group label, if any. Defaults to :data:`None`.
+
+    Attributes
+    ----------
+    components: :class:`list`\[:class:`OverflowMenuItem`]
+        The items in this group.
+    label: :class:`str` | :data:`None`
+        The group label, if any.
     """
 
     __slots__: tuple[str, ...] = (
@@ -116,6 +123,7 @@ class OverflowMenuGroup:
         label: str | None = None,
     ) -> None:
         self.label: str | None = label
+        # TODO: double-check "components"/"items" consistency
         self.components: list[OverflowMenuItem] = list(components)
 
     @property
