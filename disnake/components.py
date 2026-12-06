@@ -2019,7 +2019,7 @@ class OverflowMenuComponentGroup:
     def __init__(self, data: OverflowMenuGroupPayload) -> None:
         self.label: str | None = data.get("label")
         self.components: list[OverflowMenuItem] = [
-            OverflowMenuItem(child) for child in data.get("components", [])
+            _component_factory(child, type=OverflowMenuItem) for child in data.get("components", [])
         ]
 
     def to_dict(self) -> OverflowMenuGroupPayload:
