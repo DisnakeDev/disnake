@@ -2033,7 +2033,7 @@ class OverflowMenuComponentGroup:
         return payload
 
     def __repr__(self) -> str:
-        return f"<OverflowMenuComponentGroup components={self.components!r} label={self.label!r}>"
+        return f"<OverflowMenuComponentGroup label={self.label!r} components={self.components!r}>"
 
 
 class OverflowMenuItem(Component):
