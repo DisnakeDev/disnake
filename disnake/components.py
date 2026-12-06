@@ -2018,6 +2018,7 @@ class OverflowMenuComponentGroup:
 
     def __init__(self, data: OverflowMenuGroupPayload) -> None:
         self.label: str | None = data.get("label")
+        # FIXME: see comment for `OverflowMenu.groups`; perhaps this could be `children` too?
         self.components: list[OverflowMenuItem] = [
             _component_factory(child, type=OverflowMenuItem) for child in data.get("components", [])
         ]
