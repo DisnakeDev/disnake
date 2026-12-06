@@ -12,7 +12,6 @@ from .snowflake import Snowflake
 
 # refer to ../enums.py or https://docs.discord.com/developers/components/reference#component-object
 # for each value's associated component
-# fmt: off
 ComponentType = Literal[
     # v1 components
     1, 2, 3, 4, 5, 6, 7, 8,
@@ -22,8 +21,7 @@ ComponentType = Literal[
     18, 19, 21, 22, 23,
     # (v2) overflow menu components
     25, 26
-]
-# fmt: on
+]  # fmt: skip
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextInputStyle = Literal[1, 2]
 SeparatorSpacing = Literal[1, 2]
