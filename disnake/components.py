@@ -2007,7 +2007,7 @@ class OverflowMenuComponentGroup:
     ----------
     label: :class:`str` | :data:`None`
         The group label, if any.
-    components: :class:`~collections.abc.Sequence`\[:class:`OverflowMenuItem`]
+    components: :class:`list`\[:class:`OverflowMenuItem`]
         The items in this group.
     """
 
