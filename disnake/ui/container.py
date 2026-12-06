@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar, TypeAlias, cast
+from typing import TYPE_CHECKING, ClassVar, cast
 
 from ..colour import Colour
 from ..components import Container as ContainerComponent
@@ -13,21 +13,7 @@ from .item import UIComponent, ensure_ui_component
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-    from .action_row import ActionRow, ActionRowMessageComponent
-    from .file import File
-    from .media_gallery import MediaGallery
-    from .section import Section
-    from .separator import Separator
-    from .text_display import TextDisplay
-
-    ContainerChildUIComponent: TypeAlias = (
-        ActionRow[ActionRowMessageComponent]
-        | Section
-        | TextDisplay
-        | MediaGallery
-        | File
-        | Separator
-    )
+    from ._types import ContainerChildUIComponent
 
 __all__ = ("Container",)
 

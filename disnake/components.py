@@ -138,7 +138,7 @@ ActionRowChildComponentT = TypeVar("ActionRowChildComponentT", bound=ActionRowCh
 
 # valid `Section.accessory` types
 SectionAccessoryComponent: TypeAlias = Union["Thumbnail", "Button"]
-# valid `Section.components` item types
+# valid `Section.children` item types
 SectionChildComponent: TypeAlias = "TextDisplay"
 
 _ContainerLikeChildComponent: TypeAlias = Union[
@@ -149,12 +149,12 @@ _ContainerLikeChildComponent: TypeAlias = Union[
     "FileComponent",
     "Separator",
 ]
-# valid `Container.components` item types
+# valid `Container.children` item types
 ContainerChildComponent: TypeAlias = Union[
     _ContainerLikeChildComponent,
     "Collapsible",
 ]
-# valid `CollapsibleItem.components` item types
+# valid `CollapsibleItem.children` item types
 CollapsibleItemChildComponent: TypeAlias = _ContainerLikeChildComponent
 
 # valid `Label.component` types
