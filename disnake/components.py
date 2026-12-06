@@ -150,7 +150,10 @@ _ContainerLikeChildComponent: TypeAlias = Union[
     "Separator",
 ]
 # valid `Container.components` item types
-ContainerChildComponent: TypeAlias = _ContainerLikeChildComponent
+ContainerChildComponent: TypeAlias = Union[
+    _ContainerLikeChildComponent,
+    "Collapsible",
+]
 # valid `CollapsibleItem.components` item types
 CollapsibleItemChildComponent: TypeAlias = _ContainerLikeChildComponent
 
@@ -1496,7 +1499,7 @@ class Container(Component):
 
     Attributes
     ----------
-    children: :class:`list`\[:class:`ActionRow` | :class:`Section` | :class:`TextDisplay` | :class:`MediaGallery` | :class:`FileComponent` | :class:`Separator`]
+    children: :class:`list`\[:class:`ActionRow` | :class:`Section` | :class:`TextDisplay` | :class:`MediaGallery` | :class:`FileComponent` | :class:`Separator` | :class:`Collapsible`]
         The child components in this container.
     accent_colour: :class:`Colour` | :data:`None`
         The accent colour of the container. An alias exists under ``accent_color``.

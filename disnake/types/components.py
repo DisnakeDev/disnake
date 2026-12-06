@@ -64,7 +64,10 @@ _ContainerLikeChildComponent = Union[
     "FileComponent",
     "SeparatorComponent",
 ]
-ContainerChildComponent = _ContainerLikeChildComponent
+ContainerChildComponent = Union[
+    _ContainerLikeChildComponent,
+    "CollapsibleComponent",
+]
 CollapsibleItemChildComponent = _ContainerLikeChildComponent
 
 # valid message component types (v1/v2)
