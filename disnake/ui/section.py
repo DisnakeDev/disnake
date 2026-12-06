@@ -64,7 +64,7 @@ class Section(UIComponent):
         # this list can be modified without any runtime checks later on,
         # just assume the user knows what they're doing at that point
         self.children: list[TextDisplay] = [
-            TextDisplay(c) if isinstance(c, str) else ensure_ui_component(c, "components")
+            TextDisplay(c) if isinstance(c, str) else ensure_ui_component(c, "*children")
             for c in components
         ]
         self.accessory: SectionAccessoryUIComponent = ensure_ui_component(accessory, "accessory")
