@@ -47,6 +47,8 @@ if TYPE_CHECKING:
         CheckboxComponent as CheckboxComponentPayload,
         CheckboxGroupComponent as CheckboxGroupComponentPayload,
         CheckboxGroupOption as CheckboxGroupOptionPayload,
+        CollapsibleComponent as CollapsibleComponentPayload,
+        CollapsibleItem as CollapsibleItemPayload,
         Component as ComponentPayload,
         ComponentType as ComponentTypeLiteral,
         ContainerComponent as ContainerComponentPayload,
@@ -101,6 +103,8 @@ __all__ = (
     "RadioGroup",
     "CheckboxGroup",
     "Checkbox",
+    "CollapsibleComponentItem",
+    "Collapsible",
 )
 
 # miscellaneous components-related type aliases
@@ -137,8 +141,7 @@ SectionAccessoryComponent: TypeAlias = Union["Thumbnail", "Button"]
 # valid `Section.components` item types
 SectionChildComponent: TypeAlias = "TextDisplay"
 
-# valid `Container.components` item types
-ContainerChildComponent: TypeAlias = Union[
+_ContainerLikeChildComponent: TypeAlias = Union[
     "ActionRow[ActionRowMessageComponent]",
     "Section",
     "TextDisplay",
@@ -146,6 +149,10 @@ ContainerChildComponent: TypeAlias = Union[
     "FileComponent",
     "Separator",
 ]
+# valid `Container.components` item types
+ContainerChildComponent: TypeAlias = _ContainerLikeChildComponent
+# valid `CollapsibleItem.components` item types
+CollapsibleItemChildComponent: TypeAlias = _ContainerLikeChildComponent
 
 # valid `Label.component` types
 LabelChildComponent = Union[
@@ -166,6 +173,7 @@ MessageTopLevelComponentV2 = Union[
     "FileComponent",
     "Separator",
     "Container",
+    "Collapsible",
 ]
 MessageTopLevelComponent: TypeAlias = Union[MessageTopLevelComponentV1, MessageTopLevelComponentV2]  # noqa: UP007
 
@@ -213,6 +221,7 @@ class Component:
     - :class:`RadioGroup`
     - :class:`CheckboxGroup`
     - :class:`Checkbox`
+    - :class:`Collapsible`
 
     This class is abstract and cannot be instantiated.
 
@@ -1941,6 +1950,109 @@ class Checkbox(Component):
         }
 
 
+# XXX: this name might make things a little inconsistent;
+# overflow menus use OM -> OMGroup -> OMItem, whereas with this one,
+# the [...]Item model would contain yet more child components and isn't a
+# "leaf" model in the hierarchy. just seems like it could be confusing.
+class CollapsibleComponentItem:
+    r"""Represents an item inside a :class:`Collapsible` component.
+
+    .. versionadded:: |vnext|
+
+    Attributes
+    ----------
+    label: :class:`str`
+        The item label.
+    description: :class:`str` | :data:`None`
+        The item description, if any.
+    expanded: :class:`bool`
+        Whether the item is pre-expanded.
+        Defaults to ``False``.
+    children: :class:`list`\[:class:`ActionRow` | :class:`Section` | :class:`TextDisplay` | :class:`MediaGallery` | :class:`FileComponent` | :class:`Separator`]
+        The child components in this item.
+    """
+
+    __slots__: tuple[str, ...] = (
+        "label",
+        "description",
+        "expanded",
+        "children",
+    )
+
+    def __init__(self, data: CollapsibleItemPayload) -> None:
+        self.label: str = data["label"]
+        self.description: str | None = data.get("description")
+        self.expanded: bool = data.get("expanded", False)
+
+        self.children: list[CollapsibleItemChildComponent] = [
+            _component_factory(d, type=CollapsibleItemChildComponent)
+            for d in data.get("components", [])
+        ]
+
+    def to_dict(self) -> CollapsibleItemPayload:
+        payload: CollapsibleItemPayload = {
+            "label": self.label,
+            "expanded": self.expanded,
+            "components": [child.to_dict() for child in self.children],
+        }
+
+        if self.description:
+            payload["description"] = self.description
+
+        return payload
+
+    def __repr__(self) -> str:
+        return (
+            f"<CollapsibleComponentItem label={self.label!r} description={self.description!r}"
+            f" expanded={self.expanded!r} children={self.children!r}>"
+        )
+
+
+class Collapsible(Component):
+    r"""Represents a collapsible container from the Discord Bot UI Kit (v2).
+
+    The child items can be expanded and closed (showing/hiding the components they contain).
+
+    .. note::
+        The user constructible and usable type to create a
+        collapsible is :class:`disnake.ui.Collapsible`.
+
+    .. versionadded:: |vnext|
+
+    Attributes
+    ----------
+    items: :class:`list`\[:class:`CollapsibleComponentItem`]
+        The child items in this collapsible.
+    id: :class:`int`
+        The numeric identifier for the component. Must be unique within a message.
+        This is always present in components received from the API.
+        If set to ``0`` (the default) when sending a component, the API will assign
+        sequential identifiers to the components in the message.
+    """
+
+    __slots__: tuple[str, ...] = ("items",)
+
+    __repr_attributes__: ClassVar[tuple[str, ...]] = (*Component.__repr_attributes__, *__slots__)
+
+    is_v2 = True
+
+    def __init__(self, data: CollapsibleComponentPayload) -> None:
+        self.type: Literal[ComponentType.collapsible] = ComponentType.collapsible
+        self.id = data.get("id", 0)
+
+        # TODO: `children` instead of `items`? see also overflow menus.
+        self.items: list[CollapsibleComponentItem] = [
+            CollapsibleComponentItem(i) for i in data.get("items", [])
+        ]
+
+    def to_dict(self) -> CollapsibleComponentPayload:
+        return {
+            "type": self.type.value,
+            "id": self.id,
+            "items": [child.to_dict() for child in self.items],
+        }
+
+
 # types of components that are allowed in a message's action rows;
 # see also `ActionRowMessageComponent` type alias
 VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES: Final = (
@@ -1994,6 +2106,7 @@ COMPONENT_LOOKUP: Mapping[ComponentTypeLiteral, type[Component]] = {
     ComponentType.radio_group.value: RadioGroup,
     ComponentType.checkbox_group.value: CheckboxGroup,
     ComponentType.checkbox.value: Checkbox,
+    ComponentType.collapsible.value: Collapsible,
 }
 
 
