@@ -1,0 +1,1 @@
+Add new :class:`ui.Collapsible` message component, which contains other components that can be expanded and collapsed.
