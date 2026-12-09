@@ -13,6 +13,7 @@ from .snowflake import Snowflake
 ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23]
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextInputStyle = Literal[1, 2]
+ThumbnailSize = Literal[0, 1, 2, 3, 4]
 SeparatorSpacing = Literal[1, 2]
 
 SelectDefaultValueType = Literal["user", "role", "channel"]
@@ -268,6 +269,7 @@ class ThumbnailComponent(_BaseComponent):
     media: UnfurledMediaItem
     description: NotRequired[str]
     spoiler: NotRequired[bool]
+    size: NotRequired[ThumbnailSize]
 
 
 class MediaGalleryItem(TypedDict):
