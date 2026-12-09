@@ -2471,7 +2471,7 @@ class SharedClientThemeBase(Enum):
 
 
 class ThumbnailSize(Enum):
-    """Specifies the display size of a :class:`Thumbnail`.
+    """Specifies the displayed size of a :class:`Thumbnail`.
 
     .. versionadded:: |vnext|
     """
