@@ -23,7 +23,7 @@ __all__ = (
 class Collapsible(UIComponent):
     r"""Represents a UI collapsible container.
 
-    The child items can be expanded and closed (showing/hiding the components they contain).
+    The child items can be expanded and collapsed (showing/hiding the components they contain).
 
     .. versionadded:: |vnext|
 
@@ -97,7 +97,7 @@ class CollapsibleItem:
     ----------
     label: :class:`str`
         The item label.
-    *children: :class:`ActionRow` | :class:`Section` | :class:`TextDisplay` | :class:`MediaGallery` | :class:`FileComponent` | :class:`Separator`
+    *children: :class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator`
         The child components in this item.
     description: :class:`str` | :data:`None`
         The item description, if any.
@@ -113,7 +113,7 @@ class CollapsibleItem:
         The item description, if any.
     expanded: :class:`bool`
         Whether the item is pre-expanded.
-    children: :class:`list`\[:class:`ActionRow` | :class:`Section` | :class:`TextDisplay` | :class:`MediaGallery` | :class:`FileComponent` | :class:`Separator`]
+    children: :class:`list`\[:class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator`]
         The child components in this item.
     """
 

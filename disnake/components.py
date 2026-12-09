@@ -2014,7 +2014,7 @@ class CollapsibleComponentItem:
 class Collapsible(Component):
     r"""Represents a collapsible container from the Discord Bot UI Kit (v2).
 
-    The child items can be expanded and closed (showing/hiding the components they contain).
+    The child items can be expanded and collapsed (showing/hiding the components they contain).
 
     .. note::
         The user constructible and usable type to create a
