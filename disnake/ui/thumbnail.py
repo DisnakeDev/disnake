@@ -33,9 +33,9 @@ class Thumbnail(UIComponent):
         The thumbnail's description ("alt text"), if any.
     spoiler: :class:`bool`
         Whether the thumbnail is marked as a spoiler. Defaults to ``False``.
-    size: :class:`ThumbnailSize`
+    size: :class:`.ThumbnailSize`
         The thumbnail's displayed size.
-        Defaults to :attr:`ThumbnailSize.large_responsive`.
+        Defaults to :attr:`.ThumbnailSize.large_responsive`.
 
         .. versionadded:: |vnext|
     id: :class:`int`
@@ -102,7 +102,7 @@ class Thumbnail(UIComponent):
 
     @property
     def size(self) -> ThumbnailSize:
-        """:class:`bool`: The thumbnail's displayed size.
+        """:class:`.ThumbnailSize`: The thumbnail's displayed size.
 
         .. versionadded:: |vnext|
         """
