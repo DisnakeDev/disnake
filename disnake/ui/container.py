@@ -27,7 +27,7 @@ class Container(UIComponent):
 
     Parameters
     ----------
-    *components: :class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator`
+    *components: :class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator` | :class:`~.ui.Collapsible`
         The components in this container.
     accent_colour: :class:`.Colour` | :data:`None`
         The accent colour of the container.
@@ -41,7 +41,7 @@ class Container(UIComponent):
 
     Attributes
     ----------
-    children: :class:`list`\[:class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator`]
+    children: :class:`list`\[:class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator` | :class:`~.ui.Collapsible`]
         The list of child components in this container.
     accent_colour: :class:`.Colour` | :data:`None`
         The accent colour of the container.
