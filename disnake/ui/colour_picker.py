@@ -14,11 +14,15 @@ from .item import UIComponent
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-__all__ = ("ColourPicker",)
+__all__ = ("ColourPicker", "ColorPicker")
 
 
 class ColourPicker(UIComponent):
     r"""Represents a UI colour picker.
+
+    An alias for this exists under ``ColorPicker``.
+
+    This can only be used in a :class:`~.ui.Modal`.
 
     .. versionadded:: |vnext|
 
@@ -108,3 +112,6 @@ class ColourPicker(UIComponent):
             default=component.default,
             id=component.id,
         )
+
+
+ColorPicker = ColourPicker

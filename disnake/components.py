@@ -79,7 +79,7 @@ __all__ = (
     "Button",
     "BaseSelectMenu",
     "StringSelectMenu",
-    "SelectMenu",
+    "SelectMenu",  # alias
     "UserSelectMenu",
     "RoleSelectMenu",
     "MentionableSelectMenu",
@@ -103,6 +103,7 @@ __all__ = (
     "CheckboxGroup",
     "Checkbox",
     "ColourPicker",
+    "ColorPicker",  # alias
 )
 
 # miscellaneous components-related type aliases
@@ -1948,6 +1949,8 @@ class Checkbox(Component):
 class ColourPicker(Component):
     r"""Represents a colour picker component from the Discord Bot UI Kit.
 
+    An alias for this exists under ``ColorPicker``.
+
     This can only be used in modals.
 
     .. note::
@@ -2003,6 +2006,9 @@ class ColourPicker(Component):
             payload["default"] = self.default.value
 
         return payload
+
+
+ColorPicker = ColourPicker
 
 
 # types of components that are allowed in a message's action rows;

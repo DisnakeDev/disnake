@@ -1220,6 +1220,8 @@ class ComponentType(Enum):
 
     .. versionadded:: |vnext|
     """
+    color_picker = colour_picker
+    """An alias for :attr:`colour_picker`."""
 
     def __int__(self) -> int:
         return self.value
