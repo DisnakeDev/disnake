@@ -246,7 +246,7 @@ OverflowMenu
 
 .. attributetable:: OverflowMenu
 
-.. autoclass:: OverflowMenu()
+.. autoclass:: OverflowMenu
     :members:
     :inherited-members:
 
@@ -256,7 +256,7 @@ OverflowMenuGroup
 
 .. attributetable:: OverflowMenuGroup
 
-.. autoclass:: OverflowMenuGroup()
+.. autoclass:: OverflowMenuGroup
     :members:
     :inherited-members:
 
@@ -265,7 +265,7 @@ OverflowMenuItem
 
 .. attributetable:: OverflowMenuItem
 
-.. autoclass:: OverflowMenuItem()
+.. autoclass:: OverflowMenuItem
     :members:
     :inherited-members:
 
