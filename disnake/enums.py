@@ -1215,6 +1215,11 @@ class ComponentType(Enum):
 
     .. versionadded:: 2.12
     """
+    color_picker = 28
+    """Represents a color picker component.
+
+    .. versionadded:: |vnext|
+    """
 
     def __int__(self) -> int:
         return self.value
