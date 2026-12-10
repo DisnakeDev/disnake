@@ -241,6 +241,15 @@ Checkbox
     :members:
     :inherited-members:
 
+ColorPicker
+~~~~~~~~~~~
+
+.. attributetable:: ColorPicker
+
+.. autoclass:: ColorPicker()
+    :members:
+    :inherited-members:
+
 
 Functions
 ---------
