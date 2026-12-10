@@ -1215,6 +1215,13 @@ class ComponentType(Enum):
 
     .. versionadded:: 2.12
     """
+    colour_picker = 28
+    """Represents a colour picker component.
+
+    .. versionadded:: |vnext|
+    """
+    color_picker = colour_picker
+    """An alias for :attr:`colour_picker`."""
 
     def __int__(self) -> int:
         return self.value

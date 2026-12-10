@@ -47,6 +47,7 @@ if TYPE_CHECKING:
         CheckboxComponent as CheckboxComponentPayload,
         CheckboxGroupComponent as CheckboxGroupComponentPayload,
         CheckboxGroupOption as CheckboxGroupOptionPayload,
+        ColorPickerComponent as ColorPickerComponentPayload,
         Component as ComponentPayload,
         ComponentType as ComponentTypeLiteral,
         ContainerComponent as ContainerComponentPayload,
@@ -78,7 +79,7 @@ __all__ = (
     "Button",
     "BaseSelectMenu",
     "StringSelectMenu",
-    "SelectMenu",
+    "SelectMenu",  # alias
     "UserSelectMenu",
     "RoleSelectMenu",
     "MentionableSelectMenu",
@@ -101,6 +102,8 @@ __all__ = (
     "RadioGroup",
     "CheckboxGroup",
     "Checkbox",
+    "ColourPicker",
+    "ColorPicker",  # alias
 )
 
 # miscellaneous components-related type aliases
@@ -155,6 +158,7 @@ LabelChildComponent = Union[
     "RadioGroup",
     "CheckboxGroup",
     "Checkbox",
+    "ColourPicker",
 ]
 
 # valid `Message.components` item types (v1/v2)
@@ -213,6 +217,7 @@ class Component:
     - :class:`RadioGroup`
     - :class:`CheckboxGroup`
     - :class:`Checkbox`
+    - :class:`ColourPicker`
 
     This class is abstract and cannot be instantiated.
 
@@ -1565,7 +1570,7 @@ class Label(Component):
         The label text.
     description: :class:`str` | :data:`None`
         The description text for the label.
-    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelectMenu` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox`
+    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelectMenu` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox` | :class:`ColourPicker`
         The component within the label.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a modal.
@@ -1941,6 +1946,71 @@ class Checkbox(Component):
         }
 
 
+class ColourPicker(Component):
+    r"""Represents a colour picker component from the Discord Bot UI Kit.
+
+    An alias for this exists under ``ColorPicker``.
+
+    This can only be used in modals.
+
+    .. note::
+        The user constructible and usable type to create a
+        colour picker is :class:`disnake.ui.ColourPicker`.
+
+    .. versionadded:: |vnext|
+
+    Attributes
+    ----------
+    custom_id: :class:`str`
+        The ID of the colour picker that gets received during an interaction.
+    required: :class:`bool`
+        Whether selecting a colour in this colour picker is required.
+        Defaults to ``True``.
+    default: :class:`Colour` | :data:`None`
+        The default/initial value of this colour picker.
+        Defaults to :data:`None`.
+    id: :class:`int`
+        The numeric identifier for the component. Must be unique within a modal.
+        This is always present in components received from the API.
+        If set to ``0`` (the default) when sending a component, the API will assign
+        sequential identifiers to the components in the modal.
+    """
+
+    __slots__: tuple[str, ...] = (
+        "custom_id",
+        "required",
+        "default",
+    )
+
+    __repr_attributes__: ClassVar[tuple[str, ...]] = (*Component.__repr_attributes__, *__slots__)
+
+    def __init__(self, data: ColorPickerComponentPayload) -> None:
+        self.type: Literal[ComponentType.colour_picker] = ComponentType.colour_picker
+        self.id = data.get("id", 0)
+
+        self.custom_id: str = data["custom_id"]
+        self.required: bool = data.get("required", True)
+        self.default: Colour | None = (
+            Colour(default) if (default := data.get("default")) is not None else None
+        )
+
+    def to_dict(self) -> ColorPickerComponentPayload:
+        payload: ColorPickerComponentPayload = {
+            "type": self.type.value,
+            "id": self.id,
+            "custom_id": self.custom_id,
+            "required": self.required,
+        }
+
+        if self.default is not None:
+            payload["default"] = self.default.value
+
+        return payload
+
+
+ColorPicker = ColourPicker
+
+
 # types of components that are allowed in a message's action rows;
 # see also `ActionRowMessageComponent` type alias
 VALID_ACTION_ROW_MESSAGE_COMPONENT_TYPES: Final = (
@@ -1994,6 +2064,7 @@ COMPONENT_LOOKUP: Mapping[ComponentTypeLiteral, type[Component]] = {
     ComponentType.radio_group.value: RadioGroup,
     ComponentType.checkbox_group.value: CheckboxGroup,
     ComponentType.checkbox.value: Checkbox,
+    ComponentType.colour_picker.value: ColourPicker,
 }
 
 

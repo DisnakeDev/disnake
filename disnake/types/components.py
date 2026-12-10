@@ -10,7 +10,7 @@ from .channel import ChannelType
 from .emoji import PartialEmoji
 from .snowflake import Snowflake
 
-ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23]
+ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23, 28]
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextInputStyle = Literal[1, 2]
 SeparatorSpacing = Literal[1, 2]
@@ -38,6 +38,7 @@ Component = Union[
     "RadioGroupComponent",
     "CheckboxGroupComponent",
     "CheckboxComponent",
+    "ColorPickerComponent",
 ]
 
 ActionRowChildComponent = Union[
@@ -53,6 +54,7 @@ LabelChildComponent = Union[
     "RadioGroupComponent",
     "CheckboxGroupComponent",
     "CheckboxComponent",
+    "ColorPickerComponent",
 ]
 
 # valid message component types (v1/v2)
@@ -229,6 +231,13 @@ class CheckboxComponent(_BaseComponent):
     type: Literal[23]
     custom_id: str
     default: NotRequired[bool]
+
+
+class ColorPickerComponent(_BaseComponent):
+    type: Literal[28]
+    custom_id: str
+    required: NotRequired[bool]
+    default: NotRequired[int | None]
 
 
 # components v2

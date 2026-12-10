@@ -57,6 +57,7 @@ class Modal:
                 - :class:`.ui.RadioGroup`
                 - :class:`.ui.CheckboxGroup`
                 - :class:`.ui.Checkbox`
+                - :class:`.ui.ColourPicker`
 
         .. versionchanged:: 2.11
             Using action rows in modals or passing :class:`.ui.TextInput` directly
