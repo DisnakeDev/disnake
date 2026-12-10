@@ -179,6 +179,7 @@ version_info: VersionInfo = VersionInfo{version_tuple}
 skip = ['docs/_static/**', '*.po']
 ignore-words-list = ['GroupT', "OT",]
 
+
 [tool.ruff]
 line-length = 100
 extend-exclude = ["*.md"]  # don't format python code in markdown files
@@ -340,8 +341,12 @@ combine-as-imports = true
 [tool.ruff.lint.pydocstyle]
 convention = "numpy"
 
+[tool.ruff.lint.pyflakes]
+extend-generics = ["disnake.flags.ListBaseFlags"]
+
 [tool.ruff.lint.pyupgrade]
 keep-runtime-typing = true
+
 
 [tool.towncrier]
 template = "changelog/_template.rst.jinja"
