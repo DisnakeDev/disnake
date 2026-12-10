@@ -30,7 +30,7 @@ class ColourPicker(UIComponent):
     required: :class:`bool`
         Whether selecting a colour in this colour picker is required.
         Defaults to ``True``.
-    default: :class:`Colour` | :data:`None`
+    default: :class:`.Colour` | :data:`None`
         The default/initial value of this colour picker.
         Defaults to :data:`None`.
     id: :class:`int`
@@ -86,7 +86,7 @@ class ColourPicker(UIComponent):
 
     @property
     def default(self) -> Colour | None:
-        """:class:`bool`: The default/initial value of this colour picker."""
+        """:class:`.Colour` | :data:`None`: The default/initial value of this colour picker."""
         return self._underlying.default
 
     @default.setter
