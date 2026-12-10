@@ -246,7 +246,7 @@ ColourPicker
 
 .. attributetable:: ColourPicker
 
-.. autoclass:: ColourPicker()
+.. autoclass:: ColourPicker
     :members:
     :inherited-members:
 
