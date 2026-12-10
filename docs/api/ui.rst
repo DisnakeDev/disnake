@@ -246,7 +246,7 @@ Collapsible
 
 .. attributetable:: Collapsible
 
-.. autoclass:: Collapsible()
+.. autoclass:: Collapsible
     :members:
     :inherited-members:
 
@@ -255,7 +255,7 @@ CollapsibleItem
 
 .. attributetable:: CollapsibleItem
 
-.. autoclass:: CollapsibleItem()
+.. autoclass:: CollapsibleItem
     :members:
     :inherited-members:
 
