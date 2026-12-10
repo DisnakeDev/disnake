@@ -42,7 +42,7 @@ all_ui_component_objects: list[ui.UIComponent] = [
     ui.RadioGroup([]),
     ui.CheckboxGroup([]),
     ui.Checkbox(),
-    ui.ColorPicker(),
+    ui.ColourPicker(),
 ]
 
 _missing = set(all_ui_component_types) ^ set(map(type, all_ui_component_objects))

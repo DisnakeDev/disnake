@@ -25,7 +25,7 @@ from ..components import (
     ChannelSelectMenu as ChannelSelectComponent,
     Checkbox as CheckboxComponent,
     CheckboxGroup as CheckboxGroupComponent,
-    ColorPicker as ColorPickerComponent,
+    ColourPicker as ColourPickerComponent,
     Component,
     Container as ContainerComponent,
     FileComponent as FileComponent,
@@ -57,7 +57,7 @@ from ._types import (
 from .button import Button
 from .checkbox import Checkbox
 from .checkbox_group import CheckboxGroup
-from .color_picker import ColorPicker
+from .colour_picker import ColourPicker
 from .container import Container
 from .file import File
 from .file_upload import FileUpload
@@ -1158,7 +1158,7 @@ UI_COMPONENT_LOOKUP: Mapping[type[Component], type[UIComponent]] = {
     RadioGroupComponent: RadioGroup,
     CheckboxGroupComponent: CheckboxGroup,
     CheckboxComponent: Checkbox,
-    ColorPickerComponent: ColorPicker,
+    ColourPickerComponent: ColourPicker,
 }
 
 

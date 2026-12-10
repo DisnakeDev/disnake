@@ -67,7 +67,7 @@ class UIComponent(ABC):
     - :class:`disnake.ui.RadioGroup`
     - :class:`disnake.ui.CheckboxGroup`
     - :class:`disnake.ui.Checkbox`
-    - :class:`disnake.ui.ColorPicker`
+    - :class:`disnake.ui.ColourPicker`
 
     .. versionadded:: 2.11
     """

@@ -1,1 +1,1 @@
-Add new :class:`ui.ColorPicker` modal component.
+Add new :class:`ui.ColourPicker` modal component.

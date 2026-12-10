@@ -186,7 +186,7 @@ class ModalInteraction(Interaction[ClientT]):
                     value = component.get("value")
                 case ComponentType.string_select.value | ComponentType.checkbox_group.value:
                     value = component.get("values")
-                case ComponentType.color_picker.value:
+                case ComponentType.colour_picker.value:
                     value = Colour(v) if (v := component.get("value")) is not None else None
                 case t if (
                     t in _SELECT_COMPONENT_TYPE_VALUES or t == ComponentType.file_upload.value

@@ -1215,8 +1215,8 @@ class ComponentType(Enum):
 
     .. versionadded:: 2.12
     """
-    color_picker = 28
-    """Represents a color picker component.
+    colour_picker = 28
+    """Represents a colour picker component.
 
     .. versionadded:: |vnext|
     """

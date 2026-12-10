@@ -102,7 +102,7 @@ __all__ = (
     "RadioGroup",
     "CheckboxGroup",
     "Checkbox",
-    "ColorPicker",
+    "ColourPicker",
 )
 
 # miscellaneous components-related type aliases
@@ -157,7 +157,7 @@ LabelChildComponent = Union[
     "RadioGroup",
     "CheckboxGroup",
     "Checkbox",
-    "ColorPicker",
+    "ColourPicker",
 ]
 
 # valid `Message.components` item types (v1/v2)
@@ -216,7 +216,7 @@ class Component:
     - :class:`RadioGroup`
     - :class:`CheckboxGroup`
     - :class:`Checkbox`
-    - :class:`ColorPicker`
+    - :class:`ColourPicker`
 
     This class is abstract and cannot be instantiated.
 
@@ -1569,7 +1569,7 @@ class Label(Component):
         The label text.
     description: :class:`str` | :data:`None`
         The description text for the label.
-    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelectMenu` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox` | :class:`ColorPicker`
+    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelectMenu` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox` | :class:`ColourPicker`
         The component within the label.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a modal.
@@ -1945,27 +1945,26 @@ class Checkbox(Component):
         }
 
 
-# TODO: maybe add Colour* aliases for everything? *shrug*
-class ColorPicker(Component):
-    r"""Represents a color picker component from the Discord Bot UI Kit.
+class ColourPicker(Component):
+    r"""Represents a colour picker component from the Discord Bot UI Kit.
 
     This can only be used in modals.
 
     .. note::
         The user constructible and usable type to create a
-        color picker is :class:`disnake.ui.ColorPicker`.
+        colour picker is :class:`disnake.ui.ColourPicker`.
 
     .. versionadded:: |vnext|
 
     Attributes
     ----------
     custom_id: :class:`str`
-        The ID of the color picker that gets received during an interaction.
+        The ID of the colour picker that gets received during an interaction.
     required: :class:`bool`
-        Whether selecting a color in this color picker is required.
+        Whether selecting a colour in this colour picker is required.
         Defaults to ``True``.
-    default: :class:`Color` | :data:`None`
-        The default/initial value of this color picker.
+    default: :class:`Colour` | :data:`None`
+        The default/initial value of this colour picker.
         Defaults to :data:`None`.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a modal.
@@ -1983,7 +1982,7 @@ class ColorPicker(Component):
     __repr_attributes__: ClassVar[tuple[str, ...]] = (*Component.__repr_attributes__, *__slots__)
 
     def __init__(self, data: ColorPickerComponentPayload) -> None:
-        self.type: Literal[ComponentType.color_picker] = ComponentType.color_picker
+        self.type: Literal[ComponentType.colour_picker] = ComponentType.colour_picker
         self.id = data.get("id", 0)
 
         self.custom_id: str = data["custom_id"]
@@ -2059,7 +2058,7 @@ COMPONENT_LOOKUP: Mapping[ComponentTypeLiteral, type[Component]] = {
     ComponentType.radio_group.value: RadioGroup,
     ComponentType.checkbox_group.value: CheckboxGroup,
     ComponentType.checkbox.value: Checkbox,
-    ComponentType.color_picker.value: ColorPicker,
+    ComponentType.colour_picker.value: ColourPicker,
 }
 
 

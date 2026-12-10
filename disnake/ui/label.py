@@ -15,7 +15,7 @@ if TYPE_CHECKING:
     from ._types import AnySelect
     from .checkbox import Checkbox
     from .checkbox_group import CheckboxGroup
-    from .color_picker import ColorPicker
+    from .colour_picker import ColourPicker
     from .file_upload import FileUpload
     from .radio_group import RadioGroup
     from .text_input import TextInput
@@ -27,7 +27,7 @@ if TYPE_CHECKING:
         | RadioGroup
         | CheckboxGroup
         | Checkbox
-        | ColorPicker
+        | ColourPicker
     )
 
 __all__ = ("Label",)
@@ -45,7 +45,7 @@ class Label(UIComponent):
     ----------
     text: :class:`str`
         The label text.
-    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelect` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox` | :class:`ColorPicker`
+    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelect` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox` | :class:`ColourPicker`
         The component within the label.
 
         Currently supports the following components:
@@ -55,7 +55,7 @@ class Label(UIComponent):
             - :class:`.ui.RadioGroup`
             - :class:`.ui.CheckboxGroup`
             - :class:`.ui.Checkbox`
-            - :class:`.ui.ColorPicker`
+            - :class:`.ui.ColourPicker`
     description: :class:`str` | :data:`None`
         The description text for the label.
     id: :class:`int`
@@ -68,7 +68,7 @@ class Label(UIComponent):
     ----------
     text: :class:`str`
         The label text.
-    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelect` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox` | :class:`ColorPicker`
+    component: :class:`TextInput` | :class:`FileUpload` | :class:`BaseSelect` | :class:`RadioGroup` | :class:`CheckboxGroup` | :class:`Checkbox` | :class:`ColourPicker`
         The component within the label.
     description: :class:`str` | :data:`None`
         The description text for the label.

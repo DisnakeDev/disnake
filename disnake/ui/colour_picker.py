@@ -6,7 +6,7 @@ import os
 from typing import TYPE_CHECKING, ClassVar
 
 from ..colour import Colour
-from ..components import ColorPicker as ColorPickerComponent
+from ..components import ColourPicker as ColourPickerComponent
 from ..enums import ComponentType
 from ..utils import MISSING
 from .item import UIComponent
@@ -14,24 +14,24 @@ from .item import UIComponent
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-__all__ = ("ColorPicker",)
+__all__ = ("ColourPicker",)
 
 
-class ColorPicker(UIComponent):
-    r"""Represents a UI color picker.
+class ColourPicker(UIComponent):
+    r"""Represents a UI colour picker.
 
     .. versionadded:: |vnext|
 
     Parameters
     ----------
     custom_id: :class:`str`
-        The ID of the color picker that gets received during an interaction.
+        The ID of the colour picker that gets received during an interaction.
         If not given then one is generated for you.
     required: :class:`bool`
-        Whether selecting a color in this color picker is required.
+        Whether selecting a colour in this colour picker is required.
         Defaults to ``True``.
-    default: :class:`Color` | :data:`None`
-        The default/initial value of this color picker.
+    default: :class:`Colour` | :data:`None`
+        The default/initial value of this colour picker.
         Defaults to :data:`None`.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a modal.
@@ -47,7 +47,7 @@ class ColorPicker(UIComponent):
         "id",
     )
     # We have to set this to MISSING in order to overwrite the abstract property from UIComponent
-    _underlying: ColorPickerComponent = MISSING
+    _underlying: ColourPickerComponent = MISSING
 
     def __init__(
         self,
@@ -58,8 +58,8 @@ class ColorPicker(UIComponent):
         id: int = 0,
     ) -> None:
         custom_id = os.urandom(16).hex() if custom_id is MISSING else custom_id
-        self._underlying = ColorPickerComponent._raw_construct(
-            type=ComponentType.color_picker,
+        self._underlying = ColourPickerComponent._raw_construct(
+            type=ComponentType.colour_picker,
             id=id,
             custom_id=custom_id,
             required=required,
@@ -68,7 +68,7 @@ class ColorPicker(UIComponent):
 
     @property
     def custom_id(self) -> str:
-        """:class:`str`: The ID of the color picker that gets received during an interaction."""
+        """:class:`str`: The ID of the colour picker that gets received during an interaction."""
         return self._underlying.custom_id
 
     @custom_id.setter
@@ -77,7 +77,7 @@ class ColorPicker(UIComponent):
 
     @property
     def required(self) -> bool:
-        """:class:`bool`: Whether the color picker is required."""
+        """:class:`bool`: Whether the colour picker is required."""
         return self._underlying.required
 
     @required.setter
@@ -86,7 +86,7 @@ class ColorPicker(UIComponent):
 
     @property
     def default(self) -> Colour | None:
-        """:class:`bool`: The default/initial value of this color picker."""
+        """:class:`bool`: The default/initial value of this colour picker."""
         return self._underlying.default
 
     @default.setter
@@ -101,7 +101,7 @@ class ColorPicker(UIComponent):
         self._underlying.default = colour
 
     @classmethod
-    def from_component(cls, component: ColorPickerComponent) -> Self:
+    def from_component(cls, component: ColourPickerComponent) -> Self:
         return cls(
             custom_id=component.custom_id,
             required=component.required,
