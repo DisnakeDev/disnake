@@ -168,6 +168,9 @@ class TestBaseFlags:
         with pytest.raises(TypeError, match=r"'h' is not a valid flag name."):
             TestFlags(h=True)
 
+        with pytest.raises(TypeError, match=r"'h', 'i' are not valid flag names."):
+            TestFlags(h=True, i=True)
+
     def test_set_require_bool(self) -> None:
         with pytest.raises(TypeError, match=r"Value to set for TestFlags must be a bool."):
             TestFlags(one="h")  # pyright: ignore[reportArgumentType]

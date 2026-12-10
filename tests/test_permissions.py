@@ -31,6 +31,9 @@ class TestPermissions:
         with pytest.raises(TypeError, match=r"'h' is not a valid permission name."):
             Permissions(h=True)  # pyright: ignore[reportCallIssue]
 
+        with pytest.raises(TypeError, match=r"'h', 'i' are not valid permission names."):
+            Permissions(h=True, i=True)  # pyright: ignore[reportCallIssue]
+
     @pytest.mark.parametrize(
         ("perms_int", "other_int", "expected"),
         [

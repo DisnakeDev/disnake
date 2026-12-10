@@ -141,12 +141,21 @@ class BaseFlags:
         cls.DEFAULT_VALUE = cls.ALL_FLAGS_VALUE if default_all_set else 0
 
     def _init_from_mapping(self, mapping: Mapping[str, bool], /) -> None:
+        valid_flags = self.VALID_FLAGS
         try:
             for key, value in mapping.items():
-                self._set_flag(self.VALID_FLAGS[key], value)
+                self._set_flag(valid_flags[key], value)
 
-        except KeyError as err:
-            msg = f"{err.args[0]!r} is not a valid {self._FRIENDLY_FLAG_NAME} name."
+        except KeyError:
+            invalid_keys = mapping.keys() - valid_flags.keys()
+
+            if len(invalid_keys) == 1:
+                [invalid_key] = invalid_keys
+                msg = f"{invalid_key!r} is not a valid {self._FRIENDLY_FLAG_NAME} name."
+            else:
+                parts = ", ".join(map(repr, sorted(invalid_keys)))
+                msg = f"{parts} are not valid {self._FRIENDLY_FLAG_NAME} names."
+
             raise TypeError(msg) from None
 
     @classmethod
