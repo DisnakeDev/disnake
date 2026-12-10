@@ -9,6 +9,7 @@ from typing import (
     TypeVar,
 )
 
+from ..colour import Colour
 from ..components import _SELECT_COMPONENT_TYPE_VALUES
 from ..enums import ComponentType
 from ..message import Message
@@ -173,8 +174,8 @@ class ModalInteraction(Interaction[ClientT]):
 
     def _resolve_values(
         self, resolve: Callable[[Snowflake, ComponentType], T]
-    ) -> dict[str, str | bool | Sequence[str | T] | None]:
-        values: dict[str, str | bool | Sequence[str | T] | None] = {}
+    ) -> dict[str, str | bool | Colour | Sequence[str | T] | None]:
+        values: dict[str, str | bool | Colour | Sequence[str | T] | None] = {}
         for component in self.walk_raw_components():
             match component["type"]:
                 case (
@@ -185,11 +186,13 @@ class ModalInteraction(Interaction[ClientT]):
                     value = component.get("value")
                 case ComponentType.string_select.value | ComponentType.checkbox_group.value:
                     value = component.get("values")
+                case ComponentType.color_picker.value:
+                    value = Colour(v) if (v := component.get("value")) is not None else None
                 case t if (
                     t in _SELECT_COMPONENT_TYPE_VALUES or t == ComponentType.file_upload.value
                 ):
                     # auto-populated selects or file upload
-                    component_type = ComponentType(component["type"])
+                    component_type = ComponentType(t)
                     value = [resolve(v, component_type) for v in component.get("values") or []]
                 case _:
                     continue
@@ -225,6 +228,7 @@ class ModalInteraction(Interaction[ClientT]):
           or :data:`None` if the radio group wasn't required and the user didn't select any.
         - :class:`CheckboxGroup`: :class:`~collections.abc.Sequence`\[:class:`str`] - The :attr:`value <GroupOption>`\s of the options the user selected.
         - :class:`Checkbox`: :class:`bool` - ``True`` if the user selected the checkbox, ``False`` otherwise.
+        - :class:`ColourPicker`: :class:`Colour` | :data:`None` - The colour the user selected, if any.
 
         .. versionadded:: 2.11
         """
