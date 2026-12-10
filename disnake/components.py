@@ -1965,7 +1965,7 @@ class ColorPicker(Component):
         Whether selecting a color in this color picker is required.
         Defaults to ``True``.
     default: :class:`Color` | :data:`None`
-        The default/initial color of this color picker.
+        The default/initial value of this color picker.
         Defaults to :data:`None`.
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a modal.
