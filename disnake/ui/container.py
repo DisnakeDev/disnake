@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, ClassVar, TypeAlias, cast
+from typing import TYPE_CHECKING, ClassVar, cast
 
 from ..colour import Colour
 from ..components import Container as ContainerComponent
@@ -13,21 +13,7 @@ from .item import UIComponent, ensure_ui_component
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-    from .action_row import ActionRow, ActionRowMessageComponent
-    from .file import File
-    from .media_gallery import MediaGallery
-    from .section import Section
-    from .separator import Separator
-    from .text_display import TextDisplay
-
-    ContainerChildUIComponent: TypeAlias = (
-        ActionRow[ActionRowMessageComponent]
-        | Section
-        | TextDisplay
-        | MediaGallery
-        | File
-        | Separator
-    )
+    from ._types import ContainerChildUIComponent
 
 __all__ = ("Container",)
 
@@ -41,7 +27,7 @@ class Container(UIComponent):
 
     Parameters
     ----------
-    *components: :class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator`
+    *components: :class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator` | :class:`~.ui.Collapsible`
         The components in this container.
     accent_colour: :class:`.Colour` | :data:`None`
         The accent colour of the container.
@@ -55,7 +41,7 @@ class Container(UIComponent):
 
     Attributes
     ----------
-    children: :class:`list`\[:class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator`]
+    children: :class:`list`\[:class:`~.ui.ActionRow` | :class:`~.ui.Section` | :class:`~.ui.TextDisplay` | :class:`~.ui.MediaGallery` | :class:`~.ui.File` | :class:`~.ui.Separator` | :class:`~.ui.Collapsible`]
         The list of child components in this container.
     accent_colour: :class:`.Colour` | :data:`None`
         The accent colour of the container.

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, ClassVar, TypeAlias, cast
+from typing import TYPE_CHECKING, ClassVar, cast
 
 from ..components import Section as SectionComponent
 from ..enums import ComponentType
@@ -13,10 +13,7 @@ from .text_display import TextDisplay
 if TYPE_CHECKING:
     from typing_extensions import Self
 
-    from .button import Button
-    from .thumbnail import Thumbnail
-
-    SectionAccessoryUIComponent: TypeAlias = Thumbnail | Button[Any]
+    from ._types import SectionAccessoryUIComponent
 
 __all__ = ("Section",)
 

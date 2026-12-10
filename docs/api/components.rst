@@ -257,6 +257,24 @@ Checkbox
     :members:
     :inherited-members:
 
+Collapsible
+~~~~~~~~~~~
+
+.. attributetable:: Collapsible
+
+.. autoclass:: Collapsible()
+    :members:
+    :inherited-members:
+
+CollapsibleComponentItem
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+.. attributetable:: CollapsibleComponentItem
+
+.. autoclass:: CollapsibleComponentItem()
+    :members:
+    :inherited-members:
+
 
 Enumerations
 ------------
