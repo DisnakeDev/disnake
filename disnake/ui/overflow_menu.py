@@ -29,7 +29,7 @@ class OverflowMenu(WrappedComponent):
     Parameters
     ----------
     *groups: :class:`OverflowMenuGroup`
-        The item groups in this menu.
+        The item groups in this menu (up to 8).
         The total number of :class:`OverflowMenuItem`\s across all groups in this
         component cannot exceed 8 items.
     id: :class:`int`
@@ -100,7 +100,9 @@ class OverflowMenuGroup:
     Parameters
     ----------
     *components: :class:`OverflowMenuItem`
-        The items in this group.
+        The items in this group (up to 8).
+        The total number of :class:`OverflowMenuItem`\s across all groups in a
+        :class:`OverflowMenu` cannot exceed 8 items.
     label: :class:`str` | :data:`None`
         The group label, if any. Defaults to :data:`None`.
 
