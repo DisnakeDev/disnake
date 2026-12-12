@@ -67,7 +67,7 @@ from .file_upload import FileUpload
 from .item import UIComponent, WrappedComponent
 from .label import Label
 from .media_gallery import MediaGallery
-from .overflow_menu import OverflowMenu
+from .overflow_menu import OverflowMenu, OverflowMenuGroup
 from .overflow_menu_item import OverflowMenuItem
 from .radio_group import RadioGroup
 from .section import Section
@@ -771,6 +771,48 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
             ),
         )
 
+        return self
+
+    def add_overflow_menu(
+        self: MessageActionRowT,
+        # TODO: consider accepting lists and/or single OverflowMenuItems as well?
+        *groups: OverflowMenuGroup,
+        id: int = 0,
+        index: SupportsIndex | None = None,
+    ) -> MessageActionRowT:
+        r"""Add an overflow menu to the action row. Can only be used if the action
+        row holds message components.
+
+        To append a pre-existing :class:`~disnake.ui.OverflowMenu` use the
+        :meth:`append_item` method instead.
+
+        This function returns the class instance to allow for fluent-style chaining.
+
+        .. versionadded:: |vnext|
+
+        Parameters
+        ----------
+        *groups: :class:`OverflowMenuGroup`
+            The item groups in this overflow menu.
+            The total number of :class:`OverflowMenuItem`\s across all groups in this
+            component cannot exceed 8 items.
+        id: :class:`int`
+            The numeric identifier for the component. Must be unique within a message.
+            If set to ``0`` (the default) when sending a component, the API will assign
+            sequential identifiers to the components in the message.
+        index: :class:`~typing.SupportsIndex`
+            The index at which to insert the overflow menu into the action row. If not provided,
+            this method defaults to appending the overflow menu to the action row.
+
+        Raises
+        ------
+        ValueError
+            The width of the action row exceeds 5.
+        """
+        self.insert_item(
+            len(self) if index is None else index,
+            OverflowMenu(*groups, id=id),
+        )
         return self
 
     def clear_items(self) -> Self:
