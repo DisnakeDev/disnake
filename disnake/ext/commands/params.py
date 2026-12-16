@@ -686,7 +686,7 @@ class ParamInfo:
                 self.default = default
 
         self.parse_parameter(param)
-        if parsed_docstring and (doc := parsed_docstring.get(param.name)):
+        if doc := parsed_docstring.get(param.name):
             self.parse_doc(doc)
         self.parse_annotation(param.annotation)
 
