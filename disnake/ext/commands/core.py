@@ -655,7 +655,7 @@ class Command(_BaseCommand, Generic[CogT, P, T]):
 
         Useful for inspecting signature.
         """
-        return self.params.copy()
+        return dict(self.params)
 
     @property
     def full_parent_name(self) -> str:
