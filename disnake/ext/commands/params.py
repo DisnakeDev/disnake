@@ -673,7 +673,9 @@ class ParamInfo:
     ) -> Self:
         default = param.default if param.default is not inspect.Parameter.empty else ...
 
-        if base_param_info is not None:
+        if base_param_info is None:
+            self = cls(default)
+        else:
             # we copy this ParamInfo instance because it can be used in multiple signatures
             self = base_param_info.copy()
 
@@ -682,8 +684,6 @@ class ParamInfo:
             # the latter case
             if default is not ... and not isinstance(default, cls):
                 self.default = default
-        else:
-            self = cls(default)
 
         self.parse_parameter(param)
         if parsed_docstring and (doc := parsed_docstring.get(param.name)):
