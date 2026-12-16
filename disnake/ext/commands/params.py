@@ -12,7 +12,7 @@ import itertools
 import math
 import types
 from abc import ABC, abstractmethod
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import (
     TYPE_CHECKING,
@@ -669,7 +669,7 @@ class ParamInfo:
         cls,
         param: inspect.Parameter,
         base_param_info: Self | None = None,
-        parsed_docstring: dict[str, disnake.utils._DocstringParam] | None = None,
+        parsed_docstring: Mapping[str, disnake.utils._DocstringParam] = {},
     ) -> Self:
         default = param.default if param.default is not inspect.Parameter.empty else ...
 
@@ -888,7 +888,7 @@ class ParamInfo:
             msg = "Converters must take precisely two arguments: the interaction and the argument"
             raise TypeError(msg)
 
-        _, parameter = signature.params.popitem()
+        parameter = next(iter(signature.params.values()))
         annotation = parameter.annotation
 
         if parameter.default is not inspect.Parameter.empty and self.required:

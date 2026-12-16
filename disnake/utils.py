@@ -1328,8 +1328,8 @@ _inspect_empty = inspect.Parameter.empty
 
 
 class _SignatureData(NamedTuple):
-    params: dict[str, inspect.Parameter]  # {param_name: param}
-    metadata: dict[str, Sequence[Any]]  # {param_name: (annotated_args...)}
+    params: Mapping[str, inspect.Parameter]  # {param_name: param}
+    metadata: Mapping[str, Sequence[Any]]  # {param_name: (annotated_args...)}
 
 
 def get_signature_parameters(
