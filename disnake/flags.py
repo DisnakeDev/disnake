@@ -14,7 +14,7 @@ from typing import (
 )
 
 from .enums import UserFlags
-from .utils import MISSING, _generated
+from .utils import MISSING, _generated, humanize_list
 
 if TYPE_CHECKING:
     from typing_extensions import Self
@@ -153,7 +153,7 @@ class BaseFlags:
                 [invalid_key] = invalid_keys
                 msg = f"{invalid_key!r} is not a valid {self._FRIENDLY_FLAG_NAME} name."
             else:
-                parts = ", ".join(map(repr, sorted(invalid_keys)))
+                parts = humanize_list(list(map(repr, sorted(invalid_keys))), "and")
                 msg = f"{parts} are not valid {self._FRIENDLY_FLAG_NAME} names."
 
             raise TypeError(msg) from None
