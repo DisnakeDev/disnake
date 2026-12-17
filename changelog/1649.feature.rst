@@ -1,0 +1,1 @@
+Add new :class:`ui.OverflowMenu` message component, which can be used in place of a :class:`ui.Button` and provide multiple actions in a dropdown menu.
