@@ -77,6 +77,7 @@ __all__ = (
     "SeparatorSpacing",
     "NameplatePalette",
     "SharedClientThemeBase",
+    "ThumbnailSize",
 )
 
 EnumMetaT = TypeVar("EnumMetaT", bound="EnumMeta")
@@ -2467,6 +2468,24 @@ class SharedClientThemeBase(Enum):
     """Darker base theme."""
     midnight = 4
     """Midnight base theme."""
+
+
+class ThumbnailSize(Enum):
+    """Specifies the displayed size of a :class:`Thumbnail`.
+
+    .. versionadded:: |vnext|
+    """
+
+    large_responsive = 0
+    """Responsive large size (large on big screens, medium on small screens)."""
+    large = 1
+    """Large size."""
+    medium_responsive = 2
+    """Responsive medium size (medium on big screens, small on small screens)."""
+    medium = 3
+    """Medium size."""
+    small = 4
+    """Small size."""
 
 
 T = TypeVar("T", bound="Enum")
