@@ -82,7 +82,7 @@ class Container(UIComponent):
         # this list can be modified without any runtime checks later on,
         # just assume the user knows what they're doing at that point
         self.children: list[ContainerChildUIComponent] = [
-            ensure_ui_component(c, "components") for c in components
+            ensure_ui_component(c, "*children") for c in components
         ]
         self._accent_colour: Colour | None = accent_colour
         self.spoiler: bool = spoiler

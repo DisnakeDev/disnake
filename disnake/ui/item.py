@@ -41,7 +41,9 @@ ItemCallbackType = Callable[[V_deco, I, "MessageInteraction"], Coroutine[Any, An
 
 def ensure_ui_component(obj: UIComponentT, name: str = "component") -> UIComponentT:
     if not isinstance(obj, UIComponent):
-        msg = f"{name} should be a valid UI component, got {obj.__class__.__name__}."
+        # adjust message depending on whether it's from a single component or *components
+        msg = "contain valid UI components" if name.startswith("*") else "be a valid UI component"
+        msg = f"{name} should {msg}, got {obj.__class__.__name__}."
         raise TypeError(msg)
     return obj
 
