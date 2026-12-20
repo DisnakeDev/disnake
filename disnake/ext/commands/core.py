@@ -2126,13 +2126,13 @@ def has_permissions(**perms: bool) -> Callable[[T], T]:
 
     Parameters
     ----------
-    perms
-        An argument list of permissions to check for.
+    **perms
+        A set of permissions to check for.
 
     Example
-    ---------
+    -------
 
-    .. code-block:: python3
+    .. code-block:: python
 
         @bot.command()
         @commands.has_permissions(manage_messages=True)
