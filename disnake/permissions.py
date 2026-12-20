@@ -7,6 +7,7 @@ from functools import wraps
 from typing import (
     TYPE_CHECKING,
     ClassVar,
+    NoReturn,
     TypeVar,
     overload,
 )
@@ -209,10 +210,7 @@ class Permissions(BaseFlags):
 
     @overload
     @_generated
-    def __init__(
-        self,
-        permissions: int = 0,
-    ) -> None: ...
+    def __init__(self: NoReturn) -> None: ...
 
     @_overload_with_permissions
     def __init__(self, permissions: int = 0, **kwargs: bool) -> None:
@@ -619,9 +617,7 @@ class Permissions(BaseFlags):
 
     @overload
     @_generated
-    def update(
-        self,
-    ) -> None: ...
+    def update(self: NoReturn) -> None: ...
 
     @_overload_with_permissions
     def update(self, **kwargs: bool) -> None:
@@ -1302,9 +1298,7 @@ class PermissionOverwrite:
 
     @overload
     @_generated
-    def __init__(
-        self,
-    ) -> None: ...
+    def __init__(self: NoReturn) -> None: ...
 
     @_overload_with_permissions
     def __init__(self, **kwargs: bool | None) -> None:
@@ -1452,9 +1446,7 @@ class PermissionOverwrite:
 
     @overload
     @_generated
-    def update(
-        self,
-    ) -> None: ...
+    def update(self: NoReturn) -> None: ...
 
     @_overload_with_permissions
     def update(self, **kwargs: bool | None) -> None:

@@ -2126,41 +2126,36 @@ def has_permissions(**perms: bool) -> Callable[[T], T]:
 
     Parameters
     ----------
-    perms
-        An argument list of permissions to check for.
+    **perms
+        A set of permissions to check for.
 
     Example
-    ---------
+    -------
 
-    .. code-block:: python3
+    .. code-block:: python
 
         @bot.command()
         @commands.has_permissions(manage_messages=True)
         async def test(ctx):
             await ctx.send('You can manage messages.')
-
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+    required_permissions = disnake.Permissions.none()
+    required_permissions._init_from_mapping(perms)
 
     def predicate(ctx: AnyContext) -> bool:
         if isinstance(ctx, disnake.Interaction):
             permissions = ctx.permissions
         else:
-            ch = ctx.channel
             # ctx.author type will always match required type for channel method
-            permissions = ch.permissions_for(
+            permissions = ctx.channel.permissions_for(
                 ctx.author,  # pyright: ignore[reportArgumentType]
                 ignore_timeout=False,
             )
 
-        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
-
-        if not missing:
+        if required_permissions.is_subset(permissions):
             return True
 
+        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
         raise MissingPermissions(missing)
 
     return check(predicate)
@@ -2250,27 +2245,23 @@ def bot_has_permissions(**perms: bool) -> Callable[[T], T]:
     .. versionchanged:: 2.6
         Considers if the author is timed out.
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+    required_permissions = disnake.Permissions.none()
+    required_permissions._init_from_mapping(perms)
 
     def predicate(ctx: AnyContext) -> bool:
         if isinstance(ctx, disnake.Interaction):
             permissions = ctx.app_permissions
         else:
-            ch = ctx.channel
             # ctx.me type will always match required type for channel method
-            permissions = ch.permissions_for(
+            permissions = ctx.channel.permissions_for(
                 ctx.me,  # pyright: ignore[reportArgumentType]
                 ignore_timeout=False,
             )
 
-        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
-
-        if not missing:
+        if required_permissions.is_subset(permissions):
             return True
 
+        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
         raise BotMissingPermissions(missing)
 
     return check(predicate)
@@ -2359,22 +2350,20 @@ def has_guild_permissions(**perms: bool) -> Callable[[T], T]:
 
     .. versionadded:: 1.3
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+    required_permissions = disnake.Permissions.none()
+    required_permissions._init_from_mapping(perms)
 
     def predicate(ctx: AnyContext) -> bool:
-        if not ctx.guild:
+        if ctx.guild is None:
             raise NoPrivateMessage
 
         assert isinstance(ctx.author, disnake.Member)
         permissions = ctx.author.guild_permissions
-        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
 
-        if not missing:
+        if required_permissions.is_subset(permissions):
             return True
 
+        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
         raise MissingPermissions(missing)
 
     return check(predicate)
@@ -2460,22 +2449,20 @@ def bot_has_guild_permissions(**perms: bool) -> Callable[[T], T]:
 
     .. versionadded:: 1.3
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+    required_permissions = disnake.Permissions.none()
+    required_permissions._init_from_mapping(perms)
 
     def predicate(ctx: AnyContext) -> bool:
-        if not ctx.guild:
+        if ctx.guild is None:
             raise NoPrivateMessage
 
         assert isinstance(ctx.me, disnake.Member)
         permissions = ctx.me.guild_permissions
-        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
 
-        if not missing:
+        if required_permissions.is_subset(permissions):
             return True
 
+        missing = [perm for perm, value in perms.items() if getattr(permissions, perm) != value]
         raise BotMissingPermissions(missing)
 
     return check(predicate)
