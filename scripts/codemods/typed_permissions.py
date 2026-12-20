@@ -28,7 +28,7 @@ def get_perm_kwargs(annotation: cst.Annotation) -> list[cst.Param]:
 def remove_existing_permissions(params: cst.Parameters, *, is_overload: bool) -> cst.Parameters:
     """Remove all of the existing permissions from the kwargs of the provided cst.Parameters."""
     for param in params.params:
-        if m.matches(param, PERMISSION_MATCHERS):
+        if m.matches(param.name, PERMISSION_MATCHERS):
             msg = (
                 f"an existing permission '{param.name.value}' is defined as a "
                 "non-keyword argument in a permission overloaded method."
