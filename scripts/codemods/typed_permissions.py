@@ -159,10 +159,21 @@ class PermissionTypings(BaseCodemodCommand):
         params = params.with_changes(star_kwarg=None)
         empty_overload_params = params.deep_clone()
 
+        # if this is an instance method, annotate self as NoReturn
+        if (
+            not is_overload
+            and params.params
+            and m.matches(params.params[0].name, matcher=m.Name("self"))
+        ):
+            empty_overload_params = empty_overload_params.with_changes(
+                params=[cst.Param(cst.Name("self"), cst.Annotation(cst.Name("NoReturn")))]
+            )
+            self.add_needed_import("typing", "NoReturn")
+
         # add the permissions to the kw_only params
-        kwonly_params = list(params.kwonly_params)
-        kwonly_params.extend(get_perm_kwargs(annotation))
-        params = params.with_changes(kwonly_params=kwonly_params)
+        params = params.with_changes(
+            kwonly_params=[*params.kwonly_params, *get_perm_kwargs(annotation)]
+        )
 
         if is_overload:
             return node.with_changes(params=params)

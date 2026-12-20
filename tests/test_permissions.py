@@ -25,7 +25,7 @@ class TestPermissions:
 
     def test_init_invalid_value(self) -> None:
         with pytest.raises(TypeError, match=r"Expected int parameter, received str instead."):
-            Permissions("h")  # pyright: ignore[reportArgumentType, reportCallIssue]
+            Permissions("h")  # pyright: ignore[reportArgumentType]
 
     def test_init_invalid_perms(self) -> None:
         with pytest.raises(TypeError, match=r"'h' is not a valid permission name."):
