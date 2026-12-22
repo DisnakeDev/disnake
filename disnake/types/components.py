@@ -237,7 +237,7 @@ class ColorPickerComponent(_BaseComponent):
     type: Literal[28]
     custom_id: str
     required: NotRequired[bool]
-    default: NotRequired[int | None]
+    default: NotRequired[int]  # note: fairly sure this can be null, the docs are wrong
 
 
 # components v2
