@@ -14,6 +14,7 @@ if TYPE_CHECKING:
     from . import (
         ActionRow,
         Button,
+        Collapsible,
         Container,
         File,
         Label,
@@ -22,6 +23,7 @@ if TYPE_CHECKING:
         Separator,
         TextDisplay,
         TextInput,
+        Thumbnail,
     )
     from .select import ChannelSelect, MentionableSelect, RoleSelect, StringSelect, UserSelect
     from .view import View
@@ -39,7 +41,26 @@ AnySelect: TypeAlias = Union[
     "UserSelect[V_co]",
 ]
 
-# valid `ActionRow.components` item types in a message/modal
+# valid `Section.accessory` types
+SectionAccessoryUIComponent: TypeAlias = Union["Thumbnail", "Button[Any]"]
+
+_ContainerLikeChildUIComponent: TypeAlias = Union[
+    "ActionRow[ActionRowMessageComponent]",
+    "Section",
+    "TextDisplay",
+    "MediaGallery",
+    "File",
+    "Separator",
+]
+# valid `Container.children` item types
+ContainerChildUIComponent: TypeAlias = Union[
+    _ContainerLikeChildUIComponent,
+    "Collapsible",
+]
+# valid `CollapsibleItem.children` item types
+CollapsibleItemChildUIComponent: TypeAlias = _ContainerLikeChildUIComponent
+
+# valid `ActionRow.children` item types in a message/modal
 ActionRowMessageComponent: TypeAlias = Union["Button[Any]", "AnySelect[Any]"]
 ActionRowModalComponent: TypeAlias = "TextInput"  # deprecated
 
@@ -52,8 +73,10 @@ MessageTopLevelComponentV2: TypeAlias = Union[
     "File",
     "Separator",
     "Container",
+    "Collapsible",
 ]
 MessageTopLevelComponent: TypeAlias = Union[MessageTopLevelComponentV1, MessageTopLevelComponentV2]  # noqa: UP007
+
 
 # valid modal component types (separate type with ActionRow until fully deprecated)
 ModalTopLevelComponent_: TypeAlias = Union[
@@ -64,6 +87,7 @@ ModalTopLevelComponent: TypeAlias = Union[
     ModalTopLevelComponent_,
     "ActionRow[ActionRowModalComponent]",  # deprecated
 ]
+
 
 ActionRowChildT = TypeVar(
     "ActionRowChildT",
@@ -76,6 +100,7 @@ NonActionRowChildT = TypeVar(
     "NonActionRowChildT",
     bound=MessageTopLevelComponentV2 | ModalTopLevelComponent_,
 )
+
 
 # generic utility type for any single ui component (within some generic bounds)
 AnyUIComponentInput: TypeAlias = Union[

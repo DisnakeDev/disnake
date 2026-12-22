@@ -1215,6 +1215,11 @@ class ComponentType(Enum):
 
     .. versionadded:: 2.12
     """
+    collapsible = 24
+    """Represents a Components V2 collapsible component.
+
+    .. versionadded:: |vnext|
+    """
 
     def __int__(self) -> int:
         return self.value

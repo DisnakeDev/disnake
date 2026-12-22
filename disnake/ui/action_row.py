@@ -25,6 +25,7 @@ from ..components import (
     ChannelSelectMenu as ChannelSelectComponent,
     Checkbox as CheckboxComponent,
     CheckboxGroup as CheckboxGroupComponent,
+    Collapsible as CollapsibleComponent,
     Component,
     Container as ContainerComponent,
     FileComponent as FileComponent,
@@ -56,6 +57,7 @@ from ._types import (
 from .button import Button
 from .checkbox import Checkbox
 from .checkbox_group import CheckboxGroup
+from .collapsible import Collapsible
 from .container import Container
 from .file import File
 from .file_upload import FileUpload
@@ -1083,6 +1085,10 @@ def _walk_internal(component: ComponentT, seen: set[ComponentT]) -> Iterator[Com
             yield from _walk_internal(item, seen)  # pyright: ignore[reportArgumentType]
     elif isinstance(component, (LabelComponent, Label)):
         yield from _walk_internal(component.component, seen)
+    elif isinstance(component, (CollapsibleComponent, Collapsible)):
+        for item in component.items:
+            for comp in item.children:
+                yield from _walk_internal(comp, seen)  # pyright: ignore[reportArgumentType]
 
 
 def walk_components(components: Sequence[ComponentT]) -> Iterator[ComponentT]:
@@ -1156,6 +1162,7 @@ UI_COMPONENT_LOOKUP: Mapping[type[Component], type[UIComponent]] = {
     RadioGroupComponent: RadioGroup,
     CheckboxGroupComponent: CheckboxGroup,
     CheckboxComponent: Checkbox,
+    CollapsibleComponent: Collapsible,
 }
 
 
