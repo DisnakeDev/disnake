@@ -221,9 +221,7 @@ class MessageComponentInteractionChannelSelectData(_BaseSnowflakeMessageComponen
     component_type: Literal[8]
 
 
-class MessageComponentInteractionOverflowMenuItemData(
-    _BaseSnowflakeMessageComponentInteractionData
-):
+class MessageComponentInteractionOverflowMenuItemData(_BaseCustomIdComponentInteractionData):
     component_type: Literal[26]
 
 
