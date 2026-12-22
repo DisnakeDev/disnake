@@ -344,7 +344,7 @@ class OverflowMenuItemComponent(_BaseComponent):
     type: Literal[26]
     custom_id: NotRequired[str]
     label: str
-    style: OverflowMenuItemStyle
+    style: NotRequired[OverflowMenuItemStyle]
     description: NotRequired[str]
     url: NotRequired[str]
     emoji: NotRequired[PartialEmoji]

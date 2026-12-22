@@ -2090,7 +2090,7 @@ class OverflowMenuItem(Component):
 
         self.label: str = data["label"]
         self.custom_id: str | None = data.get("custom_id")
-        self.style: OverflowMenuItemStyle = try_enum(OverflowMenuItemStyle, data["style"])
+        self.style: OverflowMenuItemStyle = try_enum(OverflowMenuItemStyle, data.get("style", 1))
         self.description: str | None = data.get("description")
         self.url: str | None = data.get("url")
         self.emoji: PartialEmoji | None = None
