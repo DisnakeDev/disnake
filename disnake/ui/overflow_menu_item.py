@@ -73,7 +73,9 @@ class OverflowMenuItem(UIComponent):
         id: int = 0,
     ) -> None:
         if not url:
-            custom_id = os.urandom(16).hex()
+            if not custom_id:
+                # generate a custom_id if not provided and this is not a link item
+                custom_id = os.urandom(16).hex()
         elif custom_id:
             msg = "cannot mix url and custom_id with OverflowMenuItem"
             raise TypeError(msg)
