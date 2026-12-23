@@ -18,6 +18,8 @@ if TYPE_CHECKING:
         File,
         Label,
         MediaGallery,
+        OverflowMenu,
+        OverflowMenuItem,
         Section,
         Separator,
         TextDisplay,
@@ -40,8 +42,11 @@ AnySelect: TypeAlias = Union[
 ]
 
 # valid `ActionRow.components` item types in a message/modal
-ActionRowMessageComponent: TypeAlias = Union["Button[Any]", "AnySelect[Any]"]
+ActionRowMessageComponent: TypeAlias = Union["Button[Any]", "AnySelect[Any]", "OverflowMenu"]
 ActionRowModalComponent: TypeAlias = "TextInput"  # deprecated
+
+InteractableMessageComponent: TypeAlias = Union["Button", "AnySelect[Any]", "OverflowMenuItem"]
+ViewComponent: TypeAlias = Union["Button", "AnySelect[Any]"]
 
 # valid message component types (v1/v2)
 MessageTopLevelComponentV1: TypeAlias = "ActionRow[ActionRowMessageComponent]"
