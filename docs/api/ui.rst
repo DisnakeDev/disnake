@@ -4,8 +4,8 @@
 
 .. _disnake_api_ui:
 
-Bot UI Kit
-==========
+UI Kit
+======
 
 This section documents everything related to the Discord Bot UI Kit - a group of helper functions and classes that aid in making :ref:`component-based <disnake_api_components>` UIs.
 
@@ -219,7 +219,7 @@ RadioGroup
 
 .. attributetable:: RadioGroup
 
-.. autoclass:: RadioGroup()
+.. autoclass:: RadioGroup
     :members:
     :inherited-members:
 
@@ -228,7 +228,7 @@ CheckboxGroup
 
 .. attributetable:: CheckboxGroup
 
-.. autoclass:: CheckboxGroup()
+.. autoclass:: CheckboxGroup
     :members:
     :inherited-members:
 
@@ -237,7 +237,7 @@ Checkbox
 
 .. attributetable:: Checkbox
 
-.. autoclass:: Checkbox()
+.. autoclass:: Checkbox
     :members:
     :inherited-members:
 
@@ -245,22 +245,22 @@ Checkbox
 Functions
 ---------
 
-.. autofunction:: button(cls=Button, *, custom_id=..., style=ButtonStyle.secondary, label=None, disabled=False, url=None, emoji=None, row=None)
+.. autofunction:: button(cls=Button, *, custom_id=..., style=ButtonStyle.secondary, label=None, disabled=False, emoji=None, id=0, row=None)
     :decorator:
 
-.. autofunction:: string_select(cls=StringSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, options=..., disabled=False, row=None)
+.. autofunction:: string_select(cls=StringSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, options=..., disabled=False, id=0, row=None)
     :decorator:
 
-.. autofunction:: channel_select(cls=ChannelSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, channel_types=None, default_values=None, row=None)
+.. autofunction:: channel_select(cls=ChannelSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, channel_types=None, default_values=None, id=0, row=None)
     :decorator:
 
-.. autofunction:: mentionable_select(cls=MentionableSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, default_values=None, row=None)
+.. autofunction:: mentionable_select(cls=MentionableSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, default_values=None, id=0, row=None)
     :decorator:
 
-.. autofunction:: role_select(cls=RoleSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, default_values=None, row=None)
+.. autofunction:: role_select(cls=RoleSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, default_values=None, id=0, row=None)
     :decorator:
 
-.. autofunction:: user_select(cls=UserSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, default_values=None, row=None)
+.. autofunction:: user_select(cls=UserSelect, *, custom_id=..., placeholder=None, min_values=1, max_values=1, disabled=False, default_values=None, id=0, row=None)
     :decorator:
 
 .. autofunction:: walk_components
