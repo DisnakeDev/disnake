@@ -27,7 +27,7 @@ import yarl
 import disnake
 from disnake import utils
 
-from . import helpers, utils_helper_module
+from . import helpers, typealias_helper_module
 
 if TYPE_CHECKING:
     from typing_extensions import TypeAliasType
@@ -864,7 +864,7 @@ class TestResolveAnnotationTypeAliasType:
     # alias and arg in other module scope
     def test_forwardref_module(self) -> None:
         resolved = utils.resolve_annotation(
-            utils_helper_module.ListWithForwardRefAlias, globals(), locals(), {}
+            typealias_helper_module.ListWithForwardRefAlias, globals(), locals(), {}
         )
         assert resolved == list[int | str]
 
@@ -872,7 +872,7 @@ class TestResolveAnnotationTypeAliasType:
     def test_forwardref_mixed(self) -> None:
         LocalIntOrStr = int | str
 
-        annotation = utils_helper_module.GenericListAlias["LocalIntOrStr"]
+        annotation = typealias_helper_module.GenericListAlias["LocalIntOrStr"]
         assert utils.resolve_annotation(annotation, globals(), locals(), {}) == list[LocalIntOrStr]
 
     # two different forwardrefs with same name
@@ -890,7 +890,7 @@ class TestResolveAnnotationTypeAliasType:
         # (i.e. this should not resolve to `List[int]` despite {"DuplicateAlias": int} in the cache)
         assert (
             utils.resolve_annotation(
-                utils_helper_module.ListWithDuplicateAlias, globals(), locals(), cache
+                typealias_helper_module.ListWithDuplicateAlias, globals(), locals(), cache
             )
             == list[str]
         )

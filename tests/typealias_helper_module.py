@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 
-"""Separate module file for some test_utils.py type annotation tests."""
+"""Separate module for some type alias related annotation tests."""
 
 import sys
 from typing import TYPE_CHECKING, TypeAlias, TypeVar
