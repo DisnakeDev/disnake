@@ -348,9 +348,10 @@ class TestExpandParams:
             )
         ]
 
-    def test_param_as_annotated_with_default(self) -> None:
+    @pytest.mark.parametrize("param_default", [..., 42])
+    def test_param_as_annotated_with_default(self, param_default) -> None:
         def func(
-            num: Annotated[int, Param(ge=7)] = 67,
+            num: Annotated[int, Param(default=param_default, ge=7)] = 67,
         ) -> None: ...
 
         opts, _, params = self._collect_params(func)
