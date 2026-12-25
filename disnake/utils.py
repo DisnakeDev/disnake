@@ -1240,7 +1240,9 @@ def evaluate_annotation(
 
         # origin can be a TypeAliasType too, resolve it and continue
         if hasattr(origin, "__value__"):
-            origin = _resolve_typealiastype(origin, globals, locals, cache, return_annotated=False)
+            origin = _resolve_typealiastype(
+                origin, globals, locals, cache, return_annotated=return_annotated
+            )
 
         if origin is Union:
             try:

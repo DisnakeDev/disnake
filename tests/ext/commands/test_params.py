@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 
 import math
+import sys
 from collections.abc import Callable
 from typing import Annotated, Any, Optional, Union, cast
 from unittest import mock
@@ -383,3 +384,14 @@ class TestExpandParams:
 
         with pytest.raises(TypeError, match=r"Found more than one"):
             self._collect_params(func)
+
+    @pytest.mark.skipif(sys.version_info < (3, 12), reason="syntax requires py3.12")
+    def test_genericalias_param(self) -> None:
+        from tests.typealias_helper_module import CoolParam
+
+        def func(
+            num: CoolParam[int],
+        ) -> None: ...
+
+        opts, _, _ = self._collect_params(func)
+        assert opts == [Option("num", "does stuff", OptionType.integer, required=True)]
