@@ -27,7 +27,7 @@ import yarl
 import disnake
 from disnake import utils
 
-from . import helpers, utils_helper_module
+from . import helpers, typealias_helper_module
 
 if TYPE_CHECKING:
     from typing_extensions import TypeAliasType
@@ -814,6 +814,26 @@ def test_resolve_annotation_literal() -> None:
         utils.resolve_annotation(Literal[timezone.utc, 3], globals(), locals(), {})
 
 
+@pytest.mark.parametrize(
+    ("tp", "return_annotated", "expected"),
+    [
+        (Annotated["str", str.casefold], False, str.casefold),
+        (Annotated["str", str.casefold], True, Annotated[str, str.casefold]),
+        # Annotated should be handled correctly as a forwardref
+        ('Annotated["str", str.casefold]', False, str.casefold),
+        ('Annotated["str", str.casefold]', True, Annotated[str, str.casefold]),
+        # any inner Annotated[] should fall back to the default behavior, i.e. returning its metadata
+        (int | Annotated[str, "bool"], False, int | bool),
+        (int | Annotated[str, "bool"], True, int | bool),
+    ],
+)
+def test_resolve_annotation_annotated(tp, return_annotated, expected) -> None:
+    assert (
+        utils.resolve_annotation(tp, globals(), locals(), None, return_annotated=return_annotated)
+        == expected
+    )
+
+
 # declared here as `TypeAliasType` is only valid in class/module scopes
 if TYPE_CHECKING or sys.version_info >= (3, 12):
     # this is equivalent to `type CoolList = List[int]`
@@ -844,7 +864,7 @@ class TestResolveAnnotationTypeAliasType:
     # alias and arg in other module scope
     def test_forwardref_module(self) -> None:
         resolved = utils.resolve_annotation(
-            utils_helper_module.ListWithForwardRefAlias, globals(), locals(), {}
+            typealias_helper_module.ListWithForwardRefAlias, globals(), locals(), {}
         )
         assert resolved == list[int | str]
 
@@ -852,7 +872,7 @@ class TestResolveAnnotationTypeAliasType:
     def test_forwardref_mixed(self) -> None:
         LocalIntOrStr = int | str
 
-        annotation = utils_helper_module.GenericListAlias["LocalIntOrStr"]
+        annotation = typealias_helper_module.GenericListAlias["LocalIntOrStr"]
         assert utils.resolve_annotation(annotation, globals(), locals(), {}) == list[LocalIntOrStr]
 
     # two different forwardrefs with same name
@@ -870,7 +890,7 @@ class TestResolveAnnotationTypeAliasType:
         # (i.e. this should not resolve to `List[int]` despite {"DuplicateAlias": int} in the cache)
         assert (
             utils.resolve_annotation(
-                utils_helper_module.ListWithDuplicateAlias, globals(), locals(), cache
+                typealias_helper_module.ListWithDuplicateAlias, globals(), locals(), cache
             )
             == list[str]
         )

@@ -1,9 +1,11 @@
 # SPDX-License-Identifier: MIT
 
-"""Separate module file for some test_utils.py type annotation tests."""
+"""Separate module for some type alias related annotation tests."""
 
 import sys
-from typing import TYPE_CHECKING, TypeAlias, TypeVar
+from typing import TYPE_CHECKING, Annotated, TypeAlias, TypeVar
+
+from disnake.ext import commands
 
 version = sys.version_info  # assign to variable to trick pyright
 
@@ -24,3 +26,9 @@ if version >= (3, 12):
 
     DuplicateAlias = str
     ListWithDuplicateAlias = TypeAliasType("ListWithDuplicateAlias", list["DuplicateAlias"])
+
+    # ext.commands param tests
+    # equivalent: type CoolParam[T] = Annotated[T, Param(<...>)]
+    CoolParam = TypeAliasType(
+        "CoolParam", Annotated[T, commands.Param(description="does stuff")], type_params=(T,)
+    )
