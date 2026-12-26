@@ -1150,24 +1150,24 @@ def _resolve_typealiastype(
     return evaluate_annotation(tp.__value__, globals, locals, cache)
 
 
-# assume `tp` is a `GenericAlias(origin=TypeAliasType(dict[V, K], type_params=(K, V)), args=(int, str))`.
+# assume `tp` is a `GenericAlias(origin=TypeAliasType(dict[K, V], type_params=(V, K)), args=(int, str))`.
 # Simply applying `tp.__origin__.__value__[tp.__args__]` would disregard the fact that the typealias args
 # are swapped. To avoid this, sort the args to match the expected order within the typealias scope.
 # (another solution could be injecting the generic args into the locals namespace, with their names
 # being the typevars they map to, but that would complicate other things when resolving args)
 def _resolve_generic_typealiastype_args(
-    origin: Any,  # resolved type alias value, i.e. `dict[V, K]` in the example above
-    type_params: tuple[Any, ...],  # e.g. (K, V)
+    origin: Any,  # resolved type alias value, i.e. `dict[K, V]` in the example above
+    type_params: tuple[Any, ...],  # e.g. (V, K)
     args: tuple[Any, ...],  # e.g. (int, str)
 ) -> tuple[Any, ...]:
-    generic_value_params = origin.__parameters__  # (V, K)
+    generic_value_params = origin.__parameters__  # (K, V)
     if not (len(type_params) == len(generic_value_params) == len(args)):
         # while the first two should always be the same length, we can receive fewer args with
         # typevar defaults and presumably in some other cases as well, but that's getting into
         # fairly advanced territory that we will simply not support for now.
         return args
 
-    arg_lookup = dict(zip(type_params, args, strict=True))  # {K: int, V: str}
+    arg_lookup = dict(zip(type_params, args, strict=True))  # {V: int, K: str}
     return tuple(arg_lookup[inner_arg] for inner_arg in generic_value_params)
 
 
