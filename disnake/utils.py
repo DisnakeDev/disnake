@@ -1150,7 +1150,27 @@ def _resolve_typealiastype(
     return evaluate_annotation(tp.__value__, globals, locals, cache)
 
 
-# FIXME: this should be split up into smaller functions for clarity and easier maintenance
+# assume `tp` is a `GenericAlias(origin=TypeAliasType(dict[V, K], type_params=(K, V)), args=(int, str))`.
+# Simply applying `tp.__origin__.__value__[tp.__args__]` would disregard the fact that the typealias args
+# are swapped. To avoid this, sort the args to match the expected order within the typealias scope.
+# (another solution could be injecting the generic args into the locals namespace, with their names
+# being the typevars they map to, but that would complicate other things when resolving args)
+def _resolve_generic_typealiastype_args(
+    origin: Any,  # resolved type alias value, i.e. `dict[V, K]` in the example above
+    type_params: tuple[Any, ...],  # e.g. (K, V)
+    args: tuple[Any, ...],  # e.g. (int, str)
+) -> tuple[Any, ...]:
+    generic_value_params = origin.__parameters__  # (V, K)
+    if not (len(type_params) == len(generic_value_params) == len(args)):
+        # while the first two should always be the same length, we can receive fewer args with
+        # typevar defaults and presumably in some other cases as well, but that's getting into
+        # fairly advanced territory that we will simply not support for now.
+        return args
+
+    arg_lookup = dict(zip(type_params, args, strict=True))  # {K: int, V: str}
+    return tuple(arg_lookup[inner_arg] for inner_arg in generic_value_params)
+
+
 def evaluate_annotation(
     tp: Any,
     globals: dict[str, Any],
@@ -1209,12 +1229,14 @@ def evaluate_annotation(
 
         # origin can be a TypeAliasType too, resolve it and continue
         if hasattr(origin, "__value__"):
+            type_params = origin.__type_params__
             origin = _resolve_typealiastype(origin, globals, locals, cache)
+            args = _resolve_generic_typealiastype_args(origin, type_params, args)
 
         if origin is Union:
             try:
                 if args.index(type(None)) != len(args) - 1:
-                    args = normalise_optional_params(tp.__args__)
+                    args = normalise_optional_params(args)
             except ValueError:
                 pass
         if origin is Literal:

@@ -823,6 +823,11 @@ if TYPE_CHECKING or sys.version_info >= (3, 12):
     T = TypeVar("T")
     CoolListGeneric = TypeAliasType("CoolListGeneric", list[T], type_params=(T,))
 
+    # `type SwappedGeneric[K, V] = dict[V, K]`
+    K = TypeVar("K")
+    V = TypeVar("V")
+    SwappedGeneric = TypeAliasType("SwappedGeneric", dict[V, K], type_params=(K, V))
+
 
 @pytest.mark.skipif(sys.version_info < (3, 12), reason="syntax requires py3.12")
 class TestResolveAnnotationTypeAliasType:
@@ -833,6 +838,10 @@ class TestResolveAnnotationTypeAliasType:
     def test_generic(self) -> None:
         annotation = CoolListGeneric[int]
         assert utils.resolve_annotation(annotation, globals(), locals(), {}) == list[int]
+
+    def test_generic_swap(self) -> None:
+        annotation = SwappedGeneric[int, str]
+        assert utils.resolve_annotation(annotation, globals(), locals(), {}) == dict[str, int]
 
     # alias and arg in local scope
     def test_forwardref_local(self) -> None:
