@@ -25,6 +25,7 @@ from .enums import (
     SelectDefaultValueType,
     SeparatorSpacing,
     TextInputStyle,
+    ThumbnailSize,
     try_enum,
 )
 from .flags import UnfurledMediaItemFlags
@@ -1226,6 +1227,11 @@ class Thumbnail(Component):
         The thumbnail's description ("alt text"), if any.
     spoiler: :class:`bool`
         Whether the thumbnail is marked as a spoiler. Defaults to ``False``.
+    size: :class:`ThumbnailSize`
+        The thumbnail's displayed size.
+
+        .. versionadded:: |vnext|
+
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
         This is always present in components received from the API.
@@ -1239,6 +1245,7 @@ class Thumbnail(Component):
         "media",
         "description",
         "spoiler",
+        "size",
     )
 
     __repr_attributes__: ClassVar[tuple[str, ...]] = (*Component.__repr_attributes__, *__slots__)
@@ -1252,6 +1259,7 @@ class Thumbnail(Component):
         self.media: UnfurledMediaItem = UnfurledMediaItem.from_dict(data["media"])
         self.description: str | None = data.get("description")
         self.spoiler: bool = data.get("spoiler", False)
+        self.size: ThumbnailSize = try_enum(ThumbnailSize, data.get("size", 0))
 
     def to_dict(self) -> ThumbnailComponentPayload:
         payload: ThumbnailComponentPayload = {
@@ -1259,6 +1267,7 @@ class Thumbnail(Component):
             "id": self.id,
             "media": self.media.to_dict(),
             "spoiler": self.spoiler,
+            "size": self.size.value,
         }
 
         if self.description:
