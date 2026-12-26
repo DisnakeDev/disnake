@@ -1,0 +1,1 @@
+Preserve order of :class:`py:typing.TypeAliasType` type parameters when resolving annotations.
