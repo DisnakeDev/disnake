@@ -1186,6 +1186,15 @@ This section documents events related to application commands and other interact
     :param interaction: The interaction object.
     :type interaction: :class:`MessageInteraction`
 
+.. function:: on_overflow_menu_click(interaction)
+
+    Called when an :class:`~ui.OverflowMenuItem` inside an overflow menu is clicked.
+
+    .. versionadded:: |vnext|
+
+    :param interaction: The interaction object.
+    :type interaction: :class:`MessageInteraction`
+
 .. function:: on_interaction(interaction)
 
     Called when an interaction happened.

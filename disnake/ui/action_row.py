@@ -18,6 +18,7 @@ from typing_extensions import TypeVar
 
 from .. import utils
 from ..components import (
+    ACTION_ROW_MESSAGE_COMPONENT_TYPES,
     ActionRow as ActionRowComponent,
     ActionRowChildComponent,
     ActionRowMessageComponent as ActionRowMessageComponentRaw,
@@ -32,6 +33,8 @@ from ..components import (
     Label as LabelComponent,
     MediaGallery as MediaGalleryComponent,
     MentionableSelectMenu as MentionableSelectComponent,
+    OverflowMenu as OverflowMenuComponent,
+    OverflowMenuItem as OverflowMenuItemComponent,
     RadioGroup as RadioGroupComponent,
     RoleSelectMenu as RoleSelectComponent,
     Section as SectionComponent,
@@ -41,6 +44,7 @@ from ..components import (
     TextInput as TextInputComponent,
     Thumbnail as ThumbnailComponent,
     UserSelectMenu as UserSelectComponent,
+    ViewComponent as ViewComponentRaw,
 )
 from ..enums import ButtonStyle, ChannelType, ComponentType, TextInputStyle
 from ..utils import MISSING, assert_never, copy_doc
@@ -52,6 +56,7 @@ from ._types import (
     MessageTopLevelComponent,
     MessageWithComponents,
     NonActionRowChildT,
+    ViewComponent,
 )
 from .button import Button
 from .checkbox import Checkbox
@@ -62,6 +67,8 @@ from .file_upload import FileUpload
 from .item import UIComponent, WrappedComponent
 from .label import Label
 from .media_gallery import MediaGallery
+from .overflow_menu import OverflowMenu, OverflowMenuGroup
+from .overflow_menu_item import OverflowMenuItem
 from .radio_group import RadioGroup
 from .section import Section
 from .select import ChannelSelect, MentionableSelect, RoleSelect, StringSelect, UserSelect
@@ -150,10 +157,10 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
     or access the :attr:`.children` list and use its methods directly.
 
     To handle interactions created by components sent in action rows or entirely independently,
-    event listeners must be used. For buttons and selects, the related events are
-    :func:`disnake.on_button_click` and :func:`disnake.on_dropdown`, respectively. Alternatively,
-    :func:`disnake.on_message_interaction` can be used for either. For modals, the related event is
-    :func:`disnake.on_modal_submit`.
+    event listeners must be used. For buttons, selects, and overflow menus, the relevant events are
+    :func:`disnake.on_button_click`, :func:`disnake.on_dropdown`, and :func:`disnake.on_overflow_menu_click`
+    respectively. Alternatively, :func:`disnake.on_message_interaction` can be used for either.
+    For modals, the relevant event is :func:`disnake.on_modal_submit`.
 
     .. versionadded:: 2.4
 
@@ -162,7 +169,7 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
 
     Parameters
     ----------
-    *components: :class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect`
+    *components: :class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect` | :class:`~.ui.OverflowMenu`
         The components of this action row.
 
         .. versionchanged:: 2.6
@@ -178,7 +185,7 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
 
     Attributes
     ----------
-    children: :class:`list`\[:class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect`]
+    children: :class:`list`\[:class:`~.ui.Button` | :class:`~.ui.StringSelect` | :class:`~.ui.UserSelect` | :class:`~.ui.RoleSelect` | :class:`~.ui.MentionableSelect` | :class:`~.ui.ChannelSelect` | :class:`~.ui.OverflowMenu`]
         A list of UI components stored in this action row.
 
         .. versionchanged:: 2.6
@@ -220,6 +227,12 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
         @utils.deprecated("Use `.children` instead.")
         def _children(self) -> list[ActionRowChildDefaultT]:
             return self.children
+
+    @property
+    def is_v2(self) -> bool:
+        # special case, since action rows themselves are v1 but can now contain
+        # v2 components (namely, OverflowMenus)
+        return any(c.is_v2 for c in self.children)
 
     @property
     def width(self) -> int:
@@ -760,6 +773,48 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
 
         return self
 
+    def add_overflow_menu(
+        self: MessageActionRowT,
+        # TODO: consider accepting lists and/or single OverflowMenuItems as well?
+        *groups: OverflowMenuGroup,
+        id: int = 0,
+        index: SupportsIndex | None = None,
+    ) -> MessageActionRowT:
+        r"""Add an overflow menu to the action row. Can only be used if the action
+        row holds message components.
+
+        To append a pre-existing :class:`~disnake.ui.OverflowMenu` use the
+        :meth:`append_item` method instead.
+
+        This function returns the class instance to allow for fluent-style chaining.
+
+        .. versionadded:: |vnext|
+
+        Parameters
+        ----------
+        *groups: :class:`OverflowMenuGroup`
+            The item groups in this overflow menu.
+            The total number of :class:`OverflowMenuItem`\s across all groups in this
+            component cannot exceed 8 items.
+        id: :class:`int`
+            The numeric identifier for the component. Must be unique within a message.
+            If set to ``0`` (the default) when sending a component, the API will assign
+            sequential identifiers to the components in the message.
+        index: :class:`~typing.SupportsIndex`
+            The index at which to insert the overflow menu into the action row. If not provided,
+            this method defaults to appending the overflow menu to the action row.
+
+        Raises
+        ------
+        ValueError
+            The width of the action row exceeds 5.
+        """
+        self.insert_item(
+            len(self) if index is None else index,
+            OverflowMenu(*groups, id=id),
+        )
+        return self
+
     def clear_items(self) -> Self:
         """Remove all components from the action row.
 
@@ -899,7 +954,7 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
         they can be easily modified and re-sent as action rows.
 
         .. note::
-            This only supports :class:`ActionRow`\s and associated components, i.e. no v2 components.
+            This only supports :class:`ActionRow`\s and associated components, i.e. no top-level v2 components.
             See :func:`.ui.components_from_message` for a function that supports all component types.
 
         .. versionadded:: 2.6
@@ -909,13 +964,13 @@ class ActionRow(UIComponent, Generic[ActionRowChildDefaultT]):
         message: :class:`~disnake.Message` | :class:`~disnake.ForwardedMessage`
             The message from which to extract the components.
         strict: :class:`bool`
-            Whether or not to raise an exception if an unknown component type is encountered.
+            Whether or not to raise an exception if an unexpected component type is encountered.
 
         Raises
         ------
         TypeError
             Strict-mode is enabled, and an unknown component type is encountered
-            or message uses v2 components (see also :attr:`.MessageFlags.is_components_v2`).
+            or message includes top-level v2 components.
 
         Returns
         -------
@@ -1083,6 +1138,10 @@ def _walk_internal(component: ComponentT, seen: set[ComponentT]) -> Iterator[Com
             yield from _walk_internal(item, seen)  # pyright: ignore[reportArgumentType]
     elif isinstance(component, (LabelComponent, Label)):
         yield from _walk_internal(component.component, seen)
+    elif isinstance(component, (OverflowMenuComponent, OverflowMenu)):
+        for group in component.groups:
+            for item in group.components:
+                yield from _walk_internal(item, seen)  # pyright: ignore[reportArgumentType]
 
 
 def walk_components(components: Sequence[ComponentT]) -> Iterator[ComponentT]:
@@ -1156,6 +1215,8 @@ UI_COMPONENT_LOOKUP: Mapping[type[Component], type[UIComponent]] = {
     RadioGroupComponent: RadioGroup,
     CheckboxGroupComponent: CheckboxGroup,
     CheckboxComponent: Checkbox,
+    OverflowMenuComponent: OverflowMenu,
+    OverflowMenuItemComponent: OverflowMenuItem,
 }
 
 
@@ -1170,20 +1231,18 @@ def _to_ui_component(component: Component) -> UIComponent:
         return ui_cls.from_component(component)
 
 
+@overload
+def _message_component_to_item(
+    component: ViewComponentRaw,
+) -> ViewComponent | None: ...
+@overload
+def _message_component_to_item(
+    component: ActionRowMessageComponentRaw,
+) -> ActionRowMessageComponent | None: ...
 def _message_component_to_item(
     component: ActionRowMessageComponentRaw,
 ) -> ActionRowMessageComponent | None:
-    if isinstance(
-        component,
-        (
-            ButtonComponent,
-            StringSelectComponent,
-            UserSelectComponent,
-            RoleSelectComponent,
-            MentionableSelectComponent,
-            ChannelSelectComponent,
-        ),
-    ):
+    if isinstance(component, ACTION_ROW_MESSAGE_COMPONENT_TYPES):
         return _to_ui_component(component)  # pyright: ignore[reportReturnType]
 
     assert_never(component)

@@ -221,6 +221,10 @@ class MessageComponentInteractionChannelSelectData(_BaseSnowflakeMessageComponen
     component_type: Literal[8]
 
 
+class MessageComponentInteractionOverflowMenuItemData(_BaseCustomIdComponentInteractionData):
+    component_type: Literal[26]
+
+
 MessageComponentInteractionData: TypeAlias = (
     MessageComponentInteractionButtonData
     | MessageComponentInteractionStringSelectData
@@ -228,6 +232,7 @@ MessageComponentInteractionData: TypeAlias = (
     | MessageComponentInteractionRoleSelectData
     | MessageComponentInteractionMentionableSelectData
     | MessageComponentInteractionChannelSelectData
+    | MessageComponentInteractionOverflowMenuItemData
 )
 
 

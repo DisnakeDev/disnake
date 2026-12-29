@@ -66,10 +66,10 @@ async def send_all_the_buttons(ctx: commands.Context):
 
 @bot.listen("on_button_click")
 async def cool_button_listener(inter: disnake.MessageInteraction):
-    if inter.component.custom_id != "cool_button":
-        # Since `inter.component` returns the component that triggered the interaction,
-        # this is used to filter interactions for components other than the button we wish to
-        # process with this listener.
+    if inter.data.custom_id != "cool_button":
+        # Since `inter.data.custom_id` returns the custom_id of the component that triggered
+        # the interaction, this is used to filter interactions for components other than the
+        # button we wish to process with this listener.
         return
 
     # Thus, we end up with only buttons sent by the `send_button` command,
@@ -83,7 +83,7 @@ async def cool_button_listener(inter: disnake.MessageInteraction):
 
 @bot.listen("on_dropdown")
 async def cool_select_listener(inter: disnake.MessageInteraction):
-    if inter.component.custom_id != "cool_select":
+    if inter.data.custom_id != "cool_select":
         # The same principle as for the button, any selects with the wrong `custom_id` are ignored.
         return
 
@@ -95,14 +95,14 @@ async def cool_select_listener(inter: disnake.MessageInteraction):
 
 @bot.listen("on_button_click")
 async def grid_listener(inter: disnake.MessageInteraction):
-    if not inter.component.custom_id or not inter.component.custom_id.startswith("gridbutton"):
+    if not inter.data.custom_id.startswith("gridbutton"):
         # The same principle again, except this time we want all buttons that start with grid_button,
         # as there are now 16 different `custom_id`s. This is a much better idea than making 16
         # different listeners, one for each button, of course!
         return
 
     # Now we can extract the x/y data...
-    _, x, y = inter.component.custom_id.split("_")
+    _, x, y = inter.data.custom_id.split("_")
     await inter.response.send_message(f"You hit ({x}, {y}). You sunk my battleship!")
 
 
