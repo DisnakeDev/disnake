@@ -219,7 +219,7 @@ class Permissions(BaseFlags):
             raise TypeError(msg)
 
         self.value = permissions
-        self._init_from_mapping(kwargs)
+        self._init_from_mapping(kwargs, self._set_flag)
 
     def is_subset(self, other: Permissions) -> bool:
         """Returns ``True`` if self has the same or fewer permissions as other."""
@@ -1103,26 +1103,21 @@ POT = TypeVar("POT", bound="PermissionOverwrite")
 
 
 def _augment_from_permissions(cls: type[POT]) -> type[POT]:
-    aliases: set[str] = set()
+    for name, value in Permissions.VALID_FLAGS.items():
 
-    # make descriptors for all the valid names and aliases
-    for name, value in Permissions.__dict__.items():
-        if not isinstance(value, flag_value):
-            continue
-        if isinstance(value, alias_flag_value):
-            aliases.add(name)
-
-        # god bless Python
-        def getter(self: POT, x: int = value.flag) -> bool | None:
+        def getter(self: POT, x: int = value) -> bool | None:
             return self._get_by_flag(x)
 
-        def setter(self: POT, value: bool | None, x: int = value.flag) -> None:
+        def setter(self: POT, value: bool | None, x: int = value) -> None:
             self._set_by_flag(x, value)
 
         prop = property(getter, setter)
         setattr(cls, name, prop)
 
-    cls.PURE_FLAGS = Permissions.VALID_FLAGS.keys() - aliases
+    # todo: this should probably just be an attribute on BaseFlags
+    cls.PURE_FLAGS = {
+        name for name in Permissions.VALID_FLAGS if type(getattr(Permissions, name)) is flag_value
+    }
     return cls
 
 
@@ -1305,13 +1300,7 @@ class PermissionOverwrite:
         self._allowed_value: int = 0
         self._denied_value: int = 0
 
-        try:
-            for name, value in kwargs.items():
-                self._set_by_name(name, value)
-
-        except KeyError as err:
-            msg = f"{err.args[0]!r} is not a valid permission name."
-            raise ValueError(msg) from None
+        Permissions._init_from_mapping(kwargs, self._set_by_flag)
 
     def __eq__(self, other: object) -> bool:
         return (

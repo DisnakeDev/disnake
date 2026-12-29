@@ -8,17 +8,16 @@ from typing import (
     ClassVar,
     Generic,
     NoReturn,
-    TypeVar,
     cast,
     overload,
 )
+
+from typing_extensions import Self, TypeVar
 
 from .enums import UserFlags
 from .utils import MISSING, _generated, humanize_list
 
 if TYPE_CHECKING:
-    from typing_extensions import Self
-
     from disnake.types.appinfo import ApplicationIntegrationType
     from disnake.types.automod import AutoModPresetType
     from disnake.types.interactions import InteractionContextType
@@ -44,8 +43,9 @@ __all__ = (
     "UnfurledMediaItemFlags",
 )
 
-BF = TypeVar("BF", bound="BaseFlags")
-FlagListVT = TypeVar("FlagListVT", bound=int)
+T = TypeVar("T", infer_variance=True)
+BF = TypeVar("BF", bound="BaseFlags", infer_variance=True)
+FlagListVT = TypeVar("FlagListVT", bound=int, infer_variance=True)
 
 
 class flag_value(Generic[BF]):
@@ -97,6 +97,19 @@ class alias_flag_value(flag_value[BF]):
     pass
 
 
+def _error_for_invalid_flags(cls: type[BaseFlags], mapping: Mapping[str, object]) -> TypeError:
+    invalid_keys = mapping.keys() - cls.VALID_FLAGS.keys()
+
+    if len(invalid_keys) == 1:
+        [invalid_key] = invalid_keys
+        msg = f"{invalid_key!r} is not a valid {cls._FRIENDLY_FLAG_NAME} name."
+    else:
+        parts = humanize_list(list(map(repr, sorted(invalid_keys))), "and")
+        msg = f"{parts} are not valid {cls._FRIENDLY_FLAG_NAME} names."
+
+    return TypeError(msg)
+
+
 class BaseFlags:
     # mapping of all flag names (including aliases) to their flag values
     VALID_FLAGS: ClassVar[Mapping[str, int]] = {}
@@ -113,7 +126,7 @@ class BaseFlags:
 
     def __init__(self, **kwargs: bool) -> None:
         self.value = self.DEFAULT_VALUE
-        self._init_from_mapping(kwargs)
+        self._init_from_mapping(kwargs, self._set_flag)
 
     @classmethod
     def __init_subclass__(cls, default_all_set: bool = False, no_fill_flags: bool = False) -> None:
@@ -140,23 +153,17 @@ class BaseFlags:
         cls.ALL_FLAGS_VALUE = all_flags_value
         cls.DEFAULT_VALUE = cls.ALL_FLAGS_VALUE if default_all_set else 0
 
-    def _init_from_mapping(self, mapping: Mapping[str, bool], /) -> None:
-        valid_flags = self.VALID_FLAGS
+    @classmethod
+    def _init_from_mapping(
+        cls, mapping: Mapping[str, T], set_flag: Callable[[int, T], None]
+    ) -> None:
+        valid_flags = cls.VALID_FLAGS
         try:
             for key, value in mapping.items():
-                self._set_flag(valid_flags[key], value)
+                set_flag(valid_flags[key], value)
 
         except KeyError:
-            invalid_keys = mapping.keys() - valid_flags.keys()
-
-            if len(invalid_keys) == 1:
-                [invalid_key] = invalid_keys
-                msg = f"{invalid_key!r} is not a valid {self._FRIENDLY_FLAG_NAME} name."
-            else:
-                parts = humanize_list(list(map(repr, sorted(invalid_keys))), "and")
-                msg = f"{parts} are not valid {self._FRIENDLY_FLAG_NAME} names."
-
-            raise TypeError(msg) from None
+            raise _error_for_invalid_flags(cls, mapping) from None
 
     @classmethod
     def _from_value(cls, value: int, /) -> Self:
@@ -1119,7 +1126,7 @@ class Intents(BaseFlags):
         else:
             self.value = self.DEFAULT_VALUE
 
-        self._init_from_mapping(kwargs)
+        self._init_from_mapping(kwargs, self._set_flag)
 
     @classmethod
     def all(cls) -> Self:

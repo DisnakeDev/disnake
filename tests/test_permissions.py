@@ -211,8 +211,11 @@ class TestPermissionOverwrite:
         assert perms.manage_messages is True
 
     def test_init_invalid_perms(self) -> None:
-        with pytest.raises(ValueError, match=r"'h' is not a valid permission name."):
+        with pytest.raises(TypeError, match=r"'h' is not a valid permission name."):
             PermissionOverwrite(h=True)  # pyright: ignore[reportCallIssue]
+
+        with pytest.raises(TypeError, match=r"'h' and 'i' are not valid permission names."):
+            PermissionOverwrite(h=True, i=True)  # pyright: ignore[reportCallIssue]
 
     def test_equality(self) -> None:
         one = PermissionOverwrite()

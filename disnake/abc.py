@@ -945,11 +945,11 @@ class GuildChannel(ABC):
 
     async def set_permissions(
         self,
-        target,
+        target: Member | Role,
         *,
         overwrite: PermissionOverwrite | None = MISSING,
         reason: str | None = None,
-        **permissions,
+        **permissions: bool | None,
     ) -> None:
         """|coro|
 

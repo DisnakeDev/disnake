@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 
+import pytest
 from typing_extensions import assert_type
 
 from disnake.ext import commands
@@ -66,3 +67,19 @@ class TestDecorators:
 
         for gd in group_decorators:
             assert_type(gd(f), CustomGroup)
+
+    @pytest.mark.parametrize(
+        "decorator",
+        [
+            commands.has_permissions,
+            commands.bot_has_permissions,
+            commands.has_guild_permissions,
+            commands.bot_has_guild_permissions,
+        ],
+    )
+    def test_has_permissions_invalid_perms(self, decorator) -> None:
+        with pytest.raises(TypeError, match=r"'h' is not a valid permission name."):
+            decorator(h=True)
+
+        with pytest.raises(TypeError, match=r"'h' and 'i' are not valid permission names."):
+            decorator(h=True, i=True)
