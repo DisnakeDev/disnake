@@ -10,7 +10,7 @@ from .channel import ChannelType
 from .emoji import PartialEmoji
 from .snowflake import Snowflake
 
-ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23]
+ComponentType = Literal[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 17, 18, 19, 21, 22, 23, 24]
 ButtonStyle = Literal[1, 2, 3, 4, 5, 6]
 TextInputStyle = Literal[1, 2]
 SeparatorSpacing = Literal[1, 2]
@@ -38,6 +38,7 @@ Component = Union[
     "RadioGroupComponent",
     "CheckboxGroupComponent",
     "CheckboxComponent",
+    "CollapsibleComponent",
 ]
 
 ActionRowChildComponent = Union[
@@ -55,6 +56,20 @@ LabelChildComponent = Union[
     "CheckboxComponent",
 ]
 
+_ContainerLikeChildComponent = Union[
+    "ActionRow",
+    "SectionComponent",
+    "TextDisplayComponent",
+    "MediaGalleryComponent",
+    "FileComponent",
+    "SeparatorComponent",
+]
+ContainerChildComponent = Union[
+    _ContainerLikeChildComponent,
+    "CollapsibleComponent",
+]
+CollapsibleItemChildComponent = _ContainerLikeChildComponent
+
 # valid message component types (v1/v2)
 MessageTopLevelComponentV1: TypeAlias = "ActionRow"
 # currently, all v2 components except Thumbnail
@@ -65,6 +80,7 @@ MessageTopLevelComponentV2: TypeAlias = Union[
     "FileComponent",
     "SeparatorComponent",
     "ContainerComponent",
+    "CollapsibleComponent",
 ]
 MessageTopLevelComponent: TypeAlias = MessageTopLevelComponentV1 | MessageTopLevelComponentV2
 
@@ -299,11 +315,16 @@ class ContainerComponent(_BaseComponent):
     type: Literal[17]
     accent_color: NotRequired[int]
     spoiler: NotRequired[bool]
-    components: list[
-        ActionRow
-        | SectionComponent
-        | TextDisplayComponent
-        | MediaGalleryComponent
-        | FileComponent
-        | SeparatorComponent
-    ]
+    components: list[ContainerChildComponent]
+
+
+class CollapsibleComponent(_BaseComponent):
+    type: Literal[24]
+    items: list[CollapsibleItem]
+
+
+class CollapsibleItem(TypedDict):
+    label: str
+    description: NotRequired[str | None]
+    expanded: NotRequired[bool]
+    components: list[CollapsibleItemChildComponent]

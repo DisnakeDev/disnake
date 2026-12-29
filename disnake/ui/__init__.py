@@ -14,6 +14,7 @@ from .action_row import *
 from .button import *
 from .checkbox import *
 from .checkbox_group import *
+from .collapsible import *
 from .container import *
 from .file import *
 from .file_upload import *
