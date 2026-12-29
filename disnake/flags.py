@@ -97,6 +97,19 @@ class alias_flag_value(flag_value[BF]):
     pass
 
 
+def _error_for_invalid_flags(cls: type[BaseFlags], mapping: Mapping[str, object]) -> TypeError:
+    invalid_keys = mapping.keys() - cls.VALID_FLAGS.keys()
+
+    if len(invalid_keys) == 1:
+        [invalid_key] = invalid_keys
+        msg = f"{invalid_key!r} is not a valid {cls._FRIENDLY_FLAG_NAME} name."
+    else:
+        parts = humanize_list(list(map(repr, sorted(invalid_keys))), "and")
+        msg = f"{parts} are not valid {cls._FRIENDLY_FLAG_NAME} names."
+
+    return TypeError(msg)
+
+
 class BaseFlags:
     # mapping of all flag names (including aliases) to their flag values
     VALID_FLAGS: ClassVar[Mapping[str, int]] = {}
@@ -150,16 +163,7 @@ class BaseFlags:
                 set_flag(valid_flags[key], value)
 
         except KeyError:
-            invalid_keys = mapping.keys() - valid_flags.keys()
-
-            if len(invalid_keys) == 1:
-                [invalid_key] = invalid_keys
-                msg = f"{invalid_key!r} is not a valid {cls._FRIENDLY_FLAG_NAME} name."
-            else:
-                parts = humanize_list(list(map(repr, sorted(invalid_keys))), "and")
-                msg = f"{parts} are not valid {cls._FRIENDLY_FLAG_NAME} names."
-
-            raise TypeError(msg) from None
+            raise _error_for_invalid_flags(cls, mapping) from None
 
     @classmethod
     def _from_value(cls, value: int, /) -> Self:

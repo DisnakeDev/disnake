@@ -22,6 +22,7 @@ from typing import (
 )
 
 import disnake
+from disnake.flags import _error_for_invalid_flags
 from disnake.utils import (
     _generated,
     _overload_with_permissions,
@@ -2141,9 +2142,7 @@ def has_permissions(**perms: bool) -> Callable[[T], T]:
 
     """
     if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
-        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+        raise _error_for_invalid_flags(disnake.Permissions, perms)
 
     def predicate(ctx: AnyContext) -> bool:
         if isinstance(ctx, disnake.Interaction):
@@ -2250,9 +2249,7 @@ def bot_has_permissions(**perms: bool) -> Callable[[T], T]:
         Considers if the author is timed out.
     """
     if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
-        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+        raise _error_for_invalid_flags(disnake.Permissions, perms)
 
     def predicate(ctx: AnyContext) -> bool:
         if isinstance(ctx, disnake.Interaction):
@@ -2358,9 +2355,7 @@ def has_guild_permissions(**perms: bool) -> Callable[[T], T]:
     .. versionadded:: 1.3
     """
     if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
-        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+        raise _error_for_invalid_flags(disnake.Permissions, perms)
 
     def predicate(ctx: AnyContext) -> bool:
         if ctx.guild is None:
@@ -2459,9 +2454,7 @@ def bot_has_guild_permissions(**perms: bool) -> Callable[[T], T]:
     .. versionadded:: 1.3
     """
     if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
-        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
-        msg = f"Invalid permission(s): {', '.join(invalid)}"
-        raise TypeError(msg)
+        raise _error_for_invalid_flags(disnake.Permissions, perms)
 
     def predicate(ctx: AnyContext) -> bool:
         if ctx.guild is None:
