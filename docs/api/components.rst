@@ -291,6 +291,12 @@ SeparatorSpacing
 .. autoclass:: SeparatorSpacing()
     :members:
 
+ThumbnailSize
+~~~~~~~~~~~~~
+
+.. autoclass:: ThumbnailSize()
+    :members:
+
 
 Data Classes
 ------------

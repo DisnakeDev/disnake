@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, ClassVar
 
 from ..components import Thumbnail as ThumbnailComponent, UnfurledMediaItem, handle_media_item_input
-from ..enums import ComponentType
+from ..enums import ComponentType, ThumbnailSize
 from ..utils import MISSING
 from .item import UIComponent
 
@@ -33,6 +33,11 @@ class Thumbnail(UIComponent):
         The thumbnail's description ("alt text"), if any.
     spoiler: :class:`bool`
         Whether the thumbnail is marked as a spoiler. Defaults to ``False``.
+    size: :class:`.ThumbnailSize`
+        The thumbnail's displayed size.
+        Defaults to :attr:`.ThumbnailSize.large_responsive`.
+
+        .. versionadded:: |vnext|
     id: :class:`int`
         The numeric identifier for the component. Must be unique within a message.
         This is always present in components received from the API.
@@ -44,6 +49,7 @@ class Thumbnail(UIComponent):
         "media",
         "description",
         "spoiler",
+        "size",
         "id",
     )
     # We have to set this to MISSING in order to overwrite the abstract property from UIComponent
@@ -55,6 +61,7 @@ class Thumbnail(UIComponent):
         description: str | None = None,
         *,
         spoiler: bool = False,
+        size: ThumbnailSize = ThumbnailSize.large_responsive,
         id: int = 0,
     ) -> None:
         self._underlying = ThumbnailComponent._raw_construct(
@@ -63,6 +70,7 @@ class Thumbnail(UIComponent):
             media=handle_media_item_input(media),
             description=description,
             spoiler=spoiler,
+            size=size,
         )
 
     @property
@@ -92,11 +100,24 @@ class Thumbnail(UIComponent):
     def spoiler(self, value: bool) -> None:
         self._underlying.spoiler = value
 
+    @property
+    def size(self) -> ThumbnailSize:
+        """:class:`.ThumbnailSize`: The thumbnail's displayed size.
+
+        .. versionadded:: |vnext|
+        """
+        return self._underlying.size
+
+    @size.setter
+    def size(self, value: ThumbnailSize) -> None:
+        self._underlying.size = value
+
     @classmethod
     def from_component(cls, thumbnail: ThumbnailComponent) -> Self:
         return cls(
             media=thumbnail.media,
             description=thumbnail.description,
             spoiler=thumbnail.spoiler,
+            size=thumbnail.size,
             id=thumbnail.id,
         )
