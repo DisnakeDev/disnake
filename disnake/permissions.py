@@ -221,7 +221,7 @@ class Permissions(BaseFlags):
             raise TypeError(msg)
 
         self.value = permissions
-        self._init_from_mapping(kwargs)
+        self._init_from_mapping(kwargs, self._set_flag)
 
     def is_subset(self, other: Permissions) -> bool:
         """Returns ``True`` if self has the same or fewer permissions as other."""
@@ -1311,13 +1311,7 @@ class PermissionOverwrite:
         self._allowed_value: int = 0
         self._denied_value: int = 0
 
-        try:
-            for name, value in kwargs.items():
-                self._set_by_name(name, value)
-
-        except KeyError as err:
-            msg = f"{err.args[0]!r} is not a valid permission name."
-            raise ValueError(msg) from None
+        Permissions._init_from_mapping(kwargs, self._set_by_flag)
 
     def __eq__(self, other: object) -> bool:
         return (
