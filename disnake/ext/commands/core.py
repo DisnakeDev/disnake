@@ -2140,8 +2140,8 @@ def has_permissions(**perms: bool) -> Callable[[T], T]:
             await ctx.send('You can manage messages.')
 
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
+    if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
+        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
         msg = f"Invalid permission(s): {', '.join(invalid)}"
         raise TypeError(msg)
 
@@ -2249,8 +2249,8 @@ def bot_has_permissions(**perms: bool) -> Callable[[T], T]:
     .. versionchanged:: 2.6
         Considers if the author is timed out.
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
+    if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
+        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
         msg = f"Invalid permission(s): {', '.join(invalid)}"
         raise TypeError(msg)
 
@@ -2357,8 +2357,8 @@ def has_guild_permissions(**perms: bool) -> Callable[[T], T]:
 
     .. versionadded:: 1.3
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
+    if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
+        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
         msg = f"Invalid permission(s): {', '.join(invalid)}"
         raise TypeError(msg)
 
@@ -2458,8 +2458,8 @@ def bot_has_guild_permissions(**perms: bool) -> Callable[[T], T]:
 
     .. versionadded:: 1.3
     """
-    invalid = set(perms) - set(disnake.Permissions.VALID_FLAGS)
-    if invalid:
+    if not perms.keys() <= disnake.Permissions.VALID_FLAGS.keys():
+        invalid = sorted(perms.keys() - disnake.Permissions.VALID_FLAGS.keys())
         msg = f"Invalid permission(s): {', '.join(invalid)}"
         raise TypeError(msg)
 
