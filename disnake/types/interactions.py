@@ -284,6 +284,12 @@ class ModalInteractionCheckboxData(_BaseCustomIdComponentInteractionData):
     value: bool
 
 
+class ModalInteractionColorPickerData(_BaseCustomIdComponentInteractionData):
+    type: Literal[28]
+    # can be null if not required and no default set
+    value: int | None
+
+
 # top-level modal component data
 
 ModalInteractionActionRowChildData: TypeAlias = ModalInteractionTextInputData
@@ -309,6 +315,7 @@ ModalInteractionLabelChildData: TypeAlias = (
     | ModalInteractionRadioGroupData
     | ModalInteractionCheckboxGroupData
     | ModalInteractionCheckboxData
+    | ModalInteractionColorPickerData
 )
 
 
