@@ -419,7 +419,7 @@ class Command(_BaseCommand, Generic[CogT, P, T]):
             globalns = {}
 
         try:
-            params = get_signature_parameters(function, globalns, skip_standard_params=True)
+            params, _ = get_signature_parameters(function, globalns, skip_standard_params=True)
         except NameError as e:
             msg = (
                 str(e)
@@ -655,7 +655,7 @@ class Command(_BaseCommand, Generic[CogT, P, T]):
 
         Useful for inspecting signature.
         """
-        return self.params.copy()
+        return dict(self.params)
 
     @property
     def full_parent_name(self) -> str:
