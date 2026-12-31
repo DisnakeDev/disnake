@@ -1048,8 +1048,6 @@ class Section(Component):
         This is always present in components received from the API.
         If set to ``0`` (the default) when sending a component, the API will assign
         sequential identifiers to the components in the message.
-
-        .. versionadded:: 2.11
     """
 
     __slots__: tuple[str, ...] = ("children", "accessory")
@@ -1097,8 +1095,6 @@ class TextDisplay(Component):
         This is always present in components received from the API.
         If set to ``0`` (the default) when sending a component, the API will assign
         sequential identifiers to the components in the message.
-
-        .. versionadded:: 2.11
     """
 
     __slots__: tuple[str, ...] = ("content",)
@@ -1231,8 +1227,6 @@ class Thumbnail(Component):
         This is always present in components received from the API.
         If set to ``0`` (the default) when sending a component, the API will assign
         sequential identifiers to the components in the message.
-
-        .. versionadded:: 2.11
     """
 
     __slots__: tuple[str, ...] = (
@@ -1287,8 +1281,6 @@ class MediaGallery(Component):
         This is always present in components received from the API.
         If set to ``0`` (the default) when sending a component, the API will assign
         sequential identifiers to the components in the message.
-
-        .. versionadded:: 2.11
     """
 
     __slots__: tuple[str, ...] = ("items",)
@@ -1396,8 +1388,6 @@ class FileComponent(Component):
         This is always present in components received from the API.
         If set to ``0`` (the default) when sending a component, the API will assign
         sequential identifiers to the components in the message.
-
-        .. versionadded:: 2.11
     """
 
     __slots__: tuple[str, ...] = ("file", "spoiler", "name", "size")
@@ -1448,8 +1438,6 @@ class Separator(Component):
         This is always present in components received from the API.
         If set to ``0`` (the default) when sending a component, the API will assign
         sequential identifiers to the components in the message.
-
-        .. versionadded:: 2.11
     """
 
     __slots__: tuple[str, ...] = ("divider", "spacing")
@@ -1498,8 +1486,6 @@ class Container(Component):
         This is always present in components received from the API.
         If set to ``0`` (the default) when sending a component, the API will assign
         sequential identifiers to the components in the message.
-
-        .. versionadded:: 2.11
     """
 
     __slots__: tuple[str, ...] = (
