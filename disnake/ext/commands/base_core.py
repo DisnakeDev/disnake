@@ -8,14 +8,14 @@ import functools
 import inspect
 from abc import ABC
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Any, NamedTuple, TypeAlias, TypedDict, TypeVar, overload
+from typing import TYPE_CHECKING, Any, NamedTuple, TypeAlias, TypedDict, TypeVar
 
 from disnake import utils
 from disnake.app_commands import ApplicationCommand
 from disnake.enums import ApplicationCommandType
 from disnake.flags import ApplicationInstallTypes, InteractionContextTypes
 from disnake.permissions import Permissions
-from disnake.utils import _generated, _overload_with_permissions, async_all, maybe_coroutine
+from disnake.utils import async_all, maybe_coroutine
 
 from .cooldowns import BucketType, CooldownMapping, MaxConcurrency
 from .errors import CheckFailure, CommandError, CommandInvokeError, CommandOnCooldown
@@ -26,6 +26,7 @@ if TYPE_CHECKING:
     from typing_extensions import ParamSpec, Self, Unpack
 
     from disnake.interactions import ApplicationCommandInteraction
+    from disnake.permissions import PermissionArgs
 
     from ._types import AppCheck, Coro, Error, Hook
     from .cog import Cog
@@ -714,84 +715,9 @@ class InvokableApplicationCommand(ABC):
             inter.application_command = original
 
 
-@overload
-@_generated
 def default_member_permissions(
-    value: int = 0,
-    *,
-    add_reactions: bool = ...,
-    administrator: bool = ...,
-    attach_files: bool = ...,
-    ban_members: bool = ...,
-    bypass_slowmode: bool = ...,
-    change_nickname: bool = ...,
-    connect: bool = ...,
-    create_events: bool = ...,
-    create_forum_threads: bool = ...,
-    create_guild_expressions: bool = ...,
-    create_instant_invite: bool = ...,
-    create_private_threads: bool = ...,
-    create_public_threads: bool = ...,
-    deafen_members: bool = ...,
-    embed_links: bool = ...,
-    external_emojis: bool = ...,
-    external_stickers: bool = ...,
-    kick_members: bool = ...,
-    manage_channels: bool = ...,
-    manage_emojis: bool = ...,
-    manage_emojis_and_stickers: bool = ...,
-    manage_events: bool = ...,
-    manage_guild: bool = ...,
-    manage_guild_expressions: bool = ...,
-    manage_messages: bool = ...,
-    manage_nicknames: bool = ...,
-    manage_permissions: bool = ...,
-    manage_roles: bool = ...,
-    manage_threads: bool = ...,
-    manage_webhooks: bool = ...,
-    mention_everyone: bool = ...,
-    moderate_members: bool = ...,
-    move_members: bool = ...,
-    mute_members: bool = ...,
-    pin_messages: bool = ...,
-    priority_speaker: bool = ...,
-    read_message_history: bool = ...,
-    read_messages: bool = ...,
-    request_to_speak: bool = ...,
-    send_messages: bool = ...,
-    send_messages_in_threads: bool = ...,
-    send_polls: bool = ...,
-    send_tts_messages: bool = ...,
-    send_voice_messages: bool = ...,
-    set_voice_channel_status: bool = ...,
-    speak: bool = ...,
-    start_embedded_activities: bool = ...,
-    stream: bool = ...,
-    use_application_commands: bool = ...,
-    use_embedded_activities: bool = ...,
-    use_external_apps: bool = ...,
-    use_external_emojis: bool = ...,
-    use_external_sounds: bool = ...,
-    use_external_stickers: bool = ...,
-    use_slash_commands: bool = ...,
-    use_soundboard: bool = ...,
-    use_voice_activation: bool = ...,
-    view_audit_log: bool = ...,
-    view_channel: bool = ...,
-    view_creator_monetization_analytics: bool = ...,
-    view_guild_insights: bool = ...,
-) -> Callable[[T], T]: ...
-
-
-@overload
-@_generated
-def default_member_permissions(
-    value: int = 0,
-) -> Callable[[T], T]: ...
-
-
-@_overload_with_permissions
-def default_member_permissions(value: int = 0, **permissions: bool) -> Callable[[T], T]:
+    value: int = 0, **permissions: Unpack[PermissionArgs[bool]]
+) -> Callable[[T], T]:
     """A decorator that sets default required member permissions for the application command.
     Unlike :func:`~.has_permissions`, this decorator does not add any checks.
     Instead, it prevents the command from being run by members without *all* required permissions,

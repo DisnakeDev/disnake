@@ -22,12 +22,7 @@ from typing import (
 )
 
 import disnake
-from disnake.utils import (
-    _generated,
-    _overload_with_permissions,
-    get_signature_parameters,
-    unwrap_function,
-)
+from disnake.utils import get_signature_parameters, unwrap_function
 
 from ._types import _BaseCommand
 from .cog import Cog
@@ -70,6 +65,7 @@ if TYPE_CHECKING:
     from typing_extensions import ParamSpec, Self, Unpack
 
     from disnake import Message
+    from disnake.permissions import PermissionArgs
 
     from ._types import AppCheck, Check, Coro, CoroFunc, Error, Hook
 
@@ -2034,81 +2030,7 @@ def bot_has_any_role(*items: int) -> Callable[[T], T]:
     return check(predicate)
 
 
-@overload
-@_generated
-def has_permissions(
-    *,
-    add_reactions: bool = ...,
-    administrator: bool = ...,
-    attach_files: bool = ...,
-    ban_members: bool = ...,
-    bypass_slowmode: bool = ...,
-    change_nickname: bool = ...,
-    connect: bool = ...,
-    create_events: bool = ...,
-    create_forum_threads: bool = ...,
-    create_guild_expressions: bool = ...,
-    create_instant_invite: bool = ...,
-    create_private_threads: bool = ...,
-    create_public_threads: bool = ...,
-    deafen_members: bool = ...,
-    embed_links: bool = ...,
-    external_emojis: bool = ...,
-    external_stickers: bool = ...,
-    kick_members: bool = ...,
-    manage_channels: bool = ...,
-    manage_emojis: bool = ...,
-    manage_emojis_and_stickers: bool = ...,
-    manage_events: bool = ...,
-    manage_guild: bool = ...,
-    manage_guild_expressions: bool = ...,
-    manage_messages: bool = ...,
-    manage_nicknames: bool = ...,
-    manage_permissions: bool = ...,
-    manage_roles: bool = ...,
-    manage_threads: bool = ...,
-    manage_webhooks: bool = ...,
-    mention_everyone: bool = ...,
-    moderate_members: bool = ...,
-    move_members: bool = ...,
-    mute_members: bool = ...,
-    pin_messages: bool = ...,
-    priority_speaker: bool = ...,
-    read_message_history: bool = ...,
-    read_messages: bool = ...,
-    request_to_speak: bool = ...,
-    send_messages: bool = ...,
-    send_messages_in_threads: bool = ...,
-    send_polls: bool = ...,
-    send_tts_messages: bool = ...,
-    send_voice_messages: bool = ...,
-    set_voice_channel_status: bool = ...,
-    speak: bool = ...,
-    start_embedded_activities: bool = ...,
-    stream: bool = ...,
-    use_application_commands: bool = ...,
-    use_embedded_activities: bool = ...,
-    use_external_apps: bool = ...,
-    use_external_emojis: bool = ...,
-    use_external_sounds: bool = ...,
-    use_external_stickers: bool = ...,
-    use_slash_commands: bool = ...,
-    use_soundboard: bool = ...,
-    use_voice_activation: bool = ...,
-    view_audit_log: bool = ...,
-    view_channel: bool = ...,
-    view_creator_monetization_analytics: bool = ...,
-    view_guild_insights: bool = ...,
-) -> Callable[[T], T]: ...
-
-
-@overload
-@_generated
-def has_permissions() -> Callable[[T], T]: ...
-
-
-@_overload_with_permissions
-def has_permissions(**perms: bool) -> Callable[[T], T]:
+def has_permissions(**perms: Unpack[PermissionArgs[bool]]) -> Callable[[T], T]:
     """A :func:`.check` that is added that checks if the member has all of
     the permissions necessary.
 
@@ -2166,81 +2088,7 @@ def has_permissions(**perms: bool) -> Callable[[T], T]:
     return check(predicate)
 
 
-@overload
-@_generated
-def bot_has_permissions(
-    *,
-    add_reactions: bool = ...,
-    administrator: bool = ...,
-    attach_files: bool = ...,
-    ban_members: bool = ...,
-    bypass_slowmode: bool = ...,
-    change_nickname: bool = ...,
-    connect: bool = ...,
-    create_events: bool = ...,
-    create_forum_threads: bool = ...,
-    create_guild_expressions: bool = ...,
-    create_instant_invite: bool = ...,
-    create_private_threads: bool = ...,
-    create_public_threads: bool = ...,
-    deafen_members: bool = ...,
-    embed_links: bool = ...,
-    external_emojis: bool = ...,
-    external_stickers: bool = ...,
-    kick_members: bool = ...,
-    manage_channels: bool = ...,
-    manage_emojis: bool = ...,
-    manage_emojis_and_stickers: bool = ...,
-    manage_events: bool = ...,
-    manage_guild: bool = ...,
-    manage_guild_expressions: bool = ...,
-    manage_messages: bool = ...,
-    manage_nicknames: bool = ...,
-    manage_permissions: bool = ...,
-    manage_roles: bool = ...,
-    manage_threads: bool = ...,
-    manage_webhooks: bool = ...,
-    mention_everyone: bool = ...,
-    moderate_members: bool = ...,
-    move_members: bool = ...,
-    mute_members: bool = ...,
-    pin_messages: bool = ...,
-    priority_speaker: bool = ...,
-    read_message_history: bool = ...,
-    read_messages: bool = ...,
-    request_to_speak: bool = ...,
-    send_messages: bool = ...,
-    send_messages_in_threads: bool = ...,
-    send_polls: bool = ...,
-    send_tts_messages: bool = ...,
-    send_voice_messages: bool = ...,
-    set_voice_channel_status: bool = ...,
-    speak: bool = ...,
-    start_embedded_activities: bool = ...,
-    stream: bool = ...,
-    use_application_commands: bool = ...,
-    use_embedded_activities: bool = ...,
-    use_external_apps: bool = ...,
-    use_external_emojis: bool = ...,
-    use_external_sounds: bool = ...,
-    use_external_stickers: bool = ...,
-    use_slash_commands: bool = ...,
-    use_soundboard: bool = ...,
-    use_voice_activation: bool = ...,
-    view_audit_log: bool = ...,
-    view_channel: bool = ...,
-    view_creator_monetization_analytics: bool = ...,
-    view_guild_insights: bool = ...,
-) -> Callable[[T], T]: ...
-
-
-@overload
-@_generated
-def bot_has_permissions() -> Callable[[T], T]: ...
-
-
-@_overload_with_permissions
-def bot_has_permissions(**perms: bool) -> Callable[[T], T]:
+def bot_has_permissions(**perms: Unpack[PermissionArgs[bool]]) -> Callable[[T], T]:
     """Similar to :func:`.has_permissions` except checks if the bot itself has
     the permissions listed.
 
@@ -2276,81 +2124,7 @@ def bot_has_permissions(**perms: bool) -> Callable[[T], T]:
     return check(predicate)
 
 
-@overload
-@_generated
-def has_guild_permissions(
-    *,
-    add_reactions: bool = ...,
-    administrator: bool = ...,
-    attach_files: bool = ...,
-    ban_members: bool = ...,
-    bypass_slowmode: bool = ...,
-    change_nickname: bool = ...,
-    connect: bool = ...,
-    create_events: bool = ...,
-    create_forum_threads: bool = ...,
-    create_guild_expressions: bool = ...,
-    create_instant_invite: bool = ...,
-    create_private_threads: bool = ...,
-    create_public_threads: bool = ...,
-    deafen_members: bool = ...,
-    embed_links: bool = ...,
-    external_emojis: bool = ...,
-    external_stickers: bool = ...,
-    kick_members: bool = ...,
-    manage_channels: bool = ...,
-    manage_emojis: bool = ...,
-    manage_emojis_and_stickers: bool = ...,
-    manage_events: bool = ...,
-    manage_guild: bool = ...,
-    manage_guild_expressions: bool = ...,
-    manage_messages: bool = ...,
-    manage_nicknames: bool = ...,
-    manage_permissions: bool = ...,
-    manage_roles: bool = ...,
-    manage_threads: bool = ...,
-    manage_webhooks: bool = ...,
-    mention_everyone: bool = ...,
-    moderate_members: bool = ...,
-    move_members: bool = ...,
-    mute_members: bool = ...,
-    pin_messages: bool = ...,
-    priority_speaker: bool = ...,
-    read_message_history: bool = ...,
-    read_messages: bool = ...,
-    request_to_speak: bool = ...,
-    send_messages: bool = ...,
-    send_messages_in_threads: bool = ...,
-    send_polls: bool = ...,
-    send_tts_messages: bool = ...,
-    send_voice_messages: bool = ...,
-    set_voice_channel_status: bool = ...,
-    speak: bool = ...,
-    start_embedded_activities: bool = ...,
-    stream: bool = ...,
-    use_application_commands: bool = ...,
-    use_embedded_activities: bool = ...,
-    use_external_apps: bool = ...,
-    use_external_emojis: bool = ...,
-    use_external_sounds: bool = ...,
-    use_external_stickers: bool = ...,
-    use_slash_commands: bool = ...,
-    use_soundboard: bool = ...,
-    use_voice_activation: bool = ...,
-    view_audit_log: bool = ...,
-    view_channel: bool = ...,
-    view_creator_monetization_analytics: bool = ...,
-    view_guild_insights: bool = ...,
-) -> Callable[[T], T]: ...
-
-
-@overload
-@_generated
-def has_guild_permissions() -> Callable[[T], T]: ...
-
-
-@_overload_with_permissions
-def has_guild_permissions(**perms: bool) -> Callable[[T], T]:
+def has_guild_permissions(**perms: Unpack[PermissionArgs[bool]]) -> Callable[[T], T]:
     """Similar to :func:`.has_permissions`, but operates on guild wide
     permissions instead of the current channel permissions.
 
@@ -2380,81 +2154,7 @@ def has_guild_permissions(**perms: bool) -> Callable[[T], T]:
     return check(predicate)
 
 
-@overload
-@_generated
-def bot_has_guild_permissions(
-    *,
-    add_reactions: bool = ...,
-    administrator: bool = ...,
-    attach_files: bool = ...,
-    ban_members: bool = ...,
-    bypass_slowmode: bool = ...,
-    change_nickname: bool = ...,
-    connect: bool = ...,
-    create_events: bool = ...,
-    create_forum_threads: bool = ...,
-    create_guild_expressions: bool = ...,
-    create_instant_invite: bool = ...,
-    create_private_threads: bool = ...,
-    create_public_threads: bool = ...,
-    deafen_members: bool = ...,
-    embed_links: bool = ...,
-    external_emojis: bool = ...,
-    external_stickers: bool = ...,
-    kick_members: bool = ...,
-    manage_channels: bool = ...,
-    manage_emojis: bool = ...,
-    manage_emojis_and_stickers: bool = ...,
-    manage_events: bool = ...,
-    manage_guild: bool = ...,
-    manage_guild_expressions: bool = ...,
-    manage_messages: bool = ...,
-    manage_nicknames: bool = ...,
-    manage_permissions: bool = ...,
-    manage_roles: bool = ...,
-    manage_threads: bool = ...,
-    manage_webhooks: bool = ...,
-    mention_everyone: bool = ...,
-    moderate_members: bool = ...,
-    move_members: bool = ...,
-    mute_members: bool = ...,
-    pin_messages: bool = ...,
-    priority_speaker: bool = ...,
-    read_message_history: bool = ...,
-    read_messages: bool = ...,
-    request_to_speak: bool = ...,
-    send_messages: bool = ...,
-    send_messages_in_threads: bool = ...,
-    send_polls: bool = ...,
-    send_tts_messages: bool = ...,
-    send_voice_messages: bool = ...,
-    set_voice_channel_status: bool = ...,
-    speak: bool = ...,
-    start_embedded_activities: bool = ...,
-    stream: bool = ...,
-    use_application_commands: bool = ...,
-    use_embedded_activities: bool = ...,
-    use_external_apps: bool = ...,
-    use_external_emojis: bool = ...,
-    use_external_sounds: bool = ...,
-    use_external_stickers: bool = ...,
-    use_slash_commands: bool = ...,
-    use_soundboard: bool = ...,
-    use_voice_activation: bool = ...,
-    view_audit_log: bool = ...,
-    view_channel: bool = ...,
-    view_creator_monetization_analytics: bool = ...,
-    view_guild_insights: bool = ...,
-) -> Callable[[T], T]: ...
-
-
-@overload
-@_generated
-def bot_has_guild_permissions() -> Callable[[T], T]: ...
-
-
-@_overload_with_permissions
-def bot_has_guild_permissions(**perms: bool) -> Callable[[T], T]:
+def bot_has_guild_permissions(**perms: Unpack[PermissionArgs[bool]]) -> Callable[[T], T]:
     """Similar to :func:`.has_guild_permissions`, but checks the bot
     members guild permissions.
 
