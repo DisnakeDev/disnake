@@ -4,7 +4,7 @@ from typing import Literal
 
 import pytest
 
-from disnake.permissions import PermissionOverwrite, Permissions
+from disnake.permissions import PermissionOverwrite, Permissions, _PermissionDict
 
 
 class TestPermissions:
@@ -202,6 +202,12 @@ class TestPermissions:
         perms_two: Permissions = method()
         assert perms is not perms_two
         assert perms.value == perms_two.value
+
+    def test_permission_dict_fields(self) -> None:
+        dict_fields = _PermissionDict.__annotations__.keys()
+        permission_names = Permissions.VALID_FLAGS.keys()
+        missing = set(dict_fields) ^ set(permission_names)
+        assert not missing, f"mismatch between `Permissions` and `_PermissionDict`: {missing}"
 
 
 class TestPermissionOverwrite:

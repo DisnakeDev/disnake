@@ -7,22 +7,94 @@ from functools import wraps
 from typing import (
     TYPE_CHECKING,
     ClassVar,
+    Generic,
     NoReturn,
     TypeVar,
     overload,
 )
 
+from typing_extensions import Self, TypedDict
+
 from .flags import BaseFlags, alias_flag_value, flag_value
 from .utils import _generated, _overload_with_permissions
-
-if TYPE_CHECKING:
-    from typing_extensions import Self
-
 
 __all__ = (
     "Permissions",
     "PermissionOverwrite",
 )
+
+
+PDT = TypeVar("PDT", bool, bool | None)
+
+
+# NOTE: generic typeddicts require 3.11, so this uses the typing_extensions one
+class _PermissionDict(TypedDict, Generic[PDT], total=False):
+    add_reactions: PDT
+    administrator: PDT
+    attach_files: PDT
+    ban_members: PDT
+    bypass_slowmode: PDT
+    change_nickname: PDT
+    connect: PDT
+    create_events: PDT
+    create_forum_threads: PDT
+    create_guild_expressions: PDT
+    create_instant_invite: PDT
+    create_private_threads: PDT
+    create_public_threads: PDT
+    deafen_members: PDT
+    embed_links: PDT
+    external_emojis: PDT
+    external_stickers: PDT
+    kick_members: PDT
+    manage_channels: PDT
+    manage_emojis: PDT
+    manage_emojis_and_stickers: PDT
+    manage_events: PDT
+    manage_guild: PDT
+    manage_guild_expressions: PDT
+    manage_messages: PDT
+    manage_nicknames: PDT
+    manage_permissions: PDT
+    manage_roles: PDT
+    manage_threads: PDT
+    manage_webhooks: PDT
+    mention_everyone: PDT
+    moderate_members: PDT
+    move_members: PDT
+    mute_members: PDT
+    pin_messages: PDT
+    priority_speaker: PDT
+    read_message_history: PDT
+    read_messages: PDT
+    request_to_speak: PDT
+    send_messages: PDT
+    send_messages_in_threads: PDT
+    send_polls: PDT
+    send_tts_messages: PDT
+    send_voice_messages: PDT
+    set_voice_channel_status: PDT
+    speak: PDT
+    start_embedded_activities: PDT
+    stream: PDT
+    use_application_commands: PDT
+    use_embedded_activities: PDT
+    use_external_apps: PDT
+    use_external_emojis: PDT
+    use_external_sounds: PDT
+    use_external_stickers: PDT
+    use_slash_commands: PDT
+    use_soundboard: PDT
+    use_voice_activation: PDT
+    view_audit_log: PDT
+    view_channel: PDT
+    view_creator_monetization_analytics: PDT
+    view_guild_insights: PDT
+
+
+PermissionDict = _PermissionDict[bool]
+PermissionOverrideDict = _PermissionDict[bool | None]
+
 
 PT = TypeVar("PT", bound="Permissions")
 
