@@ -206,8 +206,8 @@ class TestPermissions:
     def test_permission_dict_fields(self) -> None:
         dict_fields = PermissionArgs.__annotations__.keys()
         permission_names = Permissions.VALID_FLAGS.keys()
-        missing = set(dict_fields) ^ set(permission_names)
-        assert not missing, f"mismatch between `Permissions` and `_PermissionDict`: {missing}"
+        missing = dict_fields ^ permission_names
+        assert not missing, f"mismatch between `Permissions` and `PermissionArgs`: {missing}"
 
 
 class TestPermissionOverwrite:
