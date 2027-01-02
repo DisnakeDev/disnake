@@ -19,8 +19,7 @@ __all__ = (
 PDT = TypeVar("PDT", bool, bool | None)
 
 
-# NOTE: generic typeddicts require 3.11, so this uses the typing_extensions one
-# FIXME: `closed=` requires t_e 4.10
+# NOTE: generic typeddicts require 3.11 (and closed= requires 3.15), so this uses the typing_extensions one
 class PermissionArgs(TypedDict, Generic[PDT], total=False, closed=True):
     add_reactions: PDT
     administrator: PDT
