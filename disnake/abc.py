@@ -36,7 +36,6 @@ from .partial_emoji import PartialEmoji
 from .permissions import PermissionOverwrite, Permissions
 from .role import Role
 from .sticker import GuildSticker, StandardSticker, StickerItem
-from .utils import _overload_with_permissions
 from .voice_client import VoiceClient, VoiceProtocol
 
 __all__ = (
@@ -53,7 +52,7 @@ VoiceProtocolT = TypeVar("VoiceProtocolT", bound=VoiceProtocol)
 if TYPE_CHECKING:
     from datetime import datetime
 
-    from typing_extensions import Self
+    from typing_extensions import Self, Unpack
 
     from .asset import Asset
     from .channel import CategoryChannel, DMChannel, GroupChannel, PartialMessageable
@@ -66,6 +65,7 @@ if TYPE_CHECKING:
     from .iterators import ChannelPinsIterator, HistoryIterator
     from .member import Member
     from .message import Message, MessageReference, PartialMessage, SharedClientTheme
+    from .permissions import PermissionArgs
     from .poll import Poll
     from .state import ConnectionState
     from .threads import AnyThreadArchiveDuration, ForumTag
@@ -874,73 +874,12 @@ class GuildChannel(ABC):
     ) -> None: ...
 
     @overload
-    @_overload_with_permissions
     async def set_permissions(
         self,
         target: Member | Role,
         *,
         reason: str | None = ...,
-        add_reactions: bool | None = ...,
-        administrator: bool | None = ...,
-        attach_files: bool | None = ...,
-        ban_members: bool | None = ...,
-        bypass_slowmode: bool | None = ...,
-        change_nickname: bool | None = ...,
-        connect: bool | None = ...,
-        create_events: bool | None = ...,
-        create_forum_threads: bool | None = ...,
-        create_guild_expressions: bool | None = ...,
-        create_instant_invite: bool | None = ...,
-        create_private_threads: bool | None = ...,
-        create_public_threads: bool | None = ...,
-        deafen_members: bool | None = ...,
-        embed_links: bool | None = ...,
-        external_emojis: bool | None = ...,
-        external_stickers: bool | None = ...,
-        kick_members: bool | None = ...,
-        manage_channels: bool | None = ...,
-        manage_emojis: bool | None = ...,
-        manage_emojis_and_stickers: bool | None = ...,
-        manage_events: bool | None = ...,
-        manage_guild: bool | None = ...,
-        manage_guild_expressions: bool | None = ...,
-        manage_messages: bool | None = ...,
-        manage_nicknames: bool | None = ...,
-        manage_permissions: bool | None = ...,
-        manage_roles: bool | None = ...,
-        manage_threads: bool | None = ...,
-        manage_webhooks: bool | None = ...,
-        mention_everyone: bool | None = ...,
-        moderate_members: bool | None = ...,
-        move_members: bool | None = ...,
-        mute_members: bool | None = ...,
-        pin_messages: bool | None = ...,
-        priority_speaker: bool | None = ...,
-        read_message_history: bool | None = ...,
-        read_messages: bool | None = ...,
-        request_to_speak: bool | None = ...,
-        send_messages: bool | None = ...,
-        send_messages_in_threads: bool | None = ...,
-        send_polls: bool | None = ...,
-        send_tts_messages: bool | None = ...,
-        send_voice_messages: bool | None = ...,
-        set_voice_channel_status: bool | None = ...,
-        speak: bool | None = ...,
-        start_embedded_activities: bool | None = ...,
-        stream: bool | None = ...,
-        use_application_commands: bool | None = ...,
-        use_embedded_activities: bool | None = ...,
-        use_external_apps: bool | None = ...,
-        use_external_emojis: bool | None = ...,
-        use_external_sounds: bool | None = ...,
-        use_external_stickers: bool | None = ...,
-        use_slash_commands: bool | None = ...,
-        use_soundboard: bool | None = ...,
-        use_voice_activation: bool | None = ...,
-        view_audit_log: bool | None = ...,
-        view_channel: bool | None = ...,
-        view_creator_monetization_analytics: bool | None = ...,
-        view_guild_insights: bool | None = ...,
+        **permissions: Unpack[PermissionArgs[bool | None]],
     ) -> None: ...
 
     async def set_permissions(
@@ -949,7 +888,7 @@ class GuildChannel(ABC):
         *,
         overwrite: PermissionOverwrite | None = MISSING,
         reason: str | None = None,
-        **permissions,
+        **permissions: Unpack[PermissionArgs[bool | None]],
     ) -> None:
         """|coro|
 

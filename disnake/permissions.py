@@ -4,19 +4,11 @@ from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Set
 from functools import wraps
-from typing import (
-    TYPE_CHECKING,
-    ClassVar,
-    Generic,
-    NoReturn,
-    TypeVar,
-    overload,
-)
+from typing import TYPE_CHECKING, ClassVar, Generic, TypeVar
 
-from typing_extensions import Self, TypedDict
+from typing_extensions import Self, TypedDict, Unpack
 
 from .flags import BaseFlags, alias_flag_value, flag_value
-from .utils import _generated, _overload_with_permissions
 
 __all__ = (
     "Permissions",
@@ -28,7 +20,8 @@ PDT = TypeVar("PDT", bool, bool | None)
 
 
 # NOTE: generic typeddicts require 3.11, so this uses the typing_extensions one
-class _PermissionDict(TypedDict, Generic[PDT], total=False):
+# FIXME: `closed=` requires t_e 4.10
+class PermissionArgs(TypedDict, Generic[PDT], total=False, closed=True):
     add_reactions: PDT
     administrator: PDT
     attach_files: PDT
@@ -90,10 +83,6 @@ class _PermissionDict(TypedDict, Generic[PDT], total=False):
     view_channel: PDT
     view_creator_monetization_analytics: PDT
     view_guild_insights: PDT
-
-
-PermissionDict = _PermissionDict[bool]
-PermissionOverrideDict = _PermissionDict[bool | None]
 
 
 PT = TypeVar("PT", bound="Permissions")
@@ -211,81 +200,7 @@ class Permissions(BaseFlags):
 
     _FRIENDLY_FLAG_NAME: ClassVar[str] = "permission"
 
-    @overload
-    @_generated
-    def __init__(
-        self,
-        permissions: int = 0,
-        *,
-        add_reactions: bool = ...,
-        administrator: bool = ...,
-        attach_files: bool = ...,
-        ban_members: bool = ...,
-        bypass_slowmode: bool = ...,
-        change_nickname: bool = ...,
-        connect: bool = ...,
-        create_events: bool = ...,
-        create_forum_threads: bool = ...,
-        create_guild_expressions: bool = ...,
-        create_instant_invite: bool = ...,
-        create_private_threads: bool = ...,
-        create_public_threads: bool = ...,
-        deafen_members: bool = ...,
-        embed_links: bool = ...,
-        external_emojis: bool = ...,
-        external_stickers: bool = ...,
-        kick_members: bool = ...,
-        manage_channels: bool = ...,
-        manage_emojis: bool = ...,
-        manage_emojis_and_stickers: bool = ...,
-        manage_events: bool = ...,
-        manage_guild: bool = ...,
-        manage_guild_expressions: bool = ...,
-        manage_messages: bool = ...,
-        manage_nicknames: bool = ...,
-        manage_permissions: bool = ...,
-        manage_roles: bool = ...,
-        manage_threads: bool = ...,
-        manage_webhooks: bool = ...,
-        mention_everyone: bool = ...,
-        moderate_members: bool = ...,
-        move_members: bool = ...,
-        mute_members: bool = ...,
-        pin_messages: bool = ...,
-        priority_speaker: bool = ...,
-        read_message_history: bool = ...,
-        read_messages: bool = ...,
-        request_to_speak: bool = ...,
-        send_messages: bool = ...,
-        send_messages_in_threads: bool = ...,
-        send_polls: bool = ...,
-        send_tts_messages: bool = ...,
-        send_voice_messages: bool = ...,
-        set_voice_channel_status: bool = ...,
-        speak: bool = ...,
-        start_embedded_activities: bool = ...,
-        stream: bool = ...,
-        use_application_commands: bool = ...,
-        use_embedded_activities: bool = ...,
-        use_external_apps: bool = ...,
-        use_external_emojis: bool = ...,
-        use_external_sounds: bool = ...,
-        use_external_stickers: bool = ...,
-        use_slash_commands: bool = ...,
-        use_soundboard: bool = ...,
-        use_voice_activation: bool = ...,
-        view_audit_log: bool = ...,
-        view_channel: bool = ...,
-        view_creator_monetization_analytics: bool = ...,
-        view_guild_insights: bool = ...,
-    ) -> None: ...
-
-    @overload
-    @_generated
-    def __init__(self: NoReturn) -> None: ...
-
-    @_overload_with_permissions
-    def __init__(self, permissions: int = 0, **kwargs: bool) -> None:
+    def __init__(self, permissions: int = 0, **kwargs: Unpack[PermissionArgs[bool]]) -> None:
         if not isinstance(permissions, int):
             msg = f"Expected int parameter, received {permissions.__class__.__name__} instead."
             raise TypeError(msg)
@@ -619,80 +534,7 @@ class Permissions(BaseFlags):
         base.bypass_slowmode = False
         return base
 
-    @overload
-    @_generated
-    def update(
-        self,
-        *,
-        add_reactions: bool = ...,
-        administrator: bool = ...,
-        attach_files: bool = ...,
-        ban_members: bool = ...,
-        bypass_slowmode: bool = ...,
-        change_nickname: bool = ...,
-        connect: bool = ...,
-        create_events: bool = ...,
-        create_forum_threads: bool = ...,
-        create_guild_expressions: bool = ...,
-        create_instant_invite: bool = ...,
-        create_private_threads: bool = ...,
-        create_public_threads: bool = ...,
-        deafen_members: bool = ...,
-        embed_links: bool = ...,
-        external_emojis: bool = ...,
-        external_stickers: bool = ...,
-        kick_members: bool = ...,
-        manage_channels: bool = ...,
-        manage_emojis: bool = ...,
-        manage_emojis_and_stickers: bool = ...,
-        manage_events: bool = ...,
-        manage_guild: bool = ...,
-        manage_guild_expressions: bool = ...,
-        manage_messages: bool = ...,
-        manage_nicknames: bool = ...,
-        manage_permissions: bool = ...,
-        manage_roles: bool = ...,
-        manage_threads: bool = ...,
-        manage_webhooks: bool = ...,
-        mention_everyone: bool = ...,
-        moderate_members: bool = ...,
-        move_members: bool = ...,
-        mute_members: bool = ...,
-        pin_messages: bool = ...,
-        priority_speaker: bool = ...,
-        read_message_history: bool = ...,
-        read_messages: bool = ...,
-        request_to_speak: bool = ...,
-        send_messages: bool = ...,
-        send_messages_in_threads: bool = ...,
-        send_polls: bool = ...,
-        send_tts_messages: bool = ...,
-        send_voice_messages: bool = ...,
-        set_voice_channel_status: bool = ...,
-        speak: bool = ...,
-        start_embedded_activities: bool = ...,
-        stream: bool = ...,
-        use_application_commands: bool = ...,
-        use_embedded_activities: bool = ...,
-        use_external_apps: bool = ...,
-        use_external_emojis: bool = ...,
-        use_external_sounds: bool = ...,
-        use_external_stickers: bool = ...,
-        use_slash_commands: bool = ...,
-        use_soundboard: bool = ...,
-        use_voice_activation: bool = ...,
-        view_audit_log: bool = ...,
-        view_channel: bool = ...,
-        view_creator_monetization_analytics: bool = ...,
-        view_guild_insights: bool = ...,
-    ) -> None: ...
-
-    @overload
-    @_generated
-    def update(self: NoReturn) -> None: ...
-
-    @_overload_with_permissions
-    def update(self, **kwargs: bool) -> None:
+    def update(self, **kwargs: Unpack[PermissionArgs[bool]]) -> None:
         """Bulk updates this permission object.
 
         Allows you to set multiple attributes by using keyword
@@ -1300,80 +1142,7 @@ class PermissionOverwrite:
     if TYPE_CHECKING:
         PURE_FLAGS: ClassVar[Set[str]]
 
-    @overload
-    @_generated
-    def __init__(
-        self,
-        *,
-        add_reactions: bool | None = ...,
-        administrator: bool | None = ...,
-        attach_files: bool | None = ...,
-        ban_members: bool | None = ...,
-        bypass_slowmode: bool | None = ...,
-        change_nickname: bool | None = ...,
-        connect: bool | None = ...,
-        create_events: bool | None = ...,
-        create_forum_threads: bool | None = ...,
-        create_guild_expressions: bool | None = ...,
-        create_instant_invite: bool | None = ...,
-        create_private_threads: bool | None = ...,
-        create_public_threads: bool | None = ...,
-        deafen_members: bool | None = ...,
-        embed_links: bool | None = ...,
-        external_emojis: bool | None = ...,
-        external_stickers: bool | None = ...,
-        kick_members: bool | None = ...,
-        manage_channels: bool | None = ...,
-        manage_emojis: bool | None = ...,
-        manage_emojis_and_stickers: bool | None = ...,
-        manage_events: bool | None = ...,
-        manage_guild: bool | None = ...,
-        manage_guild_expressions: bool | None = ...,
-        manage_messages: bool | None = ...,
-        manage_nicknames: bool | None = ...,
-        manage_permissions: bool | None = ...,
-        manage_roles: bool | None = ...,
-        manage_threads: bool | None = ...,
-        manage_webhooks: bool | None = ...,
-        mention_everyone: bool | None = ...,
-        moderate_members: bool | None = ...,
-        move_members: bool | None = ...,
-        mute_members: bool | None = ...,
-        pin_messages: bool | None = ...,
-        priority_speaker: bool | None = ...,
-        read_message_history: bool | None = ...,
-        read_messages: bool | None = ...,
-        request_to_speak: bool | None = ...,
-        send_messages: bool | None = ...,
-        send_messages_in_threads: bool | None = ...,
-        send_polls: bool | None = ...,
-        send_tts_messages: bool | None = ...,
-        send_voice_messages: bool | None = ...,
-        set_voice_channel_status: bool | None = ...,
-        speak: bool | None = ...,
-        start_embedded_activities: bool | None = ...,
-        stream: bool | None = ...,
-        use_application_commands: bool | None = ...,
-        use_embedded_activities: bool | None = ...,
-        use_external_apps: bool | None = ...,
-        use_external_emojis: bool | None = ...,
-        use_external_sounds: bool | None = ...,
-        use_external_stickers: bool | None = ...,
-        use_slash_commands: bool | None = ...,
-        use_soundboard: bool | None = ...,
-        use_voice_activation: bool | None = ...,
-        view_audit_log: bool | None = ...,
-        view_channel: bool | None = ...,
-        view_creator_monetization_analytics: bool | None = ...,
-        view_guild_insights: bool | None = ...,
-    ) -> None: ...
-
-    @overload
-    @_generated
-    def __init__(self: NoReturn) -> None: ...
-
-    @_overload_with_permissions
-    def __init__(self, **kwargs: bool | None) -> None:
+    def __init__(self, **kwargs: Unpack[PermissionArgs[bool | None]]) -> None:
         self._allowed_value: int = 0
         self._denied_value: int = 0
 
@@ -1448,80 +1217,7 @@ class PermissionOverwrite:
         """
         return self._allowed_value == self._denied_value == 0
 
-    @overload
-    @_generated
-    def update(
-        self,
-        *,
-        add_reactions: bool | None = ...,
-        administrator: bool | None = ...,
-        attach_files: bool | None = ...,
-        ban_members: bool | None = ...,
-        bypass_slowmode: bool | None = ...,
-        change_nickname: bool | None = ...,
-        connect: bool | None = ...,
-        create_events: bool | None = ...,
-        create_forum_threads: bool | None = ...,
-        create_guild_expressions: bool | None = ...,
-        create_instant_invite: bool | None = ...,
-        create_private_threads: bool | None = ...,
-        create_public_threads: bool | None = ...,
-        deafen_members: bool | None = ...,
-        embed_links: bool | None = ...,
-        external_emojis: bool | None = ...,
-        external_stickers: bool | None = ...,
-        kick_members: bool | None = ...,
-        manage_channels: bool | None = ...,
-        manage_emojis: bool | None = ...,
-        manage_emojis_and_stickers: bool | None = ...,
-        manage_events: bool | None = ...,
-        manage_guild: bool | None = ...,
-        manage_guild_expressions: bool | None = ...,
-        manage_messages: bool | None = ...,
-        manage_nicknames: bool | None = ...,
-        manage_permissions: bool | None = ...,
-        manage_roles: bool | None = ...,
-        manage_threads: bool | None = ...,
-        manage_webhooks: bool | None = ...,
-        mention_everyone: bool | None = ...,
-        moderate_members: bool | None = ...,
-        move_members: bool | None = ...,
-        mute_members: bool | None = ...,
-        pin_messages: bool | None = ...,
-        priority_speaker: bool | None = ...,
-        read_message_history: bool | None = ...,
-        read_messages: bool | None = ...,
-        request_to_speak: bool | None = ...,
-        send_messages: bool | None = ...,
-        send_messages_in_threads: bool | None = ...,
-        send_polls: bool | None = ...,
-        send_tts_messages: bool | None = ...,
-        send_voice_messages: bool | None = ...,
-        set_voice_channel_status: bool | None = ...,
-        speak: bool | None = ...,
-        start_embedded_activities: bool | None = ...,
-        stream: bool | None = ...,
-        use_application_commands: bool | None = ...,
-        use_embedded_activities: bool | None = ...,
-        use_external_apps: bool | None = ...,
-        use_external_emojis: bool | None = ...,
-        use_external_sounds: bool | None = ...,
-        use_external_stickers: bool | None = ...,
-        use_slash_commands: bool | None = ...,
-        use_soundboard: bool | None = ...,
-        use_voice_activation: bool | None = ...,
-        view_audit_log: bool | None = ...,
-        view_channel: bool | None = ...,
-        view_creator_monetization_analytics: bool | None = ...,
-        view_guild_insights: bool | None = ...,
-    ) -> None: ...
-
-    @overload
-    @_generated
-    def update(self: NoReturn) -> None: ...
-
-    @_overload_with_permissions
-    def update(self, **kwargs: bool | None) -> None:
+    def update(self, **kwargs: Unpack[PermissionArgs[bool | None]]) -> None:
         """Bulk updates this permission overwrite object.
 
         Allows you to set multiple attributes by using keyword
